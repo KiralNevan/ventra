@@ -30,6 +30,13 @@ class DashboardTest extends TestCase
         $this->get('/dashboard')->assertOk();
     }
 
+    public function test_unverified_users_are_redirected_to_email_verification(): void
+    {
+        $this->actingAs(User::factory()->unverified()->create());
+
+        $this->get('/dashboard')->assertRedirect(route('verification.notice'));
+    }
+
     public function test_owner_dashboard_includes_payment_readiness_and_timeline_data(): void
     {
         [$owner, $organization] = $this->userWithOrganization();

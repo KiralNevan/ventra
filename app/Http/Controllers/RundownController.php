@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\EventProject;
 use App\Models\RundownItem;
+use App\Services\RealtimePublisher;
 use App\Services\RundownPresenter;
 use App\Services\RundownShiftService;
 use Illuminate\Http\RedirectResponse;
@@ -78,6 +79,7 @@ final class RundownController extends Controller
         Request $request,
         EventProject $project,
         RundownItem $item,
+        RealtimePublisher $realtime,
     ): RedirectResponse {
         Gate::authorize('operateRundown', $project);
 
@@ -88,6 +90,8 @@ final class RundownController extends Controller
         ]);
 
         $item->forceFill(['item_status' => $data['item_status']])->save();
+        $project->increment('version');
+        $realtime->publish($project->fresh());
 
         return back()->with('success', 'Status sesi diperbarui.');
     }

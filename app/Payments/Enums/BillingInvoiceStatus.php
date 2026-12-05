@@ -16,4 +16,15 @@ enum BillingInvoiceStatus: string
     {
         return $this === self::OPEN;
     }
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::DRAFT => 'Draft',
+            self::OPEN => 'Menunggu pembayaran',
+            self::PAID => 'Lunas',
+            self::VOID => 'Dibatalkan',
+            self::EXPIRED => 'Kedaluwarsa',
+        };
+    }
 }

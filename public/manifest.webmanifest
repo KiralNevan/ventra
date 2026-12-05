@@ -1,0 +1,19 @@
+{
+    "name": "Ventra — Event & Crew Operating System",
+    "short_name": "Ventra",
+    "description": "Brief, termin, rundown, dan kru acara dalam satu tempat.",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#060a07",
+    "theme_color": "#c9f75b",
+    "icons": [
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}

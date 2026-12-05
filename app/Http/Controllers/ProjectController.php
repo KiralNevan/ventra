@@ -16,6 +16,7 @@ use App\Models\PaymentTerm;
 use App\Models\RundownItem;
 use App\Services\CurrentOrganization;
 use App\Services\MagicLinkService;
+use App\Services\PlanService;
 use App\Services\ProfitService;
 use App\Services\ProjectFileService;
 use Illuminate\Http\RedirectResponse;
@@ -106,7 +107,6 @@ final class ProjectController extends Controller
         $canManage = $request->user()->hasRoleIn($organization, MembershipRole::OWNER, MembershipRole::ADMIN);
 
         $fileUrls = app(ProjectFileService::class);
-
         $projectFiles = $project->files()
             ->latest()
             ->get()
@@ -224,6 +224,7 @@ final class ProjectController extends Controller
             'rundownItems' => $rundownItems,
             'sourceProjects' => $sourceProjects,
             'canManage' => $canManage,
+            'quota' => $canManage ? app(PlanService::class)->usage($organization) : null,
             'brief' => $brief === null ? null : [
                 'content' => $brief->content,
                 'status' => $brief->status->value,
@@ -267,6 +268,19 @@ final class ProjectController extends Controller
             'description' => ['nullable', 'string', 'max:2000'],
         ]);
 
+        $organization = app(CurrentOrganization::class)->require();
+        $nextStatus = ProjectStatus::from($data['status']);
+
+        if ($nextStatus === ProjectStatus::ACTIVE && $project->status !== ProjectStatus::ACTIVE) {
+            $plans = app(PlanService::class);
+
+            if (! $plans->canActivateProject($organization, $project)) {
+                return back()
+                    ->with('error', 'Kuota proyek aktif paket Starter sudah habis. Aktifkan acara ini dengan Pay-Per-Event atau upgrade ke Pro.')
+                    ->with('upgrade_url', route('billing.index', ['project' => $project->id]));
+            }
+        }
+
         $project->update([
             ...Arr::except($data, ['contract_value']),
             'contract_value' => $data['contract_value'] ?? 0,
@@ -298,6 +312,7 @@ final class ProjectController extends Controller
         Gate::authorize('update', $project);
 
         $tokens = $links->issueBoth($project);
+        $links->rotateRundownQrSlug($project);
 
         return back()
             ->with('success', 'Link portal dan rundown diperbarui.')

@@ -49,6 +49,18 @@
 - Uji restore bulanan ke staging.
 - Dokumentasikan waktu restore dan hasilnya.
 
+Lokal (SQLite):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/backup-database.ps1
+powershell -ExecutionPolicy Bypass -File scripts/restore-database.ps1 -Backup storage/backups/ventra-YYYYMMDD-HHMMSS.sqlite
+```
+
+Restore test 5 Des 2026: backup SQLite disalin ke database uji, `PRAGMA integrity_check`
+mengembalikan `ok`, 3 user dan 13 proyek terbaca. Untuk production gunakan
+`pg_dump`/`pg_restore` PostgreSQL dan uji ke staging, bukan langsung ke database
+production.
+
 ## 6. Monitoring
 
 - Sentry: error aplikasi.

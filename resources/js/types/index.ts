@@ -18,6 +18,8 @@ export interface Flash {
     rundown_url: string | null;
     invite_url: string | null;
     checkin_url: string | null;
+    billing_instructions: string | null;
+    upgrade_url: string | null;
 }
 
 export interface NavGroup {
@@ -51,6 +53,25 @@ export interface Paginated<T> {
         label: string;
         active: boolean;
     }>;
+}
+
+export interface PlanSummary {
+    tier: string;
+    label: string;
+    active_project_limit: number | null;
+    white_label: boolean;
+    is_pro: boolean;
+    expires_at: string | null;
+    expires_at_label: string | null;
+}
+
+export interface PlanUsage {
+    plan: PlanSummary;
+    active_projects: number;
+    active_limit: number | null;
+    remaining: number | null;
+    total_projects: number;
+    ppe_credits: number;
 }
 
 export interface ProjectSummary {

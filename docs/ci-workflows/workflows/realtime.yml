@@ -1,0 +1,30 @@
+name: realtime-gateway
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-gateway
+
+      - name: Test
+        working-directory: rust-gateway
+        run: cargo test
+
+      - name: Build release
+        working-directory: rust-gateway
+        run: cargo build --release

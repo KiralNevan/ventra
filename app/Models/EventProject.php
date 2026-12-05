@@ -35,6 +35,7 @@ class EventProject extends Model
         'description',
         'client_token_hash',
         'rundown_token_hash',
+        'rundown_qr_slug',
         'token_expires_at',
         'portal_pin_hash',
         'contract_accepted_at',

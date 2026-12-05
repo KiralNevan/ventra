@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\OrganizationProvisioner;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -25,7 +26,7 @@ final class GoogleAuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function callback(OrganizationProvisioner $organizations): RedirectResponse
+    public function callback(OrganizationProvisioner $organizations, Request $request): RedirectResponse
     {
         try {
             $googleUser = Socialite::driver('google')->user();
@@ -60,6 +61,17 @@ final class GoogleAuthController extends Controller
         }
 
         Auth::login($user, true);
+
+        if ($user->hasTwoFactorEnabled()) {
+            Auth::guard('web')->logout();
+            $request->session()->regenerate();
+            $request->session()->put([
+                'two_factor_user_id' => $user->id,
+                'two_factor_remember' => true,
+            ]);
+
+            return to_route('two-factor.challenge');
+        }
 
         return redirect()->intended(route('dashboard'));
     }
