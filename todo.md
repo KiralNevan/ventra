@@ -3,6 +3,11 @@
 **Status:** Active
 **Last updated:** 5 Desember 2026
 **Model kerja:** Pilot-first **9 minggu** (Phase 0 + 4 sprint); full backlog setelah pilot
+
+> **Progress 5 Des 2026:** 34 task selesai, 20 sebagian, 33 terbuka.
+> Sebagian besar `[ ]` adalah **post-pilot** (WA outbox, billing automation, QR,
+> analytics) atau butuh kredensial eksternal (staging, Sentry, KYC, domain).
+> `[~]` berarti alur utama sudah jalan, detailnya menyusul.
 **Sumber kebenaran:**
 
 1. `docs/00_keputusan_produk.md` — keputusan produk
