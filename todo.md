@@ -535,6 +535,7 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Plan | Decision register + technical design + payment module | Siap scaffold |
 | 5 Des 2026 | Phase 0 | Scaffold Laravel 12 + React Starter v1.0.1, integrasi payment, migrasi, build | 31 test lulus; domain belum resolve; Postgres/Redis belum aktif |
 | 5 Des 2026 | Sprint 1 | Organisasi, membership, project CRUD, magic link, PIN, portal shell, landing page | 41 test lulus; upload & import belum |
+| 5 Des 2026 | PR | [PR #1](https://github.com/KiralNevan/ventra/pull/1) | Phase 0 + fondasi Sprint 1 |
 | | | | |
 | | | | |
 
