@@ -8,7 +8,11 @@ import {
     type BreadcrumbItem,
     type BriefData,
     type ChangeRequestData,
+    type CrewAssignmentData,
+    type CrewMemberData,
+    type ExpenseData,
     type PaymentTermData,
+    type ProfitData,
     type ProjectDetail,
     type ProjectFile,
     type RundownItem,
@@ -19,6 +23,7 @@ import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
     CalendarDays,
+    CheckCircle2,
     Clock,
     Copy,
     Download,
@@ -33,6 +38,8 @@ import {
     Trash2,
     Upload,
     User,
+    Users,
+    Wallet,
 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
@@ -69,6 +76,10 @@ export default function ProjectShow({
     brief,
     terms,
     changeRequests,
+    crewMembers,
+    crewAssignments,
+    expenses,
+    profit,
 }: {
     project: ProjectDetail;
     files: ProjectFile[];
@@ -77,6 +88,10 @@ export default function ProjectShow({
     brief: BriefData | null;
     terms: PaymentTermData[];
     changeRequests: ChangeRequestData[];
+    crewMembers: CrewMemberData[];
+    crewAssignments: CrewAssignmentData[];
+    expenses: ExpenseData[];
+    profit: ProfitData;
 }) {
     const { flash } = usePage<SharedData>().props;
     const [copied, setCopied] = useState<string | null>(null);
@@ -135,6 +150,12 @@ export default function ProjectShow({
                                     Kontrol Rundown
                                 </Link>
                             </Button>
+                            {project.status !== 'COMPLETED' && (
+                                <Button variant="outline" onClick={() => router.post(route('projects.complete', { project: project.id }))}>
+                                    <CheckCircle2 className="size-4" />
+                                    Tandai Selesai
+                                </Button>
+                            )}
                             <Button variant="outline" onClick={rotate}>
                                 <RefreshCw className="size-4" />
                                 Perbarui Link
@@ -301,6 +322,12 @@ export default function ProjectShow({
                 <TermsCard projectId={project.id} terms={terms} />
 
                 <ChangeRequestsCard projectId={project.id} changeRequests={changeRequests} />
+
+                <ProfitCard profit={profit} />
+
+                <CrewCard projectId={project.id} crewMembers={crewMembers} crewAssignments={crewAssignments} />
+
+                <ExpensesCard projectId={project.id} expenses={expenses} />
 
                 <Card>
                     <CardHeader>
@@ -865,5 +892,292 @@ function ChangeRequestRow({ projectId, changeRequest }: { projectId: string; cha
                 )}
             </div>
         </div>
+    );
+}
+
+function ProfitCard({ profit }: { profit: ProfitData }) {
+    const items = [
+        { label: 'Pendapatan proyek', value: currency.format(profit.revenue), icon: Wallet },
+        { label: 'Biaya kru', value: currency.format(profit.crew_cost), icon: Users },
+        { label: 'Pengeluaran', value: currency.format(profit.expense_cost), icon: FileText },
+        { label: 'Kas masuk', value: currency.format(profit.cash_in), icon: CheckCircle2 },
+    ];
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Profit Proyek</CardTitle>
+                <CardDescription>Profit berdasarkan kontrak + change request − biaya.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="grid gap-3 sm:grid-cols-2">
+                    {items.map((item) => (
+                        <div key={item.label} className="flex items-center gap-3 rounded-lg border p-3">
+                            <div className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-md">
+                                <item.icon className="size-4" />
+                            </div>
+                            <div>
+                                <p className="text-muted-foreground text-xs">{item.label}</p>
+                                <p className="text-sm font-medium">{item.value}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <div className="flex items-end justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+                    <div>
+                        <p className="text-xs text-emerald-700">Profit bersih</p>
+                        <p className="text-2xl font-semibold text-emerald-800">{currency.format(profit.profit)}</p>
+                    </div>
+                    <p className="text-sm text-emerald-700">Margin {profit.margin_percent}%</p>
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
+
+function CrewCard({
+    projectId,
+    crewMembers,
+    crewAssignments,
+}: {
+    projectId: string;
+    crewMembers: CrewMemberData[];
+    crewAssignments: CrewAssignmentData[];
+}) {
+    const { flash } = usePage<SharedData>().props;
+    const { data, setData, post, processing, errors, reset } = useForm({
+        crew_member_id: '',
+        agreed_fee: '',
+        transport_allowance: '',
+    });
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        post(route('projects.crew.store', { project: projectId }), {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
+    };
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Kru & Fee</CardTitle>
+                <CardDescription>Deteksi bentrok otomatis dalam organisasi ini.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {flash.checkin_url && (
+                    <div className="rounded-lg border p-3 text-sm">
+                        <p className="font-medium">Link check-in kru</p>
+                        <p className="text-muted-foreground truncate text-xs">{flash.checkin_url}</p>
+                        <Button asChild size="sm" variant="outline" className="mt-2">
+                            <a href={flash.checkin_url} target="_blank" rel="noreferrer">
+                                Buka
+                            </a>
+                        </Button>
+                    </div>
+                )}
+
+                {crewAssignments.length === 0 ? (
+                    <p className="text-muted-foreground text-sm">Belum ada kru yang ditugaskan.</p>
+                ) : (
+                    <div className="divide-y rounded-lg border">
+                        {crewAssignments.map((assignment) => (
+                            <div key={assignment.id} className="flex items-center justify-between gap-3 p-3">
+                                <div>
+                                    <p className="text-sm font-medium">{assignment.crew_name}</p>
+                                    <p className="text-muted-foreground text-xs">
+                                        {assignment.crew_role} · {currency.format(assignment.agreed_fee + assignment.transport_allowance)}
+                                        {assignment.checked_in_at ? ' · sudah check-in' : ''}
+                                    </p>
+                                </div>
+                                <Button
+                                    size="icon"
+                                    variant="ghost"
+                                    onClick={() => {
+                                        if (confirm('Hapus penugasan kru ini?')) {
+                                            router.delete(route('projects.crew.destroy', { project: projectId, assignment: assignment.id }), {
+                                                preserveScroll: true,
+                                            });
+                                        }
+                                    }}
+                                >
+                                    <Trash2 className="size-4" />
+                                </Button>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                {crewMembers.length === 0 ? (
+                    <p className="text-muted-foreground text-sm">
+                        Belum ada kru di database. Tambahkan di{' '}
+                        <a href={route('crew.index')} className="text-primary underline">
+                            Pengaturan → Kru
+                        </a>
+                        .
+                    </p>
+                ) : (
+                    <form onSubmit={submit} className="grid gap-2 rounded-lg border p-4 md:grid-cols-[1fr_140px_140px_auto]">
+                        <div className="space-y-1">
+                            <Label htmlFor="crew_member_id">Kru</Label>
+                            <select
+                                id="crew_member_id"
+                                value={data.crew_member_id}
+                                onChange={(event) => {
+                                    const member = crewMembers.find((item) => item.id === event.target.value);
+                                    setData('crew_member_id', event.target.value);
+                                    if (member) setData('agreed_fee', String(member.default_fee));
+                                }}
+                                className="border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm"
+                            >
+                                <option value="">Pilih kru...</option>
+                                {crewMembers.map((member) => (
+                                    <option key={member.id} value={member.id}>
+                                        {member.full_name} — {member.skill_role}
+                                    </option>
+                                ))}
+                            </select>
+                            {errors.crew_member_id && <p className="text-destructive text-xs">{errors.crew_member_id}</p>}
+                        </div>
+                        <div className="space-y-1">
+                            <Label htmlFor="agreed_fee">Fee</Label>
+                            <Input
+                                id="agreed_fee"
+                                type="number"
+                                min={0}
+                                step={1000}
+                                value={data.agreed_fee}
+                                onChange={(event) => setData('agreed_fee', event.target.value)}
+                            />
+                        </div>
+                        <div className="space-y-1">
+                            <Label htmlFor="transport_allowance">Transport</Label>
+                            <Input
+                                id="transport_allowance"
+                                type="number"
+                                min={0}
+                                step={1000}
+                                value={data.transport_allowance}
+                                onChange={(event) => setData('transport_allowance', event.target.value)}
+                            />
+                        </div>
+                        <div className="flex items-end">
+                            <Button type="submit" disabled={processing || data.crew_member_id === ''}>
+                                <Plus className="size-4" />
+                                Tugaskan
+                            </Button>
+                        </div>
+                    </form>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
+
+function ExpensesCard({ projectId, expenses }: { projectId: string; expenses: ExpenseData[] }) {
+    const { data, setData, post, processing, errors, reset } = useForm({
+        category: '',
+        vendor_name: '',
+        amount: '',
+        notes: '',
+    });
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        post(route('projects.expenses.store', { project: projectId }), {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
+    };
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Pengeluaran</CardTitle>
+                <CardDescription>Biaya vendor dan operasional proyek.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {expenses.length === 0 ? (
+                    <p className="text-muted-foreground text-sm">Belum ada pengeluaran.</p>
+                ) : (
+                    <div className="divide-y rounded-lg border">
+                        {expenses.map((expense) => (
+                            <div key={expense.id} className="flex items-center justify-between gap-3 p-3">
+                                <div>
+                                    <p className="text-sm font-medium">
+                                        {expense.category} {expense.vendor_name ? `— ${expense.vendor_name}` : ''}
+                                    </p>
+                                    <p className="text-muted-foreground text-xs">{currency.format(expense.amount)}</p>
+                                </div>
+                                <Button
+                                    size="icon"
+                                    variant="ghost"
+                                    onClick={() => {
+                                        if (confirm('Hapus pengeluaran ini?')) {
+                                            router.delete(route('projects.expenses.destroy', { project: projectId, expense: expense.id }), {
+                                                preserveScroll: true,
+                                            });
+                                        }
+                                    }}
+                                >
+                                    <Trash2 className="size-4" />
+                                </Button>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                <form onSubmit={submit} className="grid gap-2 rounded-lg border p-4 md:grid-cols-[1fr_1fr_140px_1fr_auto]">
+                    <div className="space-y-1">
+                        <Label htmlFor="expense_category">Kategori</Label>
+                        <Input
+                            id="expense_category"
+                            value={data.category}
+                            onChange={(event) => setData('category', event.target.value)}
+                            placeholder="Dekorasi"
+                            required
+                        />
+                        {errors.category && <p className="text-destructive text-xs">{errors.category}</p>}
+                    </div>
+                    <div className="space-y-1">
+                        <Label htmlFor="expense_vendor">Vendor</Label>
+                        <Input
+                            id="expense_vendor"
+                            value={data.vendor_name}
+                            onChange={(event) => setData('vendor_name', event.target.value)}
+                            placeholder="Nama vendor"
+                        />
+                    </div>
+                    <div className="space-y-1">
+                        <Label htmlFor="expense_amount">Nominal</Label>
+                        <Input
+                            id="expense_amount"
+                            type="number"
+                            min={0}
+                            step={1000}
+                            value={data.amount}
+                            onChange={(event) => setData('amount', event.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="space-y-1">
+                        <Label htmlFor="expense_notes">Catatan</Label>
+                        <Input
+                            id="expense_notes"
+                            value={data.notes}
+                            onChange={(event) => setData('notes', event.target.value)}
+                            placeholder="Opsional"
+                        />
+                    </div>
+                    <div className="flex items-end">
+                        <Button type="submit" disabled={processing}>
+                            <Plus className="size-4" />
+                            Catat
+                        </Button>
+                    </div>
+                </form>
+            </CardContent>
+        </Card>
     );
 }

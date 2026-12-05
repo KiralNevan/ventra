@@ -5,8 +5,12 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\BriefController;
 use App\Http\Controllers\ChangeRequestController;
+use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\ClientPortalController;
+use App\Http\Controllers\CrewAssignmentController;
+use App\Http\Controllers\CrewMemberController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaymentTermController;
@@ -71,6 +75,14 @@ Route::get('/r/{token}/snapshot', [RundownPreviewController::class, 'snapshot'])
     ->middleware('throttle:120,1')
     ->name('rundown.snapshot');
 
+Route::get('/checkin/{token}', [CheckInController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->name('checkin.show');
+
+Route::post('/checkin/{token}', [CheckInController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('checkin.store');
+
 Route::get('/files/{file}/download', [ProjectFileController::class, 'download'])
     ->middleware('signed')
     ->name('files.download');
@@ -82,6 +94,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('projects/{project}/tokens/rotate', [ProjectController::class, 'rotateTokens'])
         ->name('projects.tokens.rotate');
+
+    Route::post('projects/{project}/complete', [ProjectController::class, 'complete'])
+        ->name('projects.complete');
 
     Route::post('projects/{project}/files', [ProjectFileController::class, 'store'])
         ->name('projects.files.store');
@@ -106,6 +121,18 @@ Route::middleware(['auth'])->group(function () {
 
     Route::patch('projects/{project}/rundown/items/{item}/status', [RundownController::class, 'status'])
         ->name('projects.rundown.status');
+
+    Route::post('projects/{project}/crew', [CrewAssignmentController::class, 'store'])
+        ->name('projects.crew.store');
+
+    Route::delete('projects/{project}/crew/{assignment}', [CrewAssignmentController::class, 'destroy'])
+        ->name('projects.crew.destroy');
+
+    Route::post('projects/{project}/expenses', [ExpenseController::class, 'store'])
+        ->name('projects.expenses.store');
+
+    Route::delete('projects/{project}/expenses/{expense}', [ExpenseController::class, 'destroy'])
+        ->name('projects.expenses.destroy');
 
     Route::post('projects/{project}/terms', [PaymentTermController::class, 'store'])
         ->name('projects.terms.store');
@@ -145,6 +172,15 @@ Route::middleware(['auth'])->group(function () {
 
     Route::delete('settings/members/invitations/{invitation}', [OrganizationMemberController::class, 'destroy'])
         ->name('members.invitations.destroy');
+
+    Route::get('settings/crew', [CrewMemberController::class, 'index'])
+        ->name('crew.index');
+
+    Route::post('settings/crew', [CrewMemberController::class, 'store'])
+        ->name('crew.store');
+
+    Route::delete('settings/crew/{crewMember}', [CrewMemberController::class, 'destroy'])
+        ->name('crew.destroy');
 });
 
 require __DIR__.'/settings.php';
