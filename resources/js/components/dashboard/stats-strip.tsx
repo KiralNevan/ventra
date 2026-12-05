@@ -35,9 +35,9 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
     ];
 
     return (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {items.map((item) => (
-                <section key={item.label} className="dash-panel flex min-w-0 flex-col justify-between gap-4 p-4 md:p-5">
+                <section key={item.label} className="dash-panel flex min-w-0 flex-col justify-between gap-4 p-5 md:p-6">
                     <div className="flex items-center justify-between gap-3">
                         <p className="text-dash-muted text-[11px] font-medium">{item.label}</p>
                         <item.icon className="text-dash-muted size-4 shrink-0" strokeWidth={1.7} />

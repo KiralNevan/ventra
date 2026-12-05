@@ -46,7 +46,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                         </span>
                     </div>
 
-                    <div className="mt-4 flex flex-1 flex-col">
+                    <div className="mt-4 flex flex-1 flex-col gap-4">
                         {projects.map((project) => {
                             const donePercent = project.total > 0 ? (project.done / project.total) * 100 : 0;
                             const livePercent = project.total > 0 ? (project.in_progress / project.total) * 100 : 0;
@@ -56,7 +56,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                 <Link
                                     key={project.id}
                                     href={route('projects.show', { project: project.id })}
-                                    className="group block border-t border-white/[0.06] py-3.5 transition-colors first:border-t-0 first:pt-0 last:pb-0 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                    className="group block transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
                                 >
                                     <div className="flex items-baseline justify-between gap-3">
                                         <div className="min-w-0">

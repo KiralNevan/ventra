@@ -42,7 +42,7 @@ export function PanelHeading({
 
 export function PanelLegend({ items, trailing }: { items: Array<{ label: string; className: string }>; trailing?: React.ReactNode }) {
     return (
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.06] pt-4">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
             {items.map((item) => (
                 <span key={item.label} className="text-dash-muted inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span className={cn('size-1.5 rounded-full', item.className)} />

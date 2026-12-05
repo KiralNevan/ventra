@@ -59,7 +59,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                     </p>
                 </div>
             ) : (
-                <div className="flex flex-1 flex-col">
+                <div className="flex flex-1 flex-col gap-4">
                     {actions.map((action, index) => {
                         const Icon = iconByKind[action.kind];
 
@@ -67,7 +67,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                             <Link
                                 key={`${action.kind}-${action.project}-${index}`}
                                 href={action.href}
-                                className="group flex items-start gap-3 border-t border-white/[0.06] py-3.5 transition-colors first:border-t-0 first:pt-0 last:pb-0 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                className="group flex items-start gap-3 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
                             >
                                 <span
                                     className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border ${toneByKind[action.kind]}`}
@@ -87,7 +87,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                 </div>
             )}
 
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+            <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                 <span className="text-dash-muted text-[10px]">Prioritas otomatis</span>
                 <Link
                     href={route('projects.index')}
