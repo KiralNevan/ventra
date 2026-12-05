@@ -44,4 +44,9 @@ class Organization extends Model
     {
         return $this->hasMany(EventProject::class);
     }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(Invitation::class);
+    }
 }

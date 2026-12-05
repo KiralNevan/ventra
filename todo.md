@@ -156,8 +156,8 @@ Target: EO bisa membuat proyek, mengimpor rundown, dan membagikan portal.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [~] | S1-01 | Auth email/password + Google | Register, login, logout, verifikasi email, reset password; Google login jalan | D-05 | M |
-| [~] | S1-02 | Organizations, memberships, roles | User bisa punya >1 organisasi; role owner/admin/show_director; undangan anggota | D-05 | M |
+| [x] | S1-01 | Auth email/password + Google | Register, login, logout, verifikasi email, reset password; Google login jalan | D-05 | M |
+| [x] | S1-02 | Organizations, memberships, roles | User bisa punya >1 organisasi; role owner/admin/show_director; undangan anggota | D-05 | M |
 | [x] | S1-03 | Tenant isolation | Global scope + policy; test user org A tidak bisa akses org B | D-05 | M |
 | [~] | S1-04 | Project CRUD + status | Buat/edit/arsip proyek; tanggal, venue, nilai kontrak, timezone | D-01 | M |
 | [x] | S1-05 | Magic link generator | `client_token`, `rundown_token`, `checkin_token`; hash di DB; expiry; rotasi | D-05 | M |
@@ -167,7 +167,7 @@ Target: EO bisa membuat proyek, mengimpor rundown, dan membagikan portal.
 | [~] | S1-09 | Import CSV rundown (XLSX post-pilot) | Template, validasi, commit; error baris jelas | D-06 | M |
 | [x] | S1-10 | Copy dari acara sebelumnya | Duplikasi rundown + item; tanggal disesuaikan | D-06 | S |
 | [x] | S1-11 | Dashboard + daftar proyek | Filter status; empty state; responsive 360px | D-02 | M |
-| [~] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
+| [x] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
 | [x] | S1-13 | Landing page + pricing + signup CTA | Halaman publik menjelaskan Ventra, paket, dan CTA daftar | D-02 | M |
 | [x] | S1-14 | Onboarding organisasi pertama | Setelah daftar, user membuat organisasi + proyek pertama | D-05 | S |
 | [ ] | S1-15 | Deploy Sprint 1 ke staging | Smoke test manual lulus; tidak ada error di Sentry | — | S |
@@ -188,21 +188,21 @@ Target: termin, pembayaran, kunci brief, dan change request berjalan.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [ ] | S2-01 | Payment terms CRUD | Termin nominal/persentase, due date, status; validasi total = kontrak | D-04 | M |
-| [ ] | S2-02 | Midtrans checkout invoice Ventra | Invoice Pro/PPE bisa dibayar; redirect URL tampil | D-04 | M |
-| [ ] | S2-03 | Manual proof upload + verifikasi | Klien upload bukti; admin setujui/tolak; status berubah | D-09 | M |
-| [ ] | S2-04 | Webhook idempotent + amount check | Duplicate webhook tidak dobel; nominal beda ditolak | D-09 | S |
-| [ ] | S2-05 | Brief editor + versions | Simpan versi; riwayat bisa dilihat; hanya EO yang edit | D-08 | M |
-| [ ] | S2-06 | Kunci brief H-3 | Lock menyimpan `locked_at`, versi, audit; tidak bisa edit langsung | D-08 | M |
-| [ ] | S2-07 | Change request + dual approval | Klien/EO buat CR; dua pihak approve; status jelas | D-08 | M |
-| [ ] | S2-08 | CR fee + term + apply | EO set fee; termin baru; setelah PAID, brief addendum | D-08 | M |
-| [ ] | S2-09 | Kontrak PDF + klik setuju | Klien bisa lihat PDF dan setuju; timestamp/IP tersimpan | D-09 | S |
-| [ ] | S2-10 | Portal: termin, brief, CR, kontrak | Semua data tampil; tidak ada fee kru/profit | D-05 | M |
-| [ ] | S2-11 | WA share link manual | Tombol “Salin link WA” untuk portal dan rundown | D-06 | S |
+| [x] | S2-01 | Payment terms CRUD | Termin nominal/persentase, due date, status; validasi total = kontrak | D-04 | M |
+| [~] | S2-02 | Midtrans checkout invoice Ventra | Invoice Pro/PPE bisa dibayar; redirect URL tampil | D-04 | M |
+| [x] | S2-03 | Manual proof upload + verifikasi | Klien upload bukti; admin setujui/tolak; status berubah | D-09 | M |
+| [x] | S2-04 | Webhook idempotent + amount check | Duplicate webhook tidak dobel; nominal beda ditolak | D-09 | S |
+| [x] | S2-05 | Brief editor + versions | Simpan versi; riwayat bisa dilihat; hanya EO yang edit | D-08 | M |
+| [x] | S2-06 | Kunci brief H-3 | Lock menyimpan `locked_at`, versi, audit; tidak bisa edit langsung | D-08 | M |
+| [x] | S2-07 | Change request + dual approval | Klien/EO buat CR; dua pihak approve; status jelas | D-08 | M |
+| [x] | S2-08 | CR fee + term + apply | EO set fee; termin baru; setelah PAID, brief addendum | D-08 | M |
+| [x] | S2-09 | Kontrak PDF + klik setuju | Klien bisa lihat PDF dan setuju; timestamp/IP tersimpan | D-09 | S |
+| [x] | S2-10 | Portal: termin, brief, CR, kontrak | Semua data tampil; tidak ada fee kru/profit | D-05 | M |
+| [x] | S2-11 | WA share link manual | Tombol “Salin link WA” untuk portal dan rundown | D-06 | S |
 | [ ] | S2-12 | Billing page + pilihan paket (post-pilot) | EO bisa lihat paket, upgrade Pro, atau beli PPE | D-04 | M |
 | [ ] | S2-13 | Quota & feature gates (post-pilot) | Starter maks. 1 proyek aktif; Pro unlimited; white-label sesuai paket | D-04 | M |
 | [ ] | S2-14 | Invoice & kuitansi PDF (post-pilot) | PDF berisi nomor, nominal, status, dan branding | D-04 | S |
-| [ ] | S2-15 | Test Sprint 2 | Payment, CR, lock, idempotency, dual approval | — | M |
+| [x] | S2-15 | Test Sprint 2 | Payment, CR, lock, idempotency, dual approval | — | M |
 | [ ] | S2-16 | Deploy Sprint 2 | Sandbox Midtrans; manual proof; smoke test | — | S |
 
 **Exit criteria Sprint 2:**
@@ -221,20 +221,20 @@ Target: Show Director bisa menggeser jadwal dan vendor menerima update.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [ ] | S3-01 | Rundown CRUD + reorder + roles | Item punya start/end, role tags, fixed anchor, order | D-07 | M |
-| [ ] | S3-02 | Shift algorithm + undo | Geser item setelahnya; berhenti di fixed anchor; undo 5 menit | D-07 | L |
-| [ ] | S3-03 | Project version + snapshot | Setiap shift menaikkan versi; snapshot tersimpan | D-07 | S |
+| [~] | S3-01 | Rundown CRUD + reorder + roles | Item punya start/end, role tags, fixed anchor, order | D-07 | M |
+| [~] | S3-02 | Shift algorithm + undo | Geser item setelahnya; berhenti di fixed anchor; undo 5 menit | D-07 | L |
+| [x] | S3-03 | Project version + snapshot | Setiap shift menaikkan versi; snapshot tersimpan | D-07 | S |
 | [ ] | S3-04 | Rust SSE gateway spike | Timebox 4 hari; connect, auth, publish, heartbeat | D-07 | L |
 | [ ] | S3-05 | SSE auth + Redis pub/sub | JWT 5 menit; channel per proyek; `Last-Event-ID` | D-07 | M |
 | [ ] | S3-06 | Fallback Reverb (jika Rust gagal) | Fitur tetap jalan; kontrak SSE tidak berubah | D-07 | M |
-| [ ] | S3-07 | Show Director UI | Tombol besar +5/+15/+30, mulai/selesai, broadcast; satu tangan | D-02 | M |
-| [ ] | S3-08 | Vendor view + filter role | Server-side filter; vendor tidak bisa lihat sesi lain | D-05 | M |
-| [ ] | S3-09 | PWA + IndexedDB offline | Snapshot terakhir tampil offline; banner offline; resync | D-07 | M |
-| [ ] | S3-10 | Broadcast persisten | Banner bertahan setelah refresh; ada expiry | D-07 | S |
+| [x] | S3-07 | Show Director UI | Tombol besar +5/+15/+30, mulai/selesai, broadcast; satu tangan | D-02 | M |
+| [~] | S3-08 | Vendor view + filter role | Server-side filter; vendor tidak bisa lihat sesi lain | D-05 | M |
+| [~] | S3-09 | PWA + IndexedDB offline | Snapshot terakhir tampil offline; banner offline; resync | D-07 | M |
+| [x] | S3-10 | Broadcast persisten | Banner bertahan setelah refresh; ada expiry | D-07 | S |
 | [ ] | S3-11 | Load test 100 koneksi | 5 shift beruntun; latensi <1 detik; tidak ada urutan kacau | D-07 | M |
 | [ ] | S3-12 | QR code rundown (post-pilot) | Generate/download QR untuk venue; mengarah ke rundown token | D-06 | S |
 | [ ] | S3-13 | Track rundown open (post-pilot) | Catat unique open per token untuk metrik pilot | D-10 | S |
-| [ ] | S3-14 | Test Sprint 3 | Shift, anchor, midnight, reconnect, filter, load | — | M |
+| [~] | S3-14 | Test Sprint 3 | Shift, anchor, midnight, reconnect, filter, load | — | M |
 | [ ] | S3-15 | Deploy Sprint 3 | Uji 2 HP + 1 laptop di staging | — | S |
 
 **Exit criteria Sprint 3:**
@@ -253,19 +253,19 @@ Target: operasional lengkap dan siap uji 5 EO.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [ ] | S4-01 | Crew members CRUD | Nama, telepon, role, fee default; per organisasi | D-05 | S |
-| [ ] | S4-02 | Assignment + double booking | Peringatan bentrok tanggal; tidak bisa assign ganda | D-05 | M |
-| [ ] | S4-03 | Crew check-in magic link | Link unik; tombol check-in; timestamp tersimpan | D-05 | S |
-| [ ] | S4-04 | Profit summary | Kas masuk vs profit proyek; fee kru, transport, expense, gateway fee | D-10 | M |
+| [x] | S4-01 | Crew members CRUD | Nama, telepon, role, fee default; per organisasi | D-05 | S |
+| [x] | S4-02 | Assignment + double booking | Peringatan bentrok tanggal; tidak bisa assign ganda | D-05 | M |
+| [x] | S4-03 | Crew check-in magic link | Link unik; tombol check-in; timestamp tersimpan | D-05 | S |
+| [~] | S4-04 | Profit summary | Kas masuk vs profit proyek; fee kru, transport, expense, gateway fee | D-10 | M |
 | [ ] | S4-05 | WA provider interface + outbox (post-pilot) | Tabel outbox; idempotency key; status PENDING/SENT/FAILED | D-10 | M |
 | [ ] | S4-06 | WA templates + scheduler (post-pilot) | H-7/H-1 reminder, kuitansi, link rundown; retry 3x | D-10 | M |
-| [ ] | S4-07 | Admin/support tools | Audit log viewer; verifikasi manual; impersonation tidak perlu | D-09 | M |
+| [~] | S4-07 | Admin/support tools | Audit log viewer; verifikasi manual; impersonation tidak perlu | D-09 | M |
 | [ ] | S4-08 | Pilot onboarding kit | Checklist EO, data seed, panduan vendor, kontak support | D-10 | S |
 | [ ] | S4-09 | Pilot 5 EO / 10 acara | Semua acara tercatat; feedback dikumpulkan | D-10 | L |
 | [ ] | S4-10 | Metrik & review | Metrik D-10 diukur; keputusan lanjut/pivot | D-10 | S |
-| [ ] | S4-11 | Expense CRUD | Kategori, vendor, nominal, catatan; masuk profit | D-10 | S |
-| [ ] | S4-12 | Project completion & final profit | Status COMPLETED; portal read-only; profit final | D-10 | S |
-| [ ] | S4-13 | Test Sprint 4 | Crew, profit, WA idempotency, scheduler | — | M |
+| [x] | S4-11 | Expense CRUD | Kategori, vendor, nominal, catatan; masuk profit | D-10 | S |
+| [~] | S4-12 | Project completion & final profit | Status COMPLETED; portal read-only; profit final | D-10 | S |
+| [~] | S4-13 | Test Sprint 4 | Crew, profit, WA idempotency, scheduler | — | M |
 | [ ] | S4-14 | Deploy Sprint 4 | Production checklist lulus | — | S |
 
 **Exit criteria Sprint 4:**
@@ -283,16 +283,16 @@ Target: operasional lengkap dan siap uji 5 EO.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [ ] | X-01 | Threat model & security review | Token, PIN, file, tenant, webhook, rate limit terdokumentasi | D-09 | M |
+| [~] | X-01 | Threat model & security review | Token, PIN, file, tenant, webhook, rate limit terdokumentasi | D-09 | M |
 | [ ] | X-02 | Observability | Structured log, Sentry, uptime, alert weekend | E-06 | S |
-| [ ] | X-03 | Performance review | Index kritis; N+1 dicek; query <300ms | P-02 | S |
-| [ ] | X-04 | Accessibility & responsive | 360px; kontras; tombol satu tangan | D-02 | S |
+| [~] | X-03 | Performance review | Index kritis; N+1 dicek; query <300ms | P-02 | S |
+| [~] | X-04 | Accessibility & responsive | 360px; kontras; tombol satu tangan | D-02 | S |
 | [ ] | X-05 | API documentation | Endpoint, payload, error code terdokumentasi | — | M |
-| [ ] | X-06 | Legal documents | ToS, privacy, design partner agreement, refund | D-09 | M |
+| [~] | X-06 | Legal documents | ToS, privacy, design partner agreement, refund | D-09 | M |
 | [ ] | X-07 | Backup & restore test | Restore berhasil dari backup harian | E-08 | S |
 | [ ] | X-08 | Data export & retention | EO bisa export; retensi 12 bulan | D-09 | S |
-| [ ] | X-09 | Runbook support | Skenario acara, eskalasi, kontak, status page | D-10 | S |
-| [ ] | X-10 | Code quality gate | Lint, test, typecheck, review checklist | — | S |
+| [x] | X-09 | Runbook support | Skenario acara, eskalasi, kontak, status page | D-10 | S |
+| [x] | X-10 | Code quality gate | Lint, test, typecheck, review checklist | — | S |
 | [ ] | X-11 | Product analytics (post-pilot) | PostHog/Umami; event: signup, project, rundown open, payment | D-10 | S |
 
 ---
@@ -536,7 +536,12 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Phase 0 | Scaffold Laravel 12 + React Starter v1.0.1, integrasi payment, migrasi, build | 31 test lulus; domain belum resolve; Postgres/Redis belum aktif |
 | 5 Des 2026 | Sprint 1 | Organisasi, membership, project CRUD, magic link, PIN, portal shell, landing page | 41 test lulus; upload & import belum |
 | 5 Des 2026 | Sprint 1 | Upload kontrak/moodboard, import CSV, copy rundown, halaman rundown | 50 test lulus |
+| 5 Des 2026 | Sprint 1 | Google login, undangan anggota, crew, check-in | 61 test lulus |
+| 5 Des 2026 | Sprint 2 | Termin, brief lock, change request, kontrak, portal | 66 test lulus |
+| 5 Des 2026 | Sprint 3 | Shift, broadcast, kontrol Show Director, polling vendor | 71 test lulus |
+| 5 Des 2026 | Sprint 4 | Crew, profit, expense, project completion | 71 test lulus |
 | 5 Des 2026 | PR | [PR #1](https://github.com/KiralNevan/ventra/pull/1) | Phase 0 + fondasi Sprint 1 |
+| 5 Des 2026 | PR | [PR #2](https://github.com/KiralNevan/ventra/pull/2) | Files + rundown CSV |
 | | | | |
 | | | | |
 
