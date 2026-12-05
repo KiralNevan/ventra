@@ -12,7 +12,7 @@ final class RundownPresenter
     /**
      * @return array<int, array<string, mixed>>
      */
-    public function items(EventProject $project): array
+    public function items(EventProject $project, bool $includeNotes = true): array
     {
         return $project->rundownItems()
             ->get()
@@ -24,7 +24,7 @@ final class RundownPresenter
                 'end' => $item->scheduled_end?->copy()->timezone($project->timezone)->format('H:i'),
                 'target_roles' => $item->target_roles ?? ['ALL'],
                 'fixed_anchor' => $item->fixed_anchor,
-                'notes' => $item->notes,
+                'notes' => $includeNotes ? $item->notes : null,
                 'item_status' => $item->item_status,
             ])
             ->all();

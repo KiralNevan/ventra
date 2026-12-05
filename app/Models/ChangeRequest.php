@@ -41,7 +41,7 @@ class ChangeRequest extends Model
 
     public function project(): BelongsTo
     {
-        return $this->belongsTo(EventProject::class, 'project_id');
+        return $this->belongsTo(EventProject::class, 'project_id')->withoutGlobalScope('organization');
     }
 
     public function brief(): BelongsTo

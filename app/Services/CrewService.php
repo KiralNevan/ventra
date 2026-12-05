@@ -43,12 +43,18 @@ final class CrewService
         }
 
         $token = Str::random(64);
+        $checkinExpiresAt = $project->event_date->copy()->addDay();
+
+        if ($checkinExpiresAt->isPast()) {
+            $checkinExpiresAt = now()->addDay();
+        }
 
         $assignment = $project->crewAssignments()->create([
             'crew_member_id' => $crewMember->id,
             'agreed_fee' => max(0, $agreedFee),
             'transport_allowance' => max(0, $transportAllowance),
             'checkin_token_hash' => hash('sha256', $token),
+            'checkin_expires_at' => $checkinExpiresAt,
         ]);
 
         return ['assignment' => $assignment, 'token' => $token];
@@ -59,6 +65,10 @@ final class CrewService
         return CrewAssignment::query()
             ->with(['project', 'crewMember'])
             ->where('checkin_token_hash', hash('sha256', $token))
+            ->where(function ($query): void {
+                $query->whereNull('checkin_expires_at')
+                    ->orWhere('checkin_expires_at', '>', now());
+            })
             ->first();
     }
 

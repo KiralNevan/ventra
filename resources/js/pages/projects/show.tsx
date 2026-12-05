@@ -80,6 +80,7 @@ export default function ProjectShow({
     crewAssignments,
     expenses,
     profit,
+    canManage,
 }: {
     project: ProjectDetail;
     files: ProjectFile[];
@@ -92,6 +93,7 @@ export default function ProjectShow({
     crewAssignments: CrewAssignmentData[];
     expenses: ExpenseData[];
     profit: ProfitData;
+    canManage: boolean;
 }) {
     const { flash } = usePage<SharedData>().props;
     const [copied, setCopied] = useState<string | null>(null);
@@ -150,20 +152,24 @@ export default function ProjectShow({
                                     Kontrol Rundown
                                 </Link>
                             </Button>
-                            {project.status !== 'COMPLETED' && (
-                                <Button variant="outline" onClick={() => router.post(route('projects.complete', { project: project.id }))}>
-                                    <CheckCircle2 className="size-4" />
-                                    Tandai Selesai
-                                </Button>
+                            {canManage && (
+                                <>
+                                    {project.status !== 'COMPLETED' && (
+                                        <Button variant="outline" onClick={() => router.post(route('projects.complete', { project: project.id }))}>
+                                            <CheckCircle2 className="size-4" />
+                                            Tandai Selesai
+                                        </Button>
+                                    )}
+                                    <Button variant="outline" onClick={rotate}>
+                                        <RefreshCw className="size-4" />
+                                        Perbarui Link
+                                    </Button>
+                                    <Button variant="destructive" onClick={destroy}>
+                                        <Trash2 className="size-4" />
+                                        Arsipkan
+                                    </Button>
+                                </>
                             )}
-                            <Button variant="outline" onClick={rotate}>
-                                <RefreshCw className="size-4" />
-                                Perbarui Link
-                            </Button>
-                            <Button variant="destructive" onClick={destroy}>
-                                <Trash2 className="size-4" />
-                                Arsipkan
-                            </Button>
                         </div>
                     </div>
                 </div>
@@ -255,32 +261,34 @@ export default function ProjectShow({
                         </CardContent>
                     </Card>
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Ringkasan</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-3 text-sm">
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">Nilai kontrak</span>
-                                <span className="font-medium">{currency.format(project.contract_value)}</span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">Portal PIN</span>
-                                <span>{project.has_portal_pin ? 'Aktif' : 'Tidak aktif'}</span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">Link kedaluwarsa</span>
-                                <span>{project.token_expires_at ? dateFormatter.format(new Date(project.token_expires_at)) : '-'}</span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <span className="text-muted-foreground">Versi</span>
-                                <span>v{project.version}</span>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    {canManage && (
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Ringkasan</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-3 text-sm">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-muted-foreground">Nilai kontrak</span>
+                                    <span className="font-medium">{currency.format(project.contract_value)}</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-muted-foreground">Portal PIN</span>
+                                    <span>{project.has_portal_pin ? 'Aktif' : 'Tidak aktif'}</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-muted-foreground">Link kedaluwarsa</span>
+                                    <span>{project.token_expires_at ? dateFormatter.format(new Date(project.token_expires_at)) : '-'}</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-muted-foreground">Versi</span>
+                                    <span>v{project.version}</span>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    )}
                 </div>
 
-                {project.description && (
+                {canManage && project.description && (
                     <Card>
                         <CardHeader>
                             <CardTitle>Catatan Internal</CardTitle>
@@ -291,43 +299,47 @@ export default function ProjectShow({
                     </Card>
                 )}
 
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Dokumen Proyek</CardTitle>
-                        <CardDescription>Kontrak dan moodboard. File disimpan privat dan diakses lewat signed URL.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-5">
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <FileUploadCard
-                                projectId={project.id}
-                                category="contract"
-                                title="Kontrak"
-                                description="PDF kontrak yang sudah ditandatangani."
-                                accept="application/pdf"
-                            />
-                            <FileUploadCard
-                                projectId={project.id}
-                                category="moodboard"
-                                title="Moodboard"
-                                description="JPG, PNG, atau WebP."
-                                accept="image/jpeg,image/png,image/webp"
-                            />
-                        </div>
-                        <FileList projectId={project.id} files={files} />
-                    </CardContent>
-                </Card>
+                {canManage && (
+                    <>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Dokumen Proyek</CardTitle>
+                                <CardDescription>Kontrak dan moodboard. File disimpan privat dan diakses lewat signed URL.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-5">
+                                <div className="grid gap-4 md:grid-cols-2">
+                                    <FileUploadCard
+                                        projectId={project.id}
+                                        category="contract"
+                                        title="Kontrak"
+                                        description="PDF kontrak yang sudah ditandatangani."
+                                        accept="application/pdf"
+                                    />
+                                    <FileUploadCard
+                                        projectId={project.id}
+                                        category="moodboard"
+                                        title="Moodboard"
+                                        description="JPG, PNG, atau WebP."
+                                        accept="image/jpeg,image/png,image/webp"
+                                    />
+                                </div>
+                                <FileList projectId={project.id} files={files} />
+                            </CardContent>
+                        </Card>
 
-                <BriefCard projectId={project.id} brief={brief} />
+                        <TermsCard projectId={project.id} terms={terms} />
 
-                <TermsCard projectId={project.id} terms={terms} />
+                        <ChangeRequestsCard projectId={project.id} changeRequests={changeRequests} />
 
-                <ChangeRequestsCard projectId={project.id} changeRequests={changeRequests} />
+                        <ProfitCard profit={profit} />
 
-                <ProfitCard profit={profit} />
+                        <CrewCard projectId={project.id} crewMembers={crewMembers} crewAssignments={crewAssignments} />
 
-                <CrewCard projectId={project.id} crewMembers={crewMembers} crewAssignments={crewAssignments} />
+                        <ExpensesCard projectId={project.id} expenses={expenses} />
+                    </>
+                )}
 
-                <ExpensesCard projectId={project.id} expenses={expenses} />
+                <BriefCard projectId={project.id} brief={brief} canManage={canManage} />
 
                 <Card>
                     <CardHeader>
@@ -566,7 +578,7 @@ function formatBytes(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function BriefCard({ projectId, brief }: { projectId: string; brief: BriefData | null }) {
+function BriefCard({ projectId, brief, canManage }: { projectId: string; brief: BriefData | null; canManage: boolean }) {
     const { data, setData, put, processing, errors } = useForm({
         content: brief?.content ?? '',
     });
@@ -591,7 +603,7 @@ function BriefCard({ projectId, brief }: { projectId: string; brief: BriefData |
                 </div>
                 <div className="flex items-center gap-2">
                     <Badge variant={brief?.is_locked ? 'default' : 'secondary'}>{brief?.status_label ?? 'Belum ada'}</Badge>
-                    {!brief?.is_locked && (
+                    {canManage && !brief?.is_locked && (
                         <Button size="sm" variant="outline" onClick={lock}>
                             <Lock className="size-4" />
                             Kunci
@@ -604,7 +616,7 @@ function BriefCard({ projectId, brief }: { projectId: string; brief: BriefData |
                     <textarea
                         value={data.content}
                         onChange={(event) => setData('content', event.target.value)}
-                        disabled={brief?.is_locked}
+                        disabled={brief?.is_locked || !canManage}
                         rows={6}
                         placeholder="Tulis brief acara: konsep, kebutuhan vendor, catatan klien..."
                         className="border-input bg-background focus-visible:ring-ring flex min-h-32 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-hidden disabled:opacity-70"
@@ -612,7 +624,7 @@ function BriefCard({ projectId, brief }: { projectId: string; brief: BriefData |
                     {errors.content && <p className="text-destructive text-sm">{errors.content}</p>}
                     <div className="flex items-center justify-between">
                         <p className="text-muted-foreground text-xs">Versi {brief?.version ?? 0}</p>
-                        {!brief?.is_locked && (
+                        {canManage && !brief?.is_locked && (
                             <Button type="submit" size="sm" disabled={processing}>
                                 Simpan Brief
                             </Button>

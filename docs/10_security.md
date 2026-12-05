@@ -52,3 +52,19 @@
 - [ ] Akses production dibatasi.
 - [ ] Prosedur insiden dan rotasi kredensial.
 - [ ] Log akses admin.
+
+## 7. Audit Backend 5 Desember 2026
+
+Temuan yang sudah diperbaiki:
+
+- [x] **Show Director bisa melihat data finansial** di halaman proyek, daftar proyek, dan dashboard. Sekarang `canManage` menyembunyikan kontrak, termin, CR, fee kru, expense, profit, dan dokumen.
+- [x] **Admin bisa mengundang owner** (privilege escalation). Sekarang hanya owner yang bisa mengundang owner.
+- [x] **Global scope tenant terbuka** saat organisasi belum di-resolve. Sekarang *fail closed* (`1 = 0`) dan relasi publik memakai scope eksplisit.
+- [x] **PIN portal hanya dibatasi per IP**. Sekarang ada limiter per token (5 percobaan / 15 menit).
+- [x] **Token check-in kru tidak kedaluwarsa**. Sekarang berlaku sampai H+1 acara.
+- [x] **Catatan internal rundown ikut terkirim ke vendor**. Sekarang `notes` tidak dikirim ke halaman publik.
+- [x] **Tidak ada security headers**. Sekarang `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS (HTTPS), dan `Cache-Control: no-store` untuk halaman token.
+- [x] **Dependency backend**. `composer audit` bersih.
+- [ ] **Dependency frontend/build**. `npm audit` masih menyisakan 8 advisory di dev/build dependencies (`typescript-eslint`, `brace-expansion`, `minimatch`); tidak dipakai saat runtime backend.
+- [ ] **Uji penetrasi eksternal** dan review legal sebelum produksi.
+

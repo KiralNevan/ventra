@@ -9,6 +9,7 @@ use App\Enums\ProjectStatus;
 use App\Models\EventProject;
 use App\Models\Organization;
 use App\Models\User;
+use App\Services\CurrentOrganization;
 use App\Services\MagicLinkService;
 use App\Services\OrganizationProvisioner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -165,6 +166,42 @@ class ProjectTest extends TestCase
         $rundownToken = app(MagicLinkService::class)->issue($project, MagicLinkService::RUNDOWN);
 
         $this->get(route('portal.show', ['token' => $rundownToken]))->assertNotFound();
+    }
+
+    public function test_show_director_does_not_receive_financial_data(): void
+    {
+        [$owner, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($owner, $organization);
+
+        $showDirector = User::factory()->create();
+        $organization->memberships()->create([
+            'user_id' => $showDirector->id,
+            'role' => MembershipRole::SHOW_DIRECTOR,
+        ]);
+
+        $this->actingAs($showDirector)
+            ->get(route('projects.show', $project))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('canManage', false)
+                ->where('project.contract_value', 0)
+                ->has('terms', 0)
+                ->has('files', 0)
+                ->where('profit.revenue', 0));
+    }
+
+    public function test_global_scope_fails_closed_without_organization_context(): void
+    {
+        [$owner, $organization] = $this->userWithOrganization();
+        $this->projectFor($owner, $organization);
+
+        app(CurrentOrganization::class)->forget();
+
+        $this->assertSame(0, EventProject::query()->count());
+        $this->assertSame(
+            1,
+            EventProject::query()->withoutGlobalScope('organization')->count(),
+        );
     }
 
     /**

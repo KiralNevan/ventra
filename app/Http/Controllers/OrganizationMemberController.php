@@ -68,6 +68,11 @@ final class OrganizationMemberController extends Controller
             'role' => ['required', 'in:owner,admin,show_director'],
         ]);
 
+        if ($data['role'] === MembershipRole::OWNER->value
+            && ! $request->user()->hasRoleIn($organization, MembershipRole::OWNER)) {
+            abort(403, 'Hanya owner yang bisa mengundang owner lain.');
+        }
+
         $result = $invitations->invite(
             $organization,
             $data['email'],

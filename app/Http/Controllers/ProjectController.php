@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\MembershipRole;
 use App\Enums\ProjectStatus;
 use App\Models\ChangeRequest;
 use App\Models\CrewAssignment;
@@ -31,6 +32,8 @@ final class ProjectController extends Controller
     public function index(Request $request): Response
     {
         $search = $request->string('search')->toString();
+        $organization = app(CurrentOrganization::class)->require();
+        $canManage = $request->user()->hasRoleIn($organization, MembershipRole::OWNER, MembershipRole::ADMIN);
 
         $projects = EventProject::query()
             ->when($search !== '', function ($query) use ($search): void {
@@ -42,11 +45,12 @@ final class ProjectController extends Controller
             ->orderByDesc('event_date')
             ->paginate(12)
             ->withQueryString()
-            ->through(fn (EventProject $project): array => $this->summary($project));
+            ->through(fn (EventProject $project): array => $this->summary($project, $canManage));
 
         return Inertia::render('projects/index', [
             'projects' => $projects,
             'filters' => ['search' => $search],
+            'canManage' => $canManage,
         ]);
     }
 
@@ -94,9 +98,12 @@ final class ProjectController extends Controller
             ->with('rundown_url', $links->rundownUrl($tokens[MagicLinkService::RUNDOWN]));
     }
 
-    public function show(EventProject $project): Response
+    public function show(Request $request, EventProject $project): Response
     {
         Gate::authorize('view', $project);
+
+        $organization = app(CurrentOrganization::class)->require();
+        $canManage = $request->user()->hasRoleIn($organization, MembershipRole::OWNER, MembershipRole::ADMIN);
 
         $fileUrls = app(ProjectFileService::class);
 
@@ -201,11 +208,22 @@ final class ProjectController extends Controller
             ])
             ->all();
 
+        if (! $canManage) {
+            $projectFiles = [];
+            $sourceProjects = [];
+            $terms = [];
+            $changeRequests = [];
+            $crewMembers = [];
+            $crewAssignments = [];
+            $expenses = [];
+        }
+
         return Inertia::render('projects/show', [
-            'project' => $this->detail($project),
+            'project' => $this->detail($project, $canManage),
             'files' => $projectFiles,
             'rundownItems' => $rundownItems,
             'sourceProjects' => $sourceProjects,
+            'canManage' => $canManage,
             'brief' => $brief === null ? null : [
                 'content' => $brief->content,
                 'status' => $brief->status->value,
@@ -219,7 +237,18 @@ final class ProjectController extends Controller
             'crewMembers' => $crewMembers,
             'crewAssignments' => $crewAssignments,
             'expenses' => $expenses,
-            'profit' => app(ProfitService::class)->summary($project),
+            'profit' => $canManage
+                ? app(ProfitService::class)->summary($project)
+                : [
+                    'revenue' => 0,
+                    'change_request_revenue' => 0,
+                    'crew_cost' => 0,
+                    'expense_cost' => 0,
+                    'cost' => 0,
+                    'profit' => 0,
+                    'cash_in' => 0,
+                    'margin_percent' => 0,
+                ],
         ]);
     }
 
@@ -279,7 +308,7 @@ final class ProjectController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function summary(EventProject $project): array
+    private function summary(EventProject $project, bool $canManage = true): array
     {
         return [
             'id' => $project->id,
@@ -289,17 +318,17 @@ final class ProjectController extends Controller
             'venue' => $project->venue,
             'status' => $project->status->value,
             'status_label' => $project->status->label(),
-            'contract_value' => $project->contract_value,
+            'contract_value' => $canManage ? $project->contract_value : 0,
         ];
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function detail(EventProject $project): array
+    private function detail(EventProject $project, bool $canManage = true): array
     {
         return [
-            ...$this->summary($project),
+            ...$this->summary($project, $canManage),
             'client_phone' => $project->client_phone,
             'description' => $project->description,
             'timezone' => $project->timezone,

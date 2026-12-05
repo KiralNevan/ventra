@@ -20,7 +20,13 @@ trait BelongsToOrganization
                     $builder->getModel()->getTable().'.organization_id',
                     $organizationId,
                 );
+
+                return;
             }
+
+            // Fail closed: jangan pernah mengembalikan data tenant lintas
+            // organisasi ketika konteks organisasi belum di-resolve.
+            $builder->whereRaw('1 = 0');
         });
 
         static::creating(function (Model $model): void {

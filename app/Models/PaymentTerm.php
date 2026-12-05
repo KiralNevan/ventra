@@ -40,7 +40,7 @@ class PaymentTerm extends Model implements Payable
 
     public function project(): BelongsTo
     {
-        return $this->belongsTo(EventProject::class, 'project_id');
+        return $this->belongsTo(EventProject::class, 'project_id')->withoutGlobalScope('organization');
     }
 
     public function proofFile(): BelongsTo

@@ -18,6 +18,7 @@ class CrewAssignment extends Model
         'agreed_fee',
         'transport_allowance',
         'checkin_token_hash',
+        'checkin_expires_at',
         'checked_in_at',
         'checkin_lat',
         'checkin_lng',
@@ -32,6 +33,7 @@ class CrewAssignment extends Model
         return [
             'agreed_fee' => 'integer',
             'transport_allowance' => 'integer',
+            'checkin_expires_at' => 'datetime',
             'checked_in_at' => 'datetime',
             'checkin_lat' => 'float',
             'checkin_lng' => 'float',
@@ -40,7 +42,7 @@ class CrewAssignment extends Model
 
     public function project(): BelongsTo
     {
-        return $this->belongsTo(EventProject::class, 'project_id');
+        return $this->belongsTo(EventProject::class, 'project_id')->withoutGlobalScope('organization');
     }
 
     public function crewMember(): BelongsTo

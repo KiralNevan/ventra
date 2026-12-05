@@ -17,6 +17,7 @@ use App\Services\ProjectFileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -96,11 +97,23 @@ final class ClientPortalController extends Controller
             'pin' => ['required', 'digits:4'],
         ]);
 
+        $limiterKey = 'portal-pin:'.hash('sha256', $token);
+
+        if (RateLimiter::tooManyAttempts($limiterKey, 5)) {
+            throw ValidationException::withMessages([
+                'pin' => 'Terlalu banyak percobaan. Coba lagi dalam 15 menit.',
+            ]);
+        }
+
         if (! Hash::check((string) $request->input('pin'), (string) $project->portal_pin_hash)) {
+            RateLimiter::hit($limiterKey, 900);
+
             throw ValidationException::withMessages([
                 'pin' => 'PIN tidak sesuai.',
             ]);
         }
+
+        RateLimiter::clear($limiterKey);
 
         $request->session()->put($this->sessionKey($project), true);
 

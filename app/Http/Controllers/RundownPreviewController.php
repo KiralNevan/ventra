@@ -28,7 +28,7 @@ final class RundownPreviewController extends Controller
                 'status_label' => $project->status->label(),
                 'timezone' => $project->timezone,
             ],
-            'items' => $presenter->items($project),
+            'items' => $presenter->items($project, false),
             'broadcast' => $presenter->activeBroadcast($project),
         ]);
     }
@@ -41,7 +41,7 @@ final class RundownPreviewController extends Controller
 
         return response()->json([
             'version' => $project->version,
-            'items' => $presenter->items($project),
+            'items' => $presenter->items($project, false),
             'broadcast' => $presenter->activeBroadcast($project),
         ]);
     }
