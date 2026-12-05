@@ -12,6 +12,7 @@ use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaymentTermController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectFileController;
+use App\Http\Controllers\RundownController;
 use App\Http\Controllers\RundownCopyController;
 use App\Http\Controllers\RundownImportController;
 use App\Http\Controllers\RundownPreviewController;
@@ -66,6 +67,10 @@ Route::get('/r/{token}', [RundownPreviewController::class, 'show'])
     ->middleware('throttle:120,1')
     ->name('rundown.show');
 
+Route::get('/r/{token}/snapshot', [RundownPreviewController::class, 'snapshot'])
+    ->middleware('throttle:120,1')
+    ->name('rundown.snapshot');
+
 Route::get('/files/{file}/download', [ProjectFileController::class, 'download'])
     ->middleware('signed')
     ->name('files.download');
@@ -89,6 +94,18 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('projects/{project}/rundown/copy', [RundownCopyController::class, 'store'])
         ->name('projects.rundown.copy');
+
+    Route::get('projects/{project}/rundown/control', [RundownController::class, 'control'])
+        ->name('projects.rundown.control');
+
+    Route::patch('projects/{project}/rundown/shift', [RundownController::class, 'shift'])
+        ->name('projects.rundown.shift');
+
+    Route::post('projects/{project}/rundown/broadcast', [RundownController::class, 'broadcast'])
+        ->name('projects.rundown.broadcast');
+
+    Route::patch('projects/{project}/rundown/items/{item}/status', [RundownController::class, 'status'])
+        ->name('projects.rundown.status');
 
     Route::post('projects/{project}/terms', [PaymentTermController::class, 'store'])
         ->name('projects.terms.store');

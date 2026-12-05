@@ -25,6 +25,7 @@ import {
     ExternalLink,
     FileText,
     Image,
+    ListOrdered,
     Lock,
     MapPin,
     Plus,
@@ -128,6 +129,12 @@ export default function ProjectShow({
                             </p>
                         </div>
                         <div className="flex gap-2">
+                            <Button asChild variant="outline">
+                                <Link href={route('projects.rundown.control', { project: project.id })}>
+                                    <ListOrdered className="size-4" />
+                                    Kontrol Rundown
+                                </Link>
+                            </Button>
                             <Button variant="outline" onClick={rotate}>
                                 <RefreshCw className="size-4" />
                                 Perbarui Link

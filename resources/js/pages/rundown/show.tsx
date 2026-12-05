@@ -2,7 +2,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type RundownItem } from '@/types';
 import { Head } from '@inertiajs/react';
-import { CalendarDays, Lock, MapPin } from 'lucide-react';
+import { CalendarDays, Lock, MapPin, WifiOff } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 interface RundownProject {
     title: string;
@@ -13,13 +14,83 @@ interface RundownProject {
     timezone: string;
 }
 
+interface Broadcast {
+    id: string;
+    message: string;
+    severity: string;
+    created_at: string | null;
+}
+
 const dateFormatter = new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
 });
 
-export default function RundownShow({ project, items }: { project: RundownProject; items: RundownItem[] }) {
+export default function RundownShow({
+    token,
+    project,
+    items: initialItems,
+    broadcast: initialBroadcast,
+}: {
+    token: string;
+    project: RundownProject;
+    items: RundownItem[];
+    broadcast: Broadcast | null;
+}) {
+    const [items, setItems] = useState<RundownItem[]>(initialItems);
+    const [broadcast, setBroadcast] = useState<Broadcast | null>(initialBroadcast);
+    const [offline, setOffline] = useState(false);
+    const [roleFilter, setRoleFilter] = useState('ALL');
+
+    const roles = Array.from(new Set(items.flatMap((item) => item.target_roles))).sort();
+    const visibleItems = roleFilter === 'ALL' ? items : items.filter((item) => item.target_roles.includes(roleFilter));
+
+    useEffect(() => {
+        const cacheKey = `rundown:${token}`;
+
+        try {
+            const cached = localStorage.getItem(cacheKey);
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (Array.isArray(parsed.items)) setItems(parsed.items);
+                if (parsed.broadcast !== undefined) setBroadcast(parsed.broadcast);
+            }
+        } catch {
+            // ignore corrupt cache
+        }
+
+        let active = true;
+
+        const load = async () => {
+            try {
+                const response = await fetch(route('rundown.snapshot', { token }), {
+                    headers: { Accept: 'application/json' },
+                });
+
+                if (!response.ok) throw new Error('Snapshot failed');
+
+                const data = await response.json();
+                if (!active) return;
+
+                setItems(data.items);
+                setBroadcast(data.broadcast);
+                setOffline(false);
+                localStorage.setItem(cacheKey, JSON.stringify({ items: data.items, broadcast: data.broadcast, version: data.version }));
+            } catch {
+                if (active) setOffline(true);
+            }
+        };
+
+        load();
+        const interval = window.setInterval(load, 5000);
+
+        return () => {
+            active = false;
+            window.clearInterval(interval);
+        };
+    }, [token]);
+
     return (
         <div className="bg-muted/30 min-h-screen">
             <Head title={`Rundown ${project.title}`} />
@@ -35,6 +106,27 @@ export default function RundownShow({ project, items }: { project: RundownProjec
             </header>
 
             <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4 md:p-6">
+                {offline && (
+                    <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                        <WifiOff className="size-4" />
+                        Mode offline — menampilkan jadwal terakhir. Akan sinkron saat sinyal kembali.
+                    </div>
+                )}
+
+                {broadcast && (
+                    <div
+                        className={`rounded-lg border p-3 text-sm ${
+                            broadcast.severity === 'danger'
+                                ? 'border-red-200 bg-red-50 text-red-800'
+                                : broadcast.severity === 'warning'
+                                  ? 'border-amber-200 bg-amber-50 text-amber-800'
+                                  : 'border-sky-200 bg-sky-50 text-sky-800'
+                        }`}
+                    >
+                        {broadcast.message}
+                    </div>
+                )}
+
                 <Card>
                     <CardHeader>
                         <CardTitle>Informasi Acara</CardTitle>
@@ -62,13 +154,31 @@ export default function RundownShow({ project, items }: { project: RundownProjec
                         <CardTitle>Jadwal</CardTitle>
                     </CardHeader>
                     <CardContent>
+                        <div className="mb-3 flex items-center gap-2">
+                            <span className="text-muted-foreground text-xs">Filter peran:</span>
+                            <select
+                                value={roleFilter}
+                                onChange={(event) => setRoleFilter(event.target.value)}
+                                className="border-input bg-background flex h-8 rounded-md border px-2 text-sm"
+                            >
+                                <option value="ALL">Semua</option>
+                                {roles.map((role) => (
+                                    <option key={role} value={role}>
+                                        {role}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
                         {items.length === 0 ? (
                             <p className="text-muted-foreground text-sm">
                                 Rundown belum disusun. Halaman ini akan menampilkan jadwal live pada Hari-H.
                             </p>
+                        ) : visibleItems.length === 0 ? (
+                            <p className="text-muted-foreground text-sm">Tidak ada sesi untuk peran ini.</p>
                         ) : (
                             <div className="divide-y">
-                                {items.map((item) => (
+                                {visibleItems.map((item) => (
                                     <div key={item.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between">
                                         <div className="flex gap-3">
                                             <span className="text-muted-foreground w-24 shrink-0 text-sm tabular-nums">
