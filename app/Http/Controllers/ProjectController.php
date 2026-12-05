@@ -6,8 +6,11 @@ namespace App\Http\Controllers;
 
 use App\Enums\ProjectStatus;
 use App\Models\EventProject;
+use App\Models\File;
+use App\Models\RundownItem;
 use App\Services\CurrentOrganization;
 use App\Services\MagicLinkService;
+use App\Services\ProjectFileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -89,8 +92,43 @@ final class ProjectController extends Controller
     {
         Gate::authorize('view', $project);
 
+        $fileUrls = app(ProjectFileService::class);
+
+        $projectFiles = $project->files()
+            ->latest()
+            ->get()
+            ->map(fn (File $file): array => [
+                'id' => $file->id,
+                'category' => $file->category,
+                'name' => $file->original_name,
+                'mime_type' => $file->mime_type,
+                'size' => $file->size,
+                'url' => $fileUrls->downloadUrl($file),
+            ])
+            ->all();
+
+        $rundownItems = $project->rundownItems()
+            ->get()
+            ->map(fn (RundownItem $item): array => $this->rundownItem($project, $item))
+            ->all();
+
+        $sourceProjects = EventProject::query()
+            ->whereKeyNot($project->getKey())
+            ->orderByDesc('event_date')
+            ->take(10)
+            ->get()
+            ->map(fn (EventProject $source): array => [
+                'id' => $source->id,
+                'title' => $source->title,
+                'event_date' => $source->event_date?->toDateString(),
+            ])
+            ->all();
+
         return Inertia::render('projects/show', [
             'project' => $this->detail($project),
+            'files' => $projectFiles,
+            'rundownItems' => $rundownItems,
+            'sourceProjects' => $sourceProjects,
         ]);
     }
 
@@ -169,6 +207,24 @@ final class ProjectController extends Controller
             'has_portal_pin' => $project->hasPortalPin(),
             'token_expires_at' => $project->token_expires_at?->toIso8601String(),
             'created_at' => $project->created_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function rundownItem(EventProject $project, RundownItem $item): array
+    {
+        return [
+            'id' => $item->id,
+            'order_index' => $item->order_index,
+            'session_name' => $item->session_name,
+            'start' => $item->scheduled_start?->copy()->timezone($project->timezone)->format('H:i'),
+            'end' => $item->scheduled_end?->copy()->timezone($project->timezone)->format('H:i'),
+            'target_roles' => $item->target_roles ?? ['ALL'],
+            'fixed_anchor' => $item->fixed_anchor,
+            'notes' => $item->notes,
+            'item_status' => $item->item_status,
         ];
     }
 }

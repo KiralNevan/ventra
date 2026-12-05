@@ -72,6 +72,33 @@ export interface ProjectDetail extends ProjectSummary {
     created_at: string | null;
 }
 
+export interface ProjectFile {
+    id: string;
+    category: string;
+    name: string;
+    mime_type: string | null;
+    size: number;
+    url: string;
+}
+
+export interface RundownItem {
+    id: string;
+    order_index: number;
+    session_name: string;
+    start: string | null;
+    end: string | null;
+    target_roles: string[];
+    fixed_anchor: boolean;
+    notes: string | null;
+    item_status: string;
+}
+
+export interface SourceProject {
+    id: string;
+    title: string;
+    event_date: string | null;
+}
+
 export interface SharedData {
     name: string;
     quote: { message: string; author: string };

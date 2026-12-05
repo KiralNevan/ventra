@@ -9,6 +9,8 @@ use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class EventProject extends Model
@@ -62,6 +64,16 @@ class EventProject extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function files(): MorphMany
+    {
+        return $this->morphMany(File::class, 'attachable');
+    }
+
+    public function rundownItems(): HasMany
+    {
+        return $this->hasMany(RundownItem::class, 'project_id')->orderBy('order_index');
     }
 
     public function hasPortalPin(): bool

@@ -163,9 +163,9 @@ Target: EO bisa membuat proyek, mengimpor rundown, dan membagikan portal.
 | [x] | S1-05 | Magic link generator | `client_token`, `rundown_token`, `checkin_token`; hash di DB; expiry; rotasi | D-05 | M |
 | [x] | S1-06 | PIN portal + rate limit | PIN 4 digit Argon2; 5 gagal = lock 15 menit; test | D-05 | S |
 | [x] | S1-07 | Client portal shell | Halaman publik menampilkan ringkasan proyek dan status; tanpa login | D-02 | M |
-| [ ] | S1-08 | Upload kontrak & moodboard | File tersimpan; signed URL; hanya org terkait yang bisa akses | D-09 | M |
-| [ ] | S1-09 | Import Excel/CSV rundown | Template, validasi, preview, commit; error baris jelas | D-06 | M |
-| [ ] | S1-10 | Copy dari acara sebelumnya | Duplikasi rundown + item; tanggal disesuaikan | D-06 | S |
+| [x] | S1-08 | Upload kontrak & moodboard | File tersimpan; signed URL; hanya org terkait yang bisa akses | D-09 | M |
+| [~] | S1-09 | Import CSV rundown (XLSX post-pilot) | Template, validasi, commit; error baris jelas | D-06 | M |
+| [x] | S1-10 | Copy dari acara sebelumnya | Duplikasi rundown + item; tanggal disesuaikan | D-06 | S |
 | [x] | S1-11 | Dashboard + daftar proyek | Filter status; empty state; responsive 360px | D-02 | M |
 | [~] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
 | [x] | S1-13 | Landing page + pricing + signup CTA | Halaman publik menjelaskan Ventra, paket, dan CTA daftar | D-02 | M |
@@ -535,6 +535,7 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Plan | Decision register + technical design + payment module | Siap scaffold |
 | 5 Des 2026 | Phase 0 | Scaffold Laravel 12 + React Starter v1.0.1, integrasi payment, migrasi, build | 31 test lulus; domain belum resolve; Postgres/Redis belum aktif |
 | 5 Des 2026 | Sprint 1 | Organisasi, membership, project CRUD, magic link, PIN, portal shell, landing page | 41 test lulus; upload & import belum |
+| 5 Des 2026 | Sprint 1 | Upload kontrak/moodboard, import CSV, copy rundown, halaman rundown | 50 test lulus |
 | 5 Des 2026 | PR | [PR #1](https://github.com/KiralNevan/ventra/pull/1) | Phase 0 + fondasi Sprint 1 |
 | | | | |
 | | | | |

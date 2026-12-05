@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\RundownItem;
 use App\Services\MagicLinkService;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -25,7 +26,19 @@ final class RundownPreviewController extends Controller
                 'status_label' => $project->status->label(),
                 'timezone' => $project->timezone,
             ],
-            'items' => [],
+            'items' => $project->rundownItems()
+                ->get()
+                ->map(fn (RundownItem $item): array => [
+                    'id' => $item->id,
+                    'session_name' => $item->session_name,
+                    'start' => $item->scheduled_start?->copy()->timezone($project->timezone)->format('H:i'),
+                    'end' => $item->scheduled_end?->copy()->timezone($project->timezone)->format('H:i'),
+                    'target_roles' => $item->target_roles ?? ['ALL'],
+                    'fixed_anchor' => $item->fixed_anchor,
+                    'notes' => $item->notes,
+                    'item_status' => $item->item_status,
+                ])
+                ->all(),
         ]);
     }
 }
