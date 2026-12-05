@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { formatShortDate } from './format';
-import { Panel, PanelHeading, PanelLegend } from './panel';
+import { AvatarStack, Panel, PanelHeading, PanelLegend } from './panel';
 import { type ReadinessProject } from './types';
 
 function dayLabel(days: number): string {
@@ -20,7 +20,9 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
 
     return (
         <Panel>
-            <PanelHeading title="Kesiapan rundown" actionHref={route('projects.index')} actionLabel="Buka proyek" />
+            <PanelHeading title="Kesiapan rundown" actionHref={route('projects.index')} actionLabel="Buka proyek">
+                <p className="text-dash-muted mt-1 text-[11px]">Progres sesi dan kru dari acara terdekat.</p>
+            </PanelHeading>
 
             {projects.length === 0 ? (
                 <div className="flex flex-1 flex-col justify-center py-5">
@@ -84,7 +86,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                         </div>
                                     )}
 
-                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]">
+                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px]">
                                         {project.total === 0 ? (
                                             <span>Belum ada sesi rundown</span>
                                         ) : (
@@ -94,6 +96,17 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                                 <span>{project.pending} menunggu</span>
                                             </>
                                         )}
+
+                                        <span className="ml-auto flex items-center gap-1.5">
+                                            {project.crew_count > 0 ? (
+                                                <>
+                                                    <AvatarStack initials={project.crew_initials} compact />
+                                                    <span>{project.crew_count} kru</span>
+                                                </>
+                                            ) : (
+                                                <span>Belum ada kru</span>
+                                            )}
+                                        </span>
                                     </div>
                                 </Link>
                             );

@@ -7,7 +7,9 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
     if (payment === null || payment.billed_total === 0) {
         return (
             <Panel>
-                <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek" />
+                <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek">
+                    <p className="text-dash-muted mt-1 text-[11px]">Tagihan klien, penerimaan, dan sisa pembayaran.</p>
+                </PanelHeading>
 
                 <div className="flex flex-1 flex-col justify-center py-4">
                     <p className="font-display text-dash-ink text-3xl font-bold tracking-tight">Belum ada termin</p>
@@ -30,7 +32,9 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
     return (
         <Panel>
-            <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek" />
+            <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek">
+                <p className="text-dash-muted mt-1 text-[11px]">Arus tagihan dan penerimaan enam bulan terakhir.</p>
+            </PanelHeading>
 
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>

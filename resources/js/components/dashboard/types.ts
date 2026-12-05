@@ -24,6 +24,8 @@ export type ReadinessProject = {
     in_progress: number;
     pending: number;
     readiness: number;
+    crew_count: number;
+    crew_initials: string[];
 };
 
 export type CalendarEvent = {
@@ -46,6 +48,7 @@ export type DashboardStats = {
     active_projects: number;
     upcoming_projects: number;
     contract_value: number;
+    crew_members: number;
 };
 
 export type DashboardActionKind = 'payment_overdue' | 'payment_pending' | 'rundown_low' | 'rundown_missing' | 'crew_missing';

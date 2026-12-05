@@ -82,6 +82,7 @@ class DashboardTest extends TestCase
                 ->where('stats.total_projects', 1)
                 ->where('stats.active_projects', 1)
                 ->where('stats.contract_value', 50_000_000)
+                ->where('stats.crew_members', 0)
                 ->where('payment.collection_rate', 50)
                 ->where('payment.collected_total', 25_000_000)
                 ->where('payment.outstanding_total', 25_000_000)

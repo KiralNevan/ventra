@@ -3,6 +3,7 @@ import { CalendarPanel } from '@/components/dashboard/calendar-panel';
 import { NextEventPanel } from '@/components/dashboard/next-event-panel';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
+import { DashboardStatsStrip } from '@/components/dashboard/stats-strip';
 import {
     type CalendarEvent,
     type DashboardAction,
@@ -154,7 +155,11 @@ export default function Dashboard({
                     </div>
                 </div>
 
-                <div className="mt-6 grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-12">
+                <div className="dash-rise mt-6" style={{ animationDelay: '50ms' }}>
+                    <DashboardStatsStrip stats={stats} readiness={readiness} />
+                </div>
+
+                <div className="mt-4 grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-12">
                     <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-8 xl:col-start-1 xl:row-start-1" style={{ animationDelay: '70ms' }}>
                         <NextEventPanel event={nextEvent} canManage={canManage} />
                     </div>
