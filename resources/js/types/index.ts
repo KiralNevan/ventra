@@ -2,11 +2,20 @@ import { LucideIcon } from 'lucide-react';
 
 export interface Auth {
     user: User;
+    currentOrganization: Organization | null;
+    role: string | null;
 }
 
 export interface BreadcrumbItem {
     title: string;
     href: string;
+}
+
+export interface Flash {
+    success: string | null;
+    error: string | null;
+    client_url: string | null;
+    rundown_url: string | null;
 }
 
 export interface NavGroup {
@@ -21,10 +30,53 @@ export interface NavItem {
     isActive?: boolean;
 }
 
+export interface Organization {
+    id: string;
+    name: string;
+    slug: string;
+    plan_tier: string;
+}
+
+export interface Paginated<T> {
+    data: T[];
+    current_page: number;
+    last_page: number;
+    from: number | null;
+    to: number | null;
+    total: number;
+    links: Array<{
+        url: string | null;
+        label: string;
+        active: boolean;
+    }>;
+}
+
+export interface ProjectSummary {
+    id: string;
+    title: string;
+    client_name: string;
+    event_date: string | null;
+    venue: string | null;
+    status: string;
+    status_label: string;
+    contract_value: number;
+}
+
+export interface ProjectDetail extends ProjectSummary {
+    client_phone: string;
+    description: string | null;
+    timezone: string;
+    version: number;
+    has_portal_pin: boolean;
+    token_expires_at: string | null;
+    created_at: string | null;
+}
+
 export interface SharedData {
     name: string;
     quote: { message: string; author: string };
     auth: Auth;
+    flash: Flash;
     [key: string]: unknown;
 }
 
@@ -34,7 +86,8 @@ export interface User {
     email: string;
     avatar?: string;
     email_verified_at: string | null;
+    current_organization_id: string | null;
     created_at: string;
     updated_at: string;
-    [key: string]: unknown; // This allows for additional properties...
+    [key: string]: unknown;
 }

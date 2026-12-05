@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\CurrentOrganization;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -38,12 +39,29 @@ class HandleInertiaRequests extends Middleware
     {
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
 
+        $user = $request->user();
+        $currentOrganization = app(CurrentOrganization::class)->get();
+
         return array_merge(parent::share($request), [
-            ...parent::share($request),
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user,
+                'currentOrganization' => $currentOrganization?->only([
+                    'id',
+                    'name',
+                    'slug',
+                    'plan_tier',
+                ]),
+                'role' => $user !== null && $currentOrganization !== null
+                    ? $user->roleIn($currentOrganization)?->value
+                    : null,
+            ],
+            'flash' => [
+                'success' => $request->session()->get('success'),
+                'error' => $request->session()->get('error'),
+                'client_url' => $request->session()->get('client_url'),
+                'rundown_url' => $request->session()->get('rundown_url'),
             ],
         ]);
     }

@@ -74,7 +74,7 @@ support runbook, dan legal minimum.
 - [x] Dokumen PRD/03/05 diberi catatan sumber kebenaran
 - [x] `todo.md` dibuat sebagai backlog eksekusi
 - [x] Repo Laravel di-scaffold
-- [ ] Sprint 1 dimulai
+- [x] Sprint 1 dimulai
 
 ### 0.1 Keputusan Produk yang Sudah Dikunci
 
@@ -156,20 +156,20 @@ Target: EO bisa membuat proyek, mengimpor rundown, dan membagikan portal.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [ ] | S1-01 | Auth email/password + Google | Register, login, logout, verifikasi email, reset password; Google login jalan | D-05 | M |
-| [ ] | S1-02 | Organizations, memberships, roles | User bisa punya >1 organisasi; role owner/admin/show_director; undangan anggota | D-05 | M |
-| [ ] | S1-03 | Tenant isolation | Global scope + policy; test user org A tidak bisa akses org B | D-05 | M |
-| [ ] | S1-04 | Project CRUD + status | Buat/edit/arsip proyek; tanggal, venue, nilai kontrak, timezone | D-01 | M |
-| [ ] | S1-05 | Magic link generator | `client_token`, `rundown_token`, `checkin_token`; hash di DB; expiry; rotasi | D-05 | M |
-| [ ] | S1-06 | PIN portal + rate limit | PIN 4 digit Argon2; 5 gagal = lock 15 menit; test | D-05 | S |
-| [ ] | S1-07 | Client portal shell | Halaman publik menampilkan ringkasan proyek dan status; tanpa login | D-02 | M |
+| [~] | S1-01 | Auth email/password + Google | Register, login, logout, verifikasi email, reset password; Google login jalan | D-05 | M |
+| [~] | S1-02 | Organizations, memberships, roles | User bisa punya >1 organisasi; role owner/admin/show_director; undangan anggota | D-05 | M |
+| [x] | S1-03 | Tenant isolation | Global scope + policy; test user org A tidak bisa akses org B | D-05 | M |
+| [~] | S1-04 | Project CRUD + status | Buat/edit/arsip proyek; tanggal, venue, nilai kontrak, timezone | D-01 | M |
+| [x] | S1-05 | Magic link generator | `client_token`, `rundown_token`, `checkin_token`; hash di DB; expiry; rotasi | D-05 | M |
+| [x] | S1-06 | PIN portal + rate limit | PIN 4 digit Argon2; 5 gagal = lock 15 menit; test | D-05 | S |
+| [x] | S1-07 | Client portal shell | Halaman publik menampilkan ringkasan proyek dan status; tanpa login | D-02 | M |
 | [ ] | S1-08 | Upload kontrak & moodboard | File tersimpan; signed URL; hanya org terkait yang bisa akses | D-09 | M |
 | [ ] | S1-09 | Import Excel/CSV rundown | Template, validasi, preview, commit; error baris jelas | D-06 | M |
 | [ ] | S1-10 | Copy dari acara sebelumnya | Duplikasi rundown + item; tanggal disesuaikan | D-06 | S |
-| [ ] | S1-11 | Dashboard + daftar proyek | Filter status; empty state; responsive 360px | D-02 | M |
-| [ ] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
-| [ ] | S1-13 | Landing page + pricing + signup CTA | Halaman publik menjelaskan Ventra, paket, dan CTA daftar | D-02 | M |
-| [ ] | S1-14 | Onboarding organisasi pertama | Setelah daftar, user membuat organisasi + proyek pertama | D-05 | S |
+| [x] | S1-11 | Dashboard + daftar proyek | Filter status; empty state; responsive 360px | D-02 | M |
+| [~] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
+| [x] | S1-13 | Landing page + pricing + signup CTA | Halaman publik menjelaskan Ventra, paket, dan CTA daftar | D-02 | M |
+| [x] | S1-14 | Onboarding organisasi pertama | Setelah daftar, user membuat organisasi + proyek pertama | D-05 | S |
 | [ ] | S1-15 | Deploy Sprint 1 ke staging | Smoke test manual lulus; tidak ada error di Sentry | — | S |
 
 **Exit criteria Sprint 1:**
@@ -534,6 +534,7 @@ corporate EO atau alat rundown murni.
 |---|---|---|---|
 | 5 Des 2026 | Plan | Decision register + technical design + payment module | Siap scaffold |
 | 5 Des 2026 | Phase 0 | Scaffold Laravel 12 + React Starter v1.0.1, integrasi payment, migrasi, build | 31 test lulus; domain belum resolve; Postgres/Redis belum aktif |
+| 5 Des 2026 | Sprint 1 | Organisasi, membership, project CRUD, magic link, PIN, portal shell, landing page | 41 test lulus; upload & import belum |
 | | | | |
 | | | | |
 
