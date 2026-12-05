@@ -1,3 +1,4 @@
+import AppLogoIcon from '@/components/app-logo-icon';
 import { diffDays, initialsOf, parseDateOnly } from '@/components/dashboard/format';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
@@ -132,10 +133,10 @@ export default function Dashboard({
                     <SidebarTrigger className="text-dash-muted hover:text-dash-ink size-9 rounded-full border border-white/10 bg-white/[0.035] hover:bg-white/[0.07]" />
 
                     <Link href="/dashboard" className="mr-1 hidden items-center gap-2 sm:flex">
-                        <span className="bg-dash-lime font-display flex size-8 items-center justify-center rounded-full text-sm font-black text-[#071006]">
-                            V
+                        <span className="bg-dash-lime flex size-8 items-center justify-center rounded-full text-[#071006]">
+                            <AppLogoIcon className="size-5" />
                         </span>
-                        <span className="font-display text-dash-ink text-[11px] font-bold tracking-[0.26em] uppercase">Ventra</span>
+                        <span className="font-display text-dash-ink text-[11px] font-bold tracking-[0.26em] uppercase">Ravlo</span>
                     </Link>
 
                     <nav className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.035] p-1" aria-label="Navigasi utama">

@@ -1,6 +1,6 @@
-# Product Requirements Document (PRD) & Spesifikasi Pengembangan — Ventra (MVP)
+# Product Requirements Document (PRD) & Spesifikasi Pengembangan — Ravlo (MVP)
 
-**Produk:** Ventra — Event & Crew Operating System  
+**Produk:** Ravlo — Event & Crew Operating System  
 **Versi:** 2.1 (Fokus Pengembangan Produk & Teknis MVP)  
 **Tanggal:** 5 Desember 2026  
 **Fokus Dokumen:** Persona, Ruang Lingkup MVP, Spesifikasi Fungsional, Arsitektur Sistem, Roadmap Sprint, & 4 Diagram UML
@@ -11,7 +11,7 @@
 
 ## 1. Tujuan Pengembangan MVP
 
-Membangun versi awal (**MVP**) aplikasi web/PWA **Ventra** yang ringan, *mobile-first*, dan siap dipakai di lapangan oleh EO/WO pada akhir pekan. Fokus utama MVP adalah menyelesaikan dua titik paling krusial: **arus kas & kepastian *brief* sebelum acara**, serta **sinkronisasi *rundown* *real-time* di Hari-H**.
+Membangun versi awal (**MVP**) aplikasi web/PWA **Ravlo** yang ringan, *mobile-first*, dan siap dipakai di lapangan oleh EO/WO pada akhir pekan. Fokus utama MVP adalah menyelesaikan dua titik paling krusial: **arus kas & kepastian *brief* sebelum acara**, serta **sinkronisasi *rundown* *real-time* di Hari-H**.
 
 ## 2. Persona & Hak Akses (*Role Matrix*)
 
@@ -26,7 +26,7 @@ Membangun versi awal (**MVP**) aplikasi web/PWA **Ventra** yang ringan, *mobile-
 ## 3. Ruang Lingkup Pengembangan
 
 ### 3.1 Masuk MVP (Fase 1)
-- Manajemen proyek acara & pembuatan *Single-Link Client Portal* (`ventra.id/p/{slug}`).
+- Manajemen proyek acara & pembuatan *Single-Link Client Portal* (`ravlo.id/p/{slug}`).
 - Penjadwalan termin pembayaran otomatis (QRIS/VA) dan pengingat WA (H-7 & H-1).
 - Pengelolaan *brief*, penguncian final H-3, dan tiket *Change Request* berbayar.
 - *Live Dynamic Rundown* (*auto-shift* *real-time*, filter peran vendor, *broadcast* darurat, *offline cache* PWA).
@@ -45,7 +45,7 @@ Membangun versi awal (**MVP**) aplikasi web/PWA **Ventra** yang ringan, *mobile-
 - **Acceptance Criteria:**
   - Sistem membuat *magic token* acak unik (minimal 128-bit) untuk setiap proyek.
   - Halaman portal responsif di *browser* HP tanpa *login* (dengan opsi proteksi PIN 4 digit).
-  - Menampilkan *branding* *"Powered by Ventra"* untuk paket Starter dan logo kustom EO (*white-label*) untuk paket Pro.
+  - Menampilkan *branding* *"Powered by Ravlo"* untuk paket Starter dan logo kustom EO (*white-label*) untuk paket Pro.
 
 ### FR-02: Termin Pembayaran & Notifikasi WA Otomatis (Must Have)
 - **User Story:** Sebagai Admin EO, saya ingin sistem membuat tautan bayar QRIS/VA dan menagih termin otomatis lewat WA agar pembayaran tepat waktu.
@@ -127,7 +127,7 @@ flowchart LR
     Crew(["Kru Freelance"])
     PG(["Payment Gateway"])
 
-    subgraph Ventra["Sistem Ventra (MVP)"]
+    subgraph Ravlo["Sistem Ravlo (MVP)"]
         UC1["Buat Proyek & Magic Link"]
         UC2["Atur Termin & Tagih via WA"]
         UC3["Kelola & Kunci Brief (H-3)"]

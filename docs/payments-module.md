@@ -1,17 +1,17 @@
-# Ventra Payments Module
+# Ravlo Payments Module
 
-Fondasi pembayaran untuk Ventra di stack **Laravel + React/Inertia**. Modul ini
+Fondasi pembayaran untuk Ravlo di stack **Laravel + React/Inertia**. Modul ini
 memisahkan dua alur uang yang berbeda:
 
-1. **EO membayar Ventra** — invoice langganan Pro / Pay-Per-Event (Midtrans Snap).
+1. **EO membayar Ravlo** — invoice langganan Pro / Pay-Per-Event (Midtrans Snap).
 2. **Klien membayar EO** — termin proyek/DP/pelunasan (manual transfer untuk
    pilot, Xendit XenPlatform untuk fase berikutnya).
 
-> Prinsip utama: **Ventra tidak menampung dana klien.** Dana klien harus masuk
+> Prinsip utama: **Ravlo tidak menampung dana klien.** Dana klien harus masuk
 > langsung ke rekening/sub-account EO. Menampung lalu meneruskan dana berisiko
 > dianggap layanan payment/escrow dan butuh izin atau mitra berizin.
 
-> **Status di repo Ventra:** modul sudah terpasang di `app/Payments` dan
+> **Status di repo Ravlo:** modul sudah terpasang di `app/Payments` dan
 > `tests/Feature/PaymentFlowTest.php` sudah lulus. Bagian **Instalasi** di bawah
 > adalah panduan jika ingin memindahkan modul ke project Laravel lain.
 
@@ -24,7 +24,7 @@ memisahkan dua alur uang yang berbeda:
 | `app/Payments/Gateways/MidtransGateway.php` | Snap create + verifikasi signature + parsing webhook |
 | `app/Payments/Gateways/ManualTransferGateway.php` | Fallback pilot tanpa gateway |
 | `app/Payments/Services/PaymentService.php` | Buat transaksi, proses webhook, konfirmasi manual |
-| `app/Payments/Models/BillingInvoice.php` | Invoice Ventra ke EO |
+| `app/Payments/Models/BillingInvoice.php` | Invoice Ravlo ke EO |
 | `app/Payments/Models/PaymentTransaction.php` | Percobaan pembayaran (polymorphic ke payable) |
 | `app/Payments/Models/WebhookEvent.php` | Audit + idempotensi webhook |
 | `app/Payments/Models/PaymentAccount.php` | Akun gateway per EO (disiapkan untuk Xendit) |
@@ -103,7 +103,7 @@ driver ke Core API `charge` — kontrak `PaymentGateway` tidak perlu berubah.
 
 ## Cara Pakai
 
-### Invoice Ventra ke EO
+### Invoice Ravlo ke EO
 
 ```php
 use App\Payments\Enums\GatewayName;

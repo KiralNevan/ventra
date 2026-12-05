@@ -12,7 +12,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY --from=builder /app/target/release/ventra-realtime /usr/local/bin/ventra-realtime
+COPY --from=builder /app/target/release/ravlo-realtime /usr/local/bin/ravlo-realtime
 
 EXPOSE 8081
-CMD ["ventra-realtime"]
+CMD ["ravlo-realtime"]

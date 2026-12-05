@@ -1,8 +1,8 @@
-# Ventra Realtime Gateway
+# Ravlo Realtime Gateway
 
 Rust/axum SSE gateway for live rundown updates.
 
-It subscribes to Redis `ventra:events` and fans out snapshot events to connected
+It subscribes to Redis `ravlo:events` and fans out snapshot events to connected
 vendors. Laravel keeps the 5-second polling fallback, so a gateway outage never
 takes the rundown page down.
 

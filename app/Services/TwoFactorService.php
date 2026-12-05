@@ -56,10 +56,10 @@ final class TwoFactorService
 
     public function otpauthUrl(User $user, string $secret): string
     {
-        $label = rawurlencode('Ventra:'.$user->email);
+        $label = rawurlencode('Ravlo:'.$user->email);
         $query = http_build_query([
             'secret' => $secret,
-            'issuer' => 'Ventra',
+            'issuer' => 'Ravlo',
             'algorithm' => 'SHA1',
             'digits' => 6,
             'period' => 30,

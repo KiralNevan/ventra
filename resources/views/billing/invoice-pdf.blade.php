@@ -34,7 +34,7 @@
 <div class="page">
     <div class="top">
         <div class="brand">
-            VENTRA
+            RAVLO
             <small>EVENT &amp; CREW OPERATING SYSTEM</small>
         </div>
         <div class="invoice-title">
@@ -79,7 +79,7 @@
                     @if($project)
                         Proyek: {{ $project->title }}
                     @else
-                        Langganan Ventra
+                        Langganan Ravlo
                     @endif
                 </span>
             </td>
@@ -101,12 +101,12 @@
 
     <div class="notes">
         <strong>Catatan pembayaran.</strong>
-        Invoice ini adalah tagihan Ventra kepada EO untuk langganan atau fitur Ventra.
-        Ventra tidak menampung dana klien. Pembayaran klien ke EO tetap dilakukan langsung ke rekening EO.
+        Invoice ini adalah tagihan Ravlo kepada EO untuk langganan atau fitur Ravlo.
+        Ravlo tidak menampung dana klien. Pembayaran klien ke EO tetap dilakukan langsung ke rekening EO.
     </div>
 
     <div class="footer">
-        Ventra · Event &amp; Crew Operating System · Invoice {{ $invoice->number }}
+        Ravlo · Event &amp; Crew Operating System · Invoice {{ $invoice->number }}
     </div>
 </div>
 </body>

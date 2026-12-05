@@ -206,7 +206,7 @@ final class BillingController extends Controller
             BillingInvoice::TYPE_PRO_MONTHLY => 'Pro Bulanan',
             BillingInvoice::TYPE_PRO_ANNUAL => 'Pro Tahunan',
             BillingInvoice::TYPE_PAY_PER_EVENT => 'Pay-Per-Event',
-            default => 'Invoice Ventra',
+            default => 'Invoice Ravlo',
         };
     }
 

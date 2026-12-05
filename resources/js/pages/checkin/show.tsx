@@ -77,7 +77,7 @@ export default function CheckInShow({ token, assignment }: { token: string; assi
                         </Button>
                     )}
 
-                    <p className="text-muted-foreground text-center text-xs">Powered by Ventra</p>
+                    <p className="text-muted-foreground text-center text-xs">Powered by Ravlo</p>
                 </CardContent>
             </Card>
         </div>

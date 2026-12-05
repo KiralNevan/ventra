@@ -71,7 +71,7 @@ Checklist setelah sesi:
 
 ## 7. Batasan pilot
 
-- Belum ada escrow; Ventra tidak menampung dana klien.
+- Belum ada escrow; Ravlo tidak menampung dana klien.
 - Deteksi double-booking kru hanya dalam satu organisasi.
 - Replay `Last-Event-ID` di gateway belum menyimpan histori; client polling adalah
   jalur pemulihan.

@@ -27,13 +27,13 @@ export default function Welcome() {
 
     return (
         <div className="bg-background min-h-screen">
-            <Head title="Ventra — Event & Crew Operating System" />
+            <Head title="Ravlo — Event & Crew Operating System" />
 
             <header className="border-b">
                 <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-6">
-                    <Link href="/" className="flex items-center gap-2 font-semibold">
-                        <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-md text-sm">V</span>
-                        Ventra
+                    <Link href="/" className="flex items-center">
+                        <img src="/brand/ravlo-lockup-black.png" alt="Ravlo" className="h-7 w-auto dark:hidden" />
+                        <img src="/brand/ravlo-lockup-white.png" alt="Ravlo" className="hidden h-7 w-auto dark:block" />
                     </Link>
                     <nav className="flex items-center gap-2">
                         {auth.user ? (
@@ -60,8 +60,8 @@ export default function Welcome() {
                         <p className="text-muted-foreground mb-3 text-sm font-medium tracking-wide uppercase">Event & Crew Operating System</p>
                         <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Rundown acara yang tidak pernah kacau.</h1>
                         <p className="text-muted-foreground mt-5 max-w-2xl text-lg">
-                            Ventra menyatukan brief, termin, kru, dan live rundown untuk EO/WO Indonesia. Satu klik geser jadwal, semua vendor
-                            langsung tahu.
+                            Ravlo menyatukan brief, termin, kru, dan live rundown untuk EO/WO Indonesia. Satu klik geser jadwal, semua vendor langsung
+                            tahu.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <Button asChild size="lg">
@@ -111,7 +111,7 @@ export default function Welcome() {
                             <CardContent className="text-muted-foreground space-y-2 text-sm">
                                 <p>1 proyek aktif</p>
                                 <p>Portal klien + live rundown</p>
-                                <p>Branding “Powered by Ventra”</p>
+                                <p>Branding “Powered by Ravlo”</p>
                             </CardContent>
                         </Card>
                         <Card className="border-primary">
@@ -159,7 +159,7 @@ export default function Welcome() {
 
             <footer className="border-t">
                 <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm md:flex-row md:px-6">
-                    <p>© {new Date().getFullYear()} Ventra. Event & Crew Operating System.</p>
+                    <p>© {new Date().getFullYear()} Ravlo. Event & Crew Operating System.</p>
                     <p>Dibuat untuk EO/WO Indonesia.</p>
                 </div>
             </footer>

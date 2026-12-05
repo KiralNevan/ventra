@@ -137,7 +137,7 @@ export default function BillingIndex({
                             <CreditCard className="size-6" />
                             Tagihan & paket
                         </h1>
-                        <p className="text-muted-foreground text-sm">Kelola paket, kuota acara, dan invoice Ventra.</p>
+                        <p className="text-muted-foreground text-sm">Kelola paket, kuota acara, dan invoice Ravlo.</p>
                     </div>
                     <Badge variant={usage.plan.is_pro ? 'default' : 'outline'}>{usage.plan.label}</Badge>
                 </div>

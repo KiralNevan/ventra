@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'manual_instructions' => env(
         'BILLING_MANUAL_INSTRUCTIONS',
-        'Transfer ke rekening Ventra, lalu konfirmasi pembayaran ke admin Ventra.',
+        'Transfer ke rekening Ravlo, lalu konfirmasi pembayaran ke admin Ravlo.',
     ),
 
     'tiers' => [
