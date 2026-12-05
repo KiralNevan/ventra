@@ -12,6 +12,10 @@ use Illuminate\Validation\ValidationException;
 
 final class RundownShiftService
 {
+    public function __construct(
+        private readonly RealtimePublisher $realtime,
+    ) {}
+
     /**
      * @return array<int, RundownItem>
      */
@@ -26,7 +30,7 @@ final class RundownShiftService
             return $project->rundownItems()->get()->all();
         }
 
-        return DB::transaction(function () use ($project, $fromItemId, $minutes): array {
+        $items = DB::transaction(function () use ($project, $fromItemId, $minutes): array {
             /** @var EventProject $locked */
             $locked = EventProject::query()
                 ->withoutGlobalScope('organization')
@@ -64,6 +68,10 @@ final class RundownShiftService
 
             return $locked->rundownItems()->get()->all();
         });
+
+        $this->realtime->publish($project->fresh());
+
+        return $items;
     }
 
     public function broadcast(
@@ -80,6 +88,7 @@ final class RundownShiftService
         ]);
 
         $project->increment('version');
+        $this->realtime->publish($project->fresh());
 
         return $broadcast;
     }

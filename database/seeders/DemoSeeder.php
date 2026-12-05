@@ -33,13 +33,24 @@ class DemoSeeder extends Seeder
             ],
         );
 
-        $organization = Organization::query()->firstOrCreate(
-            ['slug' => 'ventra-demo-eo'],
-            [
-                'name' => 'Ventra Demo EO',
+        $organization = Organization::query()->where('slug', 'ravlo-demo-eo')->first()
+            ?? Organization::query()->where('slug', 'ventra-demo-eo')->first();
+
+        if ($organization === null) {
+            $organization = Organization::query()->create([
+                'name' => 'Ravlo Demo EO',
+                'slug' => 'ravlo-demo-eo',
                 'plan_tier' => 'PRO',
-            ],
-        );
+            ]);
+        } else {
+            $attributes = ['name' => 'Ravlo Demo EO'];
+
+            if ($organization->slug === 'ventra-demo-eo' && ! Organization::query()->where('slug', 'ravlo-demo-eo')->exists()) {
+                $attributes['slug'] = 'ravlo-demo-eo';
+            }
+
+            $organization->forceFill($attributes)->save();
+        }
 
         $organization->memberships()->firstOrCreate(
             ['user_id' => $user->id],
@@ -344,7 +355,7 @@ class DemoSeeder extends Seeder
                 'venue' => 'Ballroom Hotel Demo',
                 'contract_value' => 75_000_000,
                 'status' => ProjectStatus::ACTIVE,
-                'description' => 'Proyek demo untuk melihat seluruh fitur Ventra.',
+                'description' => 'Proyek demo untuk melihat seluruh fitur Ravlo.',
                 'brief' => "Konsep: rustic elegant, 200 tamu.\n- Dekorasi bunga putih\n- Photobooth di area reception\n- Katering 200 pax",
                 'terms' => [
                     ['label' => 'DP 50%', 'amount' => 37_500_000, 'due_offset' => -23, 'status' => PaymentTermStatus::PAID, 'paid_days_ago' => 5],

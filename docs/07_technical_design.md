@@ -1,6 +1,6 @@
-# 07 — Technical Design MVP Ventra
+# 07 — Technical Design MVP Ravlo
 
-**Produk:** Ventra — Event & Crew Operating System
+**Produk:** Ravlo — Event & Crew Operating System
 **Versi:** 1.0
 **Tanggal:** 5 Desember 2026
 **Status:** FINAL v1.0 — baseline implementasi. Backlog eksekusi ada di `../todo.md`.
@@ -20,7 +20,7 @@
    jika dipanggil dua kali.
 5. **Offline read-only untuk vendor.** Show Director butuh koneksi untuk
    mengubah jadwal.
-6. **Ventra tidak menampung dana klien.** Pembayaran klien ke EO langsung ke
+6. **Ravlo tidak menampung dana klien.** Pembayaran klien ke EO langsung ke
    rekening/sub-account EO.
 7. **Semua akses publik lewat token.** Tidak ada endpoint publik tanpa scope
    yang jelas.
@@ -387,7 +387,7 @@ WHERE ca.crew_member_id = ?
 - Batasan MVP: bentrok hanya dideteksi dalam satu organisasi.
 - Check-in: magic link `checkin_token` + tombol; simpan `checked_in_at`.
   GPS ditunda.
-- Fee dibayar di luar Ventra; Ventra hanya mencatat status.
+- Fee dibayar di luar Ravlo; Ravlo hanya mencatat status.
 
 ### 7.2 Profit
 
@@ -408,7 +408,7 @@ Tampilkan dua angka:
 - **Kas masuk** — uang yang sudah diterima.
 - **Profit proyek** — potensi margin berdasarkan kontrak + CR − biaya.
 
-Jangan mencampur keduanya. Jangan masukkan PPN sebelum Ventra PKP.
+Jangan mencampur keduanya. Jangan masukkan PPN sebelum Ravlo PKP.
 
 ---
 

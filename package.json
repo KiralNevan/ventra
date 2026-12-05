@@ -1,4 +1,5 @@
 {
+    "name": "ravlo",
     "private": true,
     "type": "module",
     "scripts": {

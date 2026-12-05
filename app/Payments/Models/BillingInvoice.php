@@ -80,10 +80,10 @@ class BillingInvoice extends Model implements Payable
     public function paymentDescription(): string
     {
         $label = match ($this->type) {
-            self::TYPE_PRO_MONTHLY => 'Ventra Pro Bulanan',
-            self::TYPE_PRO_ANNUAL => 'Ventra Pro Tahunan',
-            self::TYPE_PAY_PER_EVENT => 'Ventra Pay-Per-Event',
-            default => 'Ventra Invoice',
+            self::TYPE_PRO_MONTHLY => 'Ravlo Pro Bulanan',
+            self::TYPE_PRO_ANNUAL => 'Ravlo Pro Tahunan',
+            self::TYPE_PAY_PER_EVENT => 'Ravlo Pay-Per-Event',
+            default => 'Ravlo Invoice',
         };
 
         return $label.' '.$this->number;
@@ -95,7 +95,7 @@ class BillingInvoice extends Model implements Payable
         $customer = is_array($meta['customer'] ?? null) ? $meta['customer'] : [];
 
         return array_filter([
-            'first_name' => $customer['first_name'] ?? $meta['organization_name'] ?? 'Ventra',
+            'first_name' => $customer['first_name'] ?? $meta['organization_name'] ?? 'Ravlo',
             'email' => $customer['email'] ?? null,
             'phone' => $customer['phone'] ?? null,
         ], static fn (mixed $value): bool => $value !== null && $value !== '');

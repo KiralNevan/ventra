@@ -3,9 +3,9 @@ import { Panel, PanelHeading } from './panel';
 import { type StatusBreakdown } from './types';
 
 const dotTone: Record<string, string> = {
-    ACTIVE: 'bg-dash-lime',
-    COMPLETED: 'bg-dash-bone',
-    DRAFT: 'bg-dash-amber',
+    ACTIVE: 'bg-dash-accent',
+    COMPLETED: 'bg-dash-soft',
+    DRAFT: 'bg-dash-warn',
     CANCELLED: 'bg-white/25',
 };
 
@@ -48,10 +48,10 @@ export function StatusPanel({ breakdown, total }: { breakdown: StatusBreakdown[]
             <div className="grid grid-cols-2 gap-3">
                 <div>
                     <div className="flex items-start gap-1">
-                        <span className="font-display text-dash-lime text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                        <span className="font-display text-dash-accent text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
                             {active?.percent ?? 0}%
                         </span>
-                        <TrendingUp className="text-dash-lime/80 mt-1.5 size-3.5" strokeWidth={2.4} />
+                        <TrendingUp className="text-dash-accent/80 mt-1.5 size-3.5" strokeWidth={2.4} />
                     </div>
                     <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Aktif</p>
                     <p className="text-dash-ink mt-0.5 text-xs">{active?.count ?? 0} acara berjalan</p>
@@ -59,10 +59,10 @@ export function StatusPanel({ breakdown, total }: { breakdown: StatusBreakdown[]
 
                 <div>
                     <div className="flex items-start gap-1">
-                        <span className="font-display text-dash-bone text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                        <span className="font-display text-dash-soft text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
                             {completed?.percent ?? 0}%
                         </span>
-                        <Check className="text-dash-bone/70 mt-1.5 size-3.5" strokeWidth={2.4} />
+                        <Check className="text-dash-soft/70 mt-1.5 size-3.5" strokeWidth={2.4} />
                     </div>
                     <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Selesai</p>
                     <p className="text-dash-ink mt-0.5 text-xs">{completed?.count ?? 0} acara tuntas</p>

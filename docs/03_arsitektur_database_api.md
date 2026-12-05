@@ -1,6 +1,6 @@
-# 03 — Arsitektur Sistem, Database SQL, & Kontrak API — Ventra
+# 03 — Arsitektur Sistem, Database SQL, & Kontrak API — Ravlo
 
-**Produk:** Ventra — Event & Crew Operating System  
+**Produk:** Ravlo — Event & Crew Operating System  
 **Versi:** 1.0 (Modular Docs)  
 **Tanggal:** 5 Desember 2026
 
@@ -238,6 +238,6 @@ uang tidak tercampur dengan rundown:
 - Kode siap tempel untuk Laravel:
   [`payments-module.md`](./payments-module.md)
 
-Ringkasnya: Midtrans Snap untuk tagihan Ventra ke EO; transfer manual untuk
+Ringkasnya: Midtrans Snap untuk tagihan Ravlo ke EO; transfer manual untuk
 pilot pembayaran klien ke EO; Xendit XenPlatform untuk split payment setelah
-validasi. Ventra tidak menampung dana klien.
+validasi. Ravlo tidak menampung dana klien.

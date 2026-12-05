@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,20 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
+
+        /** @var User|null $user */
+        $user = $request->user();
+
+        if ($user !== null && $user->hasTwoFactorEnabled()) {
+            Auth::guard('web')->logout();
+            $request->session()->regenerate();
+            $request->session()->put([
+                'two_factor_user_id' => $user->id,
+                'two_factor_remember' => $request->boolean('remember'),
+            ]);
+
+            return to_route('two-factor.challenge');
+        }
 
         $request->session()->regenerate();
 

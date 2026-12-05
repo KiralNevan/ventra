@@ -1,26 +1,16 @@
 import { addDays, diffDays, parseDateOnly } from './format';
 import { Panel, PanelHeading, PanelLegend } from './panel';
-import { type TimelineProject } from './types';
+import { type CalendarEvent } from './types';
 
-export function SchedulePanel({
-    timeline,
-    today,
-    upcoming,
-    active,
-}: {
-    timeline: TimelineProject[];
-    today: string;
-    upcoming: number;
-    active: number;
-}) {
+export function SchedulePanel({ events, today, upcoming, active }: { events: CalendarEvent[]; today: string; upcoming: number; active: number }) {
     const todayDate = parseDateOnly(today);
     const days = Array.from({ length: 28 }, (_, index) => addDays(todayDate, index));
-    const nextProject = timeline
+    const nextProject = events
         .filter((project) => project.days_until >= 0 && project.status === 'ACTIVE')
         .sort((first, second) => first.days_until - second.days_until)[0];
 
     const counts = days.map(
-        (day) => timeline.filter((project) => project.status !== 'CANCELLED' && diffDays(day, parseDateOnly(project.event_date)) === 0).length,
+        (day) => events.filter((project) => project.status !== 'CANCELLED' && diffDays(day, parseDateOnly(project.event_date)) === 0).length,
     );
     const maxCount = Math.max(...counts, 1);
 
@@ -30,13 +20,13 @@ export function SchedulePanel({
 
             <div className="grid grid-cols-2 gap-3">
                 <div>
-                    <span className="font-display text-dash-lime text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                    <span className="font-display text-dash-accent text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
                         {upcoming}
                     </span>
                     <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Acara mendatang</p>
                 </div>
                 <div>
-                    <span className="font-display text-dash-bone text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">{active}</span>
+                    <span className="font-display text-dash-soft text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">{active}</span>
                     <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Sedang berjalan</p>
                 </div>
             </div>
@@ -49,7 +39,7 @@ export function SchedulePanel({
                     return (
                         <span
                             key={day.toISOString()}
-                            className={`flex-1 rounded-full ${count > 0 ? 'bg-dash-lime' : 'bg-white/[0.06]'}`}
+                            className={`flex-1 rounded-full ${count > 0 ? 'bg-dash-accent' : 'bg-white/[0.06]'}`}
                             style={{ height: `${height}%` }}
                             title={`${day.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}: ${count} acara`}
                         />
@@ -63,7 +53,7 @@ export function SchedulePanel({
             </div>
 
             <PanelLegend
-                items={[{ label: 'Hari acara', className: 'bg-dash-lime' }]}
+                items={[{ label: 'Hari acara', className: 'bg-dash-accent' }]}
                 trailing={nextProject ? `Berikutnya: ${nextProject.title}` : 'Belum ada acara'}
             />
         </Panel>

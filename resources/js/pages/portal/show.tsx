@@ -257,7 +257,7 @@ export default function PortalShow({
                     </CardContent>
                 </Card>
 
-                <p className="text-muted-foreground text-center text-xs">Powered by Ventra</p>
+                <p className="text-muted-foreground text-center text-xs">Powered by Ravlo</p>
             </main>
         </div>
     );

@@ -20,8 +20,8 @@ return [
     | Midtrans
     |--------------------------------------------------------------------------
     |
-    | Snap dipakai untuk invoice Ventra ke EO. Jangan memakai akun Midtrans
-    | Ventra untuk menampung dana klien ke EO.
+    | Snap dipakai untuk invoice Ravlo ke EO. Jangan memakai akun Midtrans
+    | Ravlo untuk menampung dana klien ke EO.
     |
     */
 

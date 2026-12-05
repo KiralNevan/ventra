@@ -53,7 +53,7 @@ export default function PortalPin({ token, project }: { token: string; project: 
                             {processing ? 'Memeriksa...' : 'Buka Portal'}
                         </Button>
                     </form>
-                    <p className="text-muted-foreground mt-4 text-center text-xs">Powered by Ventra</p>
+                    <p className="text-muted-foreground mt-4 text-center text-xs">Powered by Ravlo</p>
                 </CardContent>
             </Card>
         </div>

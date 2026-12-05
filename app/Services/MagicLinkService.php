@@ -59,6 +59,47 @@ final class MagicLinkService
         return route('rundown.show', ['token' => $plain]);
     }
 
+    public function ensureRundownQrSlug(EventProject $project): string
+    {
+        if (filled($project->rundown_qr_slug)) {
+            return (string) $project->rundown_qr_slug;
+        }
+
+        return $this->rotateRundownQrSlug($project);
+    }
+
+    public function rotateRundownQrSlug(EventProject $project): string
+    {
+        do {
+            $slug = Str::random(48);
+        } while (EventProject::query()
+            ->withoutGlobalScope('organization')
+            ->where('rundown_qr_slug', $slug)
+            ->exists());
+
+        $project->forceFill(['rundown_qr_slug' => $slug])->save();
+
+        return $slug;
+    }
+
+    public function findProjectByQrSlug(string $slug): ?EventProject
+    {
+        return EventProject::query()
+            ->withoutGlobalScope('organization')
+            ->where('rundown_qr_slug', $slug)
+            ->first();
+    }
+
+    public function qrRundownUrl(string $slug): string
+    {
+        return route('rundown.qr.show', ['slug' => $slug]);
+    }
+
+    public function qrSnapshotUrl(string $slug): string
+    {
+        return route('rundown.qr.snapshot', ['slug' => $slug]);
+    }
+
     private function column(string $type): string
     {
         return match ($type) {

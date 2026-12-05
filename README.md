@@ -1,6 +1,10 @@
-# Ventra — Event & Crew Operating System
+# Ravlo — Event & Crew Operating System
 
-Ventra adalah web app/PWA untuk EO/WO dan vendor acara: mengunci brief,
+<p align="left">
+    <img src="public/brand/ravlo-lockup-black.png" alt="Ravlo" width="280">
+</p>
+
+Ravlo adalah web app/PWA untuk EO/WO dan vendor acara: mengunci brief,
 mengelola termin, dan menjaga rundown tetap sinkron di Hari-H.
 
 ## Status
@@ -23,7 +27,14 @@ mengelola termin, dan menjaga rundown tetap sinkron di Hari-H.
 - Kru, deteksi bentrok, check-in magic link
 - Profit proyek, kas masuk, expense
 - Google login + undangan anggota
-- Dashboard **Control Room**: arus pembayaran, status portofolio, kesiapan rundown, timeline runway acara
+- Dashboard **Control Room**: arus pembayaran, status portofolio, kesiapan rundown, kalender acara
+- Audit log organisasi + export CSV
+- Billing Ravlo: paket Starter/Pro, Pay-Per-Event, invoice PDF, kuota proyek
+- WhatsApp outbox + template + reminder H-7/H-1/H-3
+- QR rundown stabil + tracking open + analytics internal
+- 2FA TOTP + recovery codes
+- Realtime Rust SSE gateway + polling fallback
+- PWA manifest, service worker, dan IndexedDB snapshot rundown
 
 ## Stack
 
@@ -50,8 +61,9 @@ routes/
 ├── web.php
 ├── api.php
 └── payments.php           webhook Midtrans
+rust-gateway/              SSE gateway Rust/axum
 tests/
-└── Feature/PaymentFlowTest.php
+└── Feature/
 todo.md                    backlog eksekusi
 ```
 
@@ -77,10 +89,10 @@ Buka `http://localhost:8000`.
 `php artisan migrate --seed` membuat:
 
 - Login: `test@example.com` / `password`
-- Organisasi: **Ventra Demo EO**
+- Organisasi: **Ravlo Demo EO**
 - 11 proyek demo: 6 aktif, 3 selesai, 1 draft, 1 dibatalkan
 - Proyek utama: **Pernikahan Demo Andi & Sari** dengan 2 termin, brief, 4 sesi rundown, 3 kru, 3 expense, 1 change request, dan 1 broadcast
-- Proyek lain tersebar dalam 6 minggu ke depan dan 5 bulan ke belakang supaya grafik pembayaran, timeline, dan kesiapan rundown langsung terisi
+- Proyek lain tersebar dalam 6 minggu ke depan dan 5 bulan ke belakang supaya grafik pembayaran, kalender, dan kesiapan rundown langsung terisi
 - Link client portal & live rundown dicetak di console
 
 Kalau database sudah ada dan tidak ingin menghapus data:
@@ -116,11 +128,55 @@ SESSION_DRIVER=redis
 
 Tambahkan `predis/predis` jika runtime tidak punya ekstensi `phpredis`.
 
+### Realtime gateway
+
+Fallback default adalah polling 5 detik (`REALTIME_DRIVER=polling`). Untuk SSE
+gateway Rust:
+
+```bash
+cd rust-gateway
+cargo run
+```
+
+```env
+REALTIME_DRIVER=rust
+REALTIME_RUST_ENABLED=true
+REALTIME_RUST_URL=http://127.0.0.1:8081
+REALTIME_SECRET=dev-realtime-secret
+REDIS_URL=redis://127.0.0.1:6379
+```
+
+Detail token, Redis channel, dan deployment ada di `rust-gateway/README.md`.
+Jika gateway mati, halaman rundown tetap memakai polling.
+
+### WhatsApp
+
+Default `WHATSAPP_DRIVER=log` hanya menulis ke log. Untuk pengiriman nyata:
+
+```env
+WHATSAPP_DRIVER=fonnte
+FONNTE_TOKEN=
+```
+
+atau `wablas` + `WABLAS_TOKEN`. Outbox ada di `/settings/whatsapp`. Scheduler
+H-7, H-1, dan pembayaran H-3 berjalan lewat `php artisan schedule:work` atau
+cron `schedule:run`.
+
+### Billing, audit, 2FA, export
+
+- `/settings/billing` — paket, kuota, invoice PDF, pembayaran Midtrans/manual.
+- `/settings/audit` — audit log organisasi dan export CSV.
+- `/settings/two-factor` — TOTP + recovery codes.
+- `/settings/analytics` — rundown open, pembayaran, WA, portofolio.
+- `/settings/data` — export proyek/audit/WA/rundown + kebijakan retensi.
+- `/settings/whatsapp` — outbox dan retry.
+
 ## Test
 
 ```bash
 php artisan test
 php artisan test --filter=PaymentFlowTest
+cd rust-gateway && cargo test
 ```
 
 ## Payment
@@ -150,5 +206,9 @@ Konfigurasi ada di `config/payments.php` dan `.env.example`. Untuk lokal,
 | `docs/05_roadmap_sprint_qa.md` | Historical |
 | `docs/06_payment_architecture.md` | Arsitektur pembayaran |
 | `docs/07_technical_design.md` | Desain teknis |
+| `docs/08_runbook.md` | Runbook support |
+| `docs/10_security.md` | Audit keamanan |
+| `docs/11_pilot_onboarding.md` | Kit onboarding pilot |
+| `rust-gateway/README.md` | Realtime gateway |
 | `docs/payments-module.md` | Panduan modul pembayaran |
-| `docs/prd_teknis_ventra.md` | PRD |
+| `docs/prd_teknis_ravlo.md` | PRD |

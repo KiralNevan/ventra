@@ -1,6 +1,6 @@
-# 00 — Decision Register & Finalisasi Ide Ventra
+# 00 — Decision Register & Finalisasi Ide Ravlo
 
-**Produk:** Ventra — Event & Crew Operating System
+**Produk:** Ravlo — Event & Crew Operating System
 **Versi:** 1.1 (Working decisions)
 **Tanggal:** 5 Desember 2026
 **Status dokumen:** **FINAL v1.0 (working decisions)** — diputuskan 5 Desember 2026; direview ulang setelah pilot.
@@ -27,7 +27,7 @@ Untuk setiap keputusan:
      di kolom **Catatan**.
    - **`TUNDA`** — belum diputuskan. Jangan dimasukkan ke Sprint 1.
 3. Setelah semua keputusan `SETUJU` atau `UBAH`, perbarui:
-   - `prd_teknis_ventra.md`
+   - `prd_teknis_ravlo.md`
    - `03_arsitektur_database_api.md`
    - `05_roadmap_sprint_qa.md`
    - `06_payment_architecture.md`
@@ -44,8 +44,8 @@ Untuk setiap keputusan:
 |---|---|---|---|
 | **P-01** | Bentuk produk | Web app + PWA, bukan aplikasi native | `SETUJU` |
 | **P-02** | Stack utama | Laravel + React/Inertia + PostgreSQL + Redis; Rust untuk realtime | `SETUJU` |
-| **P-03** | Dana klien | Ventra **tidak** menampung dana klien; dana masuk ke EO | `SETUJU` |
-| **P-04** | Gateway | Midtrans untuk tagihan Ventra; manual untuk pilot klien→EO; Xendit XenPlatform setelah validasi | `SETUJU` |
+| **P-03** | Dana klien | Ravlo **tidak** menampung dana klien; dana masuk ke EO | `SETUJU` |
+| **P-04** | Gateway | Midtrans untuk tagihan Ravlo; manual untuk pilot klien→EO; Xendit XenPlatform setelah validasi | `SETUJU` |
 | **P-05** | Fokus MVP | Alat operasional EO/WO, bukan marketplace/vendor directory | `SETUJU` |
 | **P-06** | Bahasa & mata uang MVP | Bahasa Indonesia, IDR, WIB | `SETUJU` |
 
@@ -107,7 +107,7 @@ berbeda.
 
 ### D-02 — Positioning Utama
 
-**Pertanyaan:** Apa janji utama Ventra di landing page dan sales pitch?
+**Pertanyaan:** Apa janji utama Ravlo di landing page dan sales pitch?
 
 **Pilihan:**
 
@@ -120,7 +120,7 @@ berbeda.
 
 Tagline kerja:
 
-> “Ventra menjaga rundown acara tetap sinkron di Hari-H, dan mengunci brief
+> “Ravlo menjaga rundown acara tetap sinkron di Hari-H, dan mengunci brief
 > supaya revisi tidak jadi gratis.”
 
 **Alasan:** Live Rundown paling mudah didemokan dan paling terasa saat acara.
@@ -146,7 +146,7 @@ urutan fitur Sprint 1 berubah.
 | Brief + kunci H-3 + change request | ✅ | Dual approval |
 | Live rundown + filter role + broadcast | ✅ | Core wedge |
 | PWA offline read-only | ✅ | Snapshot terakhir |
-| Invoice Ventra + Midtrans | ✅ | Revenue Ventra |
+| Invoice Ravlo + Midtrans | ✅ | Revenue Ravlo |
 | Upload bukti transfer manual | ✅ | Pilot klien→EO |
 | Kru + deteksi bentrok | ✅ | Tanpa GPS check-in |
 | Profit sederhana | ✅ | Pisahkan kas masuk vs profit |
@@ -177,7 +177,7 @@ dari Live Rundown — fitur yang paling menentukan diferensiasi.
 
 | Paket | Harga | Isi |
 |---|---|---|
-| **Starter** | Gratis | 1 proyek aktif, branding Ventra |
+| **Starter** | Gratis | 1 proyek aktif, branding Ravlo |
 | **Pay-Per-Event** | Rp59.000/acara | 1 proyek penuh, white-label |
 | **Pro** | Rp199.000/bln atau Rp1.990.000/thn | Proyek tak terbatas, logo kustom |
 | **Komisi transaksi** | 0% saat pilot; 0,5% setelahnya | Dipotong dari pembayaran klien |
@@ -192,7 +192,7 @@ dari Live Rundown — fitur yang paling menentukan diferensiasi.
 - Refund PPE: tidak ada setelah acara dimulai.
 - Refund Pro: tidak pro-rata; batalkan perpanjangan berikutnya.
 - Design partner: gratis 3 bulan, lalu diskon 50% selama 6 bulan.
-- Harga belum termasuk PPN jika nanti Ventra PKP.
+- Harga belum termasuk PPN jika nanti Ravlo PKP.
 
 **Rekomendasi:** kunci angka di atas. Jangan memakai rentang harga di materi
 jualan.
@@ -244,7 +244,7 @@ reporting — hindari untuk MVP.
 
 ### D-06 — Data Entry & Adopsi
 
-**Pertanyaan:** Bagaimana rundown masuk ke Ventra, dan bagaimana vendor/klien
+**Pertanyaan:** Bagaimana rundown masuk ke Ravlo, dan bagaimana vendor/klien
 mau memakainya?
 
 **Rekomendasi alur:**
@@ -339,14 +339,14 @@ tanpa memblokir acara.
 - **Kontrak MVP:** upload PDF + klien klik “Setuju” + timestamp/IP. E-signature
   resmi menyusul.
 - **Dana klien:** langsung ke EO. Pilot memakai transfer manual + upload bukti.
-- **Skala:** Xendit XenPlatform (sub-account + split payment). Ventra tidak
+- **Skala:** Xendit XenPlatform (sub-account + split payment). Ravlo tidak
   menampung dana klien.
-- **Biaya gateway:** ditanggung EO untuk pembayaran klien; ditanggung Ventra
+- **Biaya gateway:** ditanggung EO untuk pembayaran klien; ditanggung Ravlo
   untuk tagihan langganan.
 - **Dokumen wajib:** Terms of Service, Privacy Policy, Design Partner Agreement,
   kebijakan refund.
 - **UU PDP:** consent nomor WA klien, consent GPS kru, retensi data, hak hapus.
-- **Pajak:** receipt sederhana dulu; e-Faktur/PPN menyusul jika Ventra PKP.
+- **Pajak:** receipt sederhana dulu; e-Faktur/PPN menyusul jika Ravlo PKP.
 
 **Status:** `SETUJU` — prinsip dana sudah disepakati; detail kontrak/legal
 disiapkan sebelum invoice berbayar pertama.
@@ -399,7 +399,7 @@ Keputusan ini boleh diambil setelah 10 keputusan inti, tetapi sebelum Sprint 1.
 | **E-01** | Template Laravel | **Official Laravel React Starter Kit v1.0.1** (Laravel 12/PHP 8.2) + layer `organizations`/`memberships` sendiri; upgrade ke Laravel 13 saat runtime 8.4 siap | `SETUJU` |
 | **E-02** | Hosting | **Railway region Singapore** untuk web + worker + Redis + Postgres; Rust service sebagai service terpisah | `SETUJU` |
 | **E-03** | Provider WhatsApp | **Fonnte/Wablas** untuk pilot di balik interface `WhatsAppGateway`; migrasi ke Meta Cloud API untuk produksi/scale | `SETUJU` |
-| **E-04** | Domain & brand | **ventra.id** (verifikasi ketersediaan) + handle sosial `@ventra.id`; nama tetap Ventra | `SETUJU` |
+| **E-04** | Domain & brand | **ravlo.id** (verifikasi ketersediaan) + handle sosial `@ravlo.id`; nama tetap Ravlo | `SETUJU` |
 | **E-05** | Badan hukum | **PT/CV** disiapkan sebelum invoice berbayar pertama; design partner agreement untuk pilot | `SETUJU` |
 | **E-06** | Monitoring | **Sentry** + **Better Stack** (uptime, log, alert) | `SETUJU` |
 | **E-07** | Support channel | **WhatsApp Business** + knowledge base (Notion/HelpKit) | `SETUJU` |

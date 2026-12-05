@@ -22,7 +22,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                     </p>
                     <Link
                         href={route('projects.create')}
-                        className="bg-dash-lime mt-4 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-[#071006] transition-colors hover:bg-[#d8ff78]"
+                        className="bg-dash-accent mt-4 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-[#0b0d0b] transition-colors hover:bg-[#bcc5b3]"
                     >
                         Buat acara
                     </Link>
@@ -49,19 +49,19 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                             <div className="flex h-full w-full flex-col-reverse gap-[3px] overflow-hidden rounded-full">
                                                 {project.done > 0 && (
                                                     <span
-                                                        className="bg-dash-lime min-h-[3px] flex-1 rounded-full"
+                                                        className="bg-dash-accent min-h-[3px] flex-1 rounded-full"
                                                         style={{ flexGrow: project.done }}
                                                     />
                                                 )}
                                                 {project.in_progress > 0 && (
                                                     <span
-                                                        className="bg-dash-amber min-h-[3px] flex-1 rounded-full"
+                                                        className="bg-dash-warn min-h-[3px] flex-1 rounded-full"
                                                         style={{ flexGrow: project.in_progress }}
                                                     />
                                                 )}
                                                 {project.pending > 0 && (
                                                     <span
-                                                        className="bg-dash-bone min-h-[3px] flex-1 rounded-full"
+                                                        className="bg-dash-soft min-h-[3px] flex-1 rounded-full"
                                                         style={{ flexGrow: project.pending }}
                                                     />
                                                 )}
@@ -80,7 +80,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                         <div className="hidden w-36 shrink-0 self-stretch border-l border-white/[0.06] pl-5 md:flex">
                             <div className="flex flex-col justify-center">
                                 <p className="text-dash-muted text-[9px] font-medium tracking-[0.14em] uppercase">Rata-rata siap</p>
-                                <p className="font-display text-dash-lime mt-1 text-3xl leading-none font-bold tracking-[-0.04em] tabular-nums">
+                                <p className="font-display text-dash-accent mt-1 text-3xl leading-none font-bold tracking-[-0.04em] tabular-nums">
                                     {averageReadiness}%
                                 </p>
                                 <p className="text-dash-muted mt-2 text-[9px] leading-relaxed">Dari {projects.length} acara aktif terdekat.</p>
@@ -90,9 +90,9 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
 
                     <PanelLegend
                         items={[
-                            { label: `Selesai ${totalDone}`, className: 'bg-dash-lime' },
-                            { label: `Berjalan ${totalLive}`, className: 'bg-dash-amber' },
-                            { label: `Menunggu ${totalPending}`, className: 'bg-dash-bone' },
+                            { label: `Selesai ${totalDone}`, className: 'bg-dash-accent' },
+                            { label: `Berjalan ${totalLive}`, className: 'bg-dash-warn' },
+                            { label: `Menunggu ${totalPending}`, className: 'bg-dash-soft' },
                         ]}
                         trailing={`${totalSessions} sesi`}
                     />

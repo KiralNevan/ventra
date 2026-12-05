@@ -17,7 +17,7 @@ return new class extends Migration
             // adalah organization_id milik EO.
             $table->uuid('organization_id')->index();
 
-            // Bisa BillingInvoice (Ventra ke EO) atau PaymentTerm (klien ke EO).
+            // Bisa BillingInvoice (Ravlo ke EO) atau PaymentTerm (klien ke EO).
             $table->uuidMorphs('payable');
 
             $table->string('gateway', 20)->index(); // midtrans, manual, xendit

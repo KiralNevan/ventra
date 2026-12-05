@@ -66,8 +66,26 @@ Temuan yang sudah diperbaiki:
 - [x] **Tidak ada security headers**. Sekarang `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS (HTTPS), dan `Cache-Control: no-store` untuk halaman token.
 - [x] **Dependency backend**. `composer audit` bersih.
 - [ ] **Dependency frontend/build**. `npm audit` masih menyisakan 8 advisory di dev/build dependencies (`typescript-eslint`, `brace-expansion`, `minimatch`); tidak dipakai saat runtime backend.
-- [ ] **Email verification belum diwajibkan.** `MustVerifyEmail` masih dikomentari; aktifkan dan tambahkan middleware `verified` sebelum produksi.
-- [ ] **Audit log aksi sensitif** (lock brief, CR, verifikasi pembayaran, shift) belum terpusat.
+- [x] **Email verification belum diwajibkan.** `MustVerifyEmail` dan middleware `verified` sudah aktif di route aplikasi dan settings.
+- [x] **Audit log aksi sensitif** sudah terpusat di `audit_logs`, dengan viewer `/settings/audit` dan export CSV.
+- [x] **2FA owner/admin** tersedia sebagai TOTP + recovery codes di `/settings/two-factor`.
 - [x] **Rate limit register/forgot/reset** ditambahkan (5/menit).
 - [ ] **Uji penetrasi eksternal** dan review legal sebelum produksi.
+
+## 8. Post-Pilot Hardening (5 Desember 2026)
+
+- [x] Email verification enforced untuk route aplikasi dan settings.
+- [x] Audit log terpusat untuk non-GET request dan event auth; metadata tidak menyimpan payload sensitif.
+- [x] 2FA TOTP + recovery codes, challenge login untuk password dan Google.
+- [x] Billing/quota dengan aktivasi Pro/PPE dan invoice PDF.
+- [x] WA outbox idempotency key, retry 3x, scheduler H-7/H-1/H-3.
+- [x] QR rundown memakai slug stabil (bukan token rahasia) dan open tracking dengan hash IP.
+- [x] Realtime token HMAC short-lived, CORS origin terbatas, Rust gateway + polling fallback.
+- [x] PWA manifest/service worker + IndexedDB snapshot.
+- [x] Export CSV dengan proteksi formula injection dan command retensi `data:prune`.
+- [x] Backup/restore SQLite lokal diuji (`integrity_check=ok`).
+- [ ] WAF/edge rate limit, Sentry, Better Stack, staging HTTPS, dan secure cookie production.
+- [ ] External pentest, KYC Midtrans, badan hukum, dan domain final.
+- [ ] Load test staging dengan PostgreSQL/Redis dan 100+ koneksi SSE per acara.
+
 

@@ -1,6 +1,6 @@
-# Business Plan & Strategi Bisnis — Ventra
+# Business Plan & Strategi Bisnis — Ravlo
 
-**Produk:** Ventra — Event & Crew Operating System  
+**Produk:** Ravlo — Event & Crew Operating System  
 **Versi:** 1.0  
 **Tanggal:** 5 Desember 2026  
 **Fokus Dokumen:** Konsep Bisnis, Business Model Canvas, Keunggulan Kompetitif, Monetisasi, & Strategi Go-To-Market
@@ -15,7 +15,7 @@ Empat masalah utama yang menghambat pertumbuhan EO/WO:
 - **Kekacauan jadwal Hari-H:** Begitu satu sesi acara molor 15–30 menit, *screenshot* Excel langsung usang dan seluruh vendor (MC, katering, *sound*, fotografer) kehilangan sinkronisasi.
 - **Kru *freelance* & margin buram:** Rawan *double booking* kru lepas di akhir pekan ramai, dan pemilik baru sadar profit proyeknya tipis setelah acara selesai.
 
-**Solusi Ventra:** Menyediakan sistem operasi berbasis web (*magic link* + PWA) dan integrasi WhatsApp yang menyatukan **kendali eksekusi Hari-H** (*Live Dynamic Rundown*) dengan **kendali arus kas & profit** (portal klien, kunci revisi berbayar, penagihan otomatis QRIS/VA, dan rekap kru).
+**Solusi Ravlo:** Menyediakan sistem operasi berbasis web (*magic link* + PWA) dan integrasi WhatsApp yang menyatukan **kendali eksekusi Hari-H** (*Live Dynamic Rundown*) dengan **kendali arus kas & profit** (portal klien, kunci revisi berbayar, penagihan otomatis QRIS/VA, dan rekap kru).
 
 ## 2. Visi & Peta Jalan Evolusi Bisnis (*Endgame*)
 
@@ -36,7 +36,7 @@ Empat masalah utama yang menghambat pertumbuhan EO/WO:
 - **Untuk Klien Acara:** Satu *Client Portal* rapi untuk tanda tangan kontrak, kunci *brief*, dan bayar termin QRIS/VA dalam 1 klik.
 
 ### 3.3 Channels
-- ***Product-Led Viral Loop*:** Label *"Powered by Ventra"* di *Client Portal* dan *Live Rundown* versi gratis yang otomatis dilihat 5–8 vendor lain dan klien di setiap acara.
+- ***Product-Led Viral Loop*:** Label *"Powered by Ravlo"* di *Client Portal* dan *Live Rundown* versi gratis yang otomatis dilihat 5–8 vendor lain dan klien di setiap acara.
 - **Komunitas & Asosiasi Profesi:** Masuk ke komunitas WO/EO tingkat kota lewat *workshop* gratis manajemen acara dan demo langsung.
 - **Konten Edukasi Singkat (TikTok/Instagram Reels):** Konten skenario nyata anak event (cara mengunci revisi klien H-1, cara menghadapi *rundown* molor).
 - **Kemitraan *Venue* / Gedung / Hotel:** Rekomendasi ke EO penyewa tempat agar *loading* dan jadwal di lokasi lebih tertib.
@@ -48,9 +48,9 @@ Empat masalah utama yang menghambat pertumbuhan EO/WO:
 
 ### 3.5 Revenue Streams
 Dirancang dengan model *hybrid* agar tahan terhadap sifat musiman bisnis acara:
-- **Paket Starter (Gratis):** 1 proyek aktif, menampilkan *branding* *"Powered by Ventra"*.
+- **Paket Starter (Gratis):** 1 proyek aktif, menampilkan *branding* *"Powered by Ravlo"*.
 - **Paket Pro (Langganan):** Rp149.000 – Rp299.000/bulan untuk proyek tak terbatas, *white-label* logo EO, pengingat WA otomatis, dan manajemen kru/profit.
-- ***Pay-Per-Event*:** Rp50.000 – Rp75.000 per proyek untuk EO/vendor musiman agar tetap memakai Ventra tanpa takut biaya bulanan saat sepi.
+- ***Pay-Per-Event*:** Rp50.000 – Rp75.000 per proyek untuk EO/vendor musiman agar tetap memakai Ravlo tanpa takut biaya bulanan saat sepi.
 - **Komisi Transaksi:** Biaya layanan ringan per transaksi termin klien melalui QRIS/VA.
 - **Tahap 3:** Komisi *split payout* dan *referral fee* pembiayaan modal kerja acara.
 
@@ -79,17 +79,17 @@ Dirancang dengan model *hybrid* agar tahan terhadap sifat musiman bisnis acara:
 
 ## 4. Analisis Kompetitor & Keunggulan Unik (*Selling Points*)
 
-| Aspek | Kompetitor Global / Umum (HoneyBook, Notion) | Cara Manual (WA + Excel) | Keunggulan Unik Ventra |
+| Aspek | Kompetitor Global / Umum (HoneyBook, Notion) | Cara Manual (WA + Excel) | Keunggulan Unik Ravlo |
 | :--- | :--- | :--- | :--- |
 | **Eksekusi Hari-H** | Dokumen statis sebelum acara, tidak dipakai di lapangan | *Screenshot* Excel, langsung kacau saat molor | ***Live Auto-Shift Rundown*** — 1 klik geser waktu, semua vendor tersinkron *real-time* tanpa *login* |
 | **Revisi & Tagihan** | Berbasis *email* & kartu kredit (tidak cocok di RI) | Tercecer di WA & sungkan menagih manual | **Kunci *Brief* H-3 + Auto-Billing WA & QRIS** — revisi mendadak otomatis jadi *add-on fee* |
-| **Biaya Akuisisi (CAC)** | Bergantung pada iklan berbayar terus-menerus | Tidak ada efek jaringan | **Viral Bawaan di Tiap Acara** — 1 EO memakai Ventra mengenalkan produk ke 5–8 vendor lain |
+| **Biaya Akuisisi (CAC)** | Bergantung pada iklan berbayar terus-menerus | Tidak ada efek jaringan | **Viral Bawaan di Tiap Acara** — 1 EO memakai Ravlo mengenalkan produk ke 5–8 vendor lain |
 | **Kru & Profit** | Tidak menghitung *fee* kru lepas per proyek | Baru sadar rugi setelah acara selesai | **Deteksi Bentrok Kru + Profit *Real-Time*** — margin bersih terlihat jelas sebelum acara tutup |
 
 ## 5. Strategi Go-To-Market (Target 50 EO Pertama)
 
 1. **Validasi & *Design Partner* (Minggu 1–4):** Gandeng 5 WO/EO lokal untuk memakai MVP secara gratis pada acara akhir pekan mereka, sambil mendampingi langsung di Hari-H guna memvalidasi kecepatan *Live Rundown*.
-2. **Aktifkan Efek Viral *Magic Link* (Bulan 2–3):** Pastikan setiap tautan *Live Rundown* dan *Client Portal* versi gratis menyertakan tombol ringan *"Buat Rundown Live untuk Acaramu di Ventra"* agar vendor lain di acara yang sama langsung mencoba.
+2. **Aktifkan Efek Viral *Magic Link* (Bulan 2–3):** Pastikan setiap tautan *Live Rundown* dan *Client Portal* versi gratis menyertakan tombol ringan *"Buat Rundown Live untuk Acaramu di Ravlo"* agar vendor lain di acara yang sama langsung mencoba.
 3. **Konversi ke Berbayar (Bulan 3–6):** Tawarkan paket Pro *early-bird* (diskon 50% selama 6 bulan) bagi EO yang sudah menjalankan minimal 2 acara sukses dan ingin memakai logo sendiri (*white-label*).
 
 ## 6. Risiko Bisnis & Mitigasi

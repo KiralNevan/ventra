@@ -1,0 +1,31 @@
+{
+    "name": "Ravlo — Event & Crew Operating System",
+    "short_name": "Ravlo",
+    "description": "Brief, termin, rundown, dan kru acara dalam satu tempat.",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#0e0f10",
+    "theme_color": "#0e0f10",
+    "icons": [
+        {
+            "src": "/icons/ravlo-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/ravlo-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/ravlo-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

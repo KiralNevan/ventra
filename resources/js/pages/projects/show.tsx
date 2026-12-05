@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
@@ -12,6 +13,7 @@ import {
     type CrewMemberData,
     type ExpenseData,
     type PaymentTermData,
+    type PlanUsage,
     type ProfitData,
     type ProjectDetail,
     type ProjectFile,
@@ -24,6 +26,8 @@ import {
     ArrowLeft,
     CalendarDays,
     CheckCircle2,
+    ChevronDown,
+    ChevronUp,
     Clock,
     Copy,
     Download,
@@ -33,7 +37,9 @@ import {
     ListOrdered,
     Lock,
     MapPin,
+    Pencil,
     Plus,
+    QrCode,
     RefreshCw,
     Trash2,
     Upload,
@@ -81,6 +87,7 @@ export default function ProjectShow({
     expenses,
     profit,
     canManage,
+    quota,
 }: {
     project: ProjectDetail;
     files: ProjectFile[];
@@ -94,6 +101,7 @@ export default function ProjectShow({
     expenses: ExpenseData[];
     profit: ProfitData;
     canManage: boolean;
+    quota: PlanUsage | null;
 }) {
     const { flash } = usePage<SharedData>().props;
     const [copied, setCopied] = useState<string | null>(null);
@@ -154,6 +162,12 @@ export default function ProjectShow({
                             </Button>
                             {canManage && (
                                 <>
+                                    <Button variant="outline" asChild>
+                                        <a href={route('projects.qr.rundown', { project: project.id })} target="_blank" rel="noreferrer">
+                                            <QrCode className="size-4" />
+                                            QR Rundown
+                                        </a>
+                                    </Button>
                                     {project.status !== 'COMPLETED' && (
                                         <Button variant="outline" onClick={() => router.post(route('projects.complete', { project: project.id }))}>
                                             <CheckCircle2 className="size-4" />
@@ -176,6 +190,29 @@ export default function ProjectShow({
 
                 {flash.success && (
                     <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{flash.success}</div>
+                )}
+
+                {flash.error && (
+                    <div className="border-destructive/30 bg-destructive/5 text-destructive rounded-lg border p-3 text-sm">
+                        {flash.error}
+                        {flash.upgrade_url && (
+                            <Link href={flash.upgrade_url} className="ml-2 font-semibold underline">
+                                Buka tagihan
+                            </Link>
+                        )}
+                    </div>
+                )}
+
+                {quota && !quota.plan.is_pro && quota.remaining === 0 && project.status !== 'ACTIVE' && (
+                    <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                        <p className="font-medium">Kuota paket Starter sudah terpakai.</p>
+                        <p className="mt-1 text-amber-800">
+                            Aktifkan acara ini dengan Pay-Per-Event {currency.format(59000)}, atau upgrade ke Pro untuk proyek aktif tanpa batas.
+                        </p>
+                        <Link href={route('billing.index', { project: project.id })} className="mt-2 inline-block font-semibold underline">
+                            Buka tagihan
+                        </Link>
+                    </div>
                 )}
 
                 {(flash.client_url || flash.rundown_url) && (
@@ -349,7 +386,7 @@ export default function ProjectShow({
                     <CardContent className="space-y-5">
                         <RundownImportForm projectId={project.id} />
                         <RundownCopyForm projectId={project.id} sourceProjects={sourceProjects} />
-                        <RundownList items={rundownItems} />
+                        <RundownList projectId={project.id} items={rundownItems} canManage={canManage} />
                     </CardContent>
                 </Card>
             </div>
@@ -525,44 +562,229 @@ function RundownCopyForm({ projectId, sourceProjects }: { projectId: string; sou
     );
 }
 
-function RundownList({ items }: { items: RundownItem[] }) {
-    if (items.length === 0) {
-        return <p className="text-muted-foreground text-sm">Rundown belum disusun. Import CSV atau salin dari acara sebelumnya.</p>;
-    }
+function RundownList({ projectId, items, canManage }: { projectId: string; items: RundownItem[]; canManage: boolean }) {
+    const [adding, setAdding] = useState(false);
+    const [editingId, setEditingId] = useState<string | null>(null);
+
+    const move = (index: number, direction: number) => {
+        const target = index + direction;
+
+        if (target < 0 || target >= items.length) {
+            return;
+        }
+
+        const ids = items.map((item) => item.id);
+        [ids[index], ids[target]] = [ids[target], ids[index]];
+
+        router.post(route('projects.rundown.reorder', { project: projectId }), { ids }, { preserveScroll: true });
+    };
+
+    const remove = (item: RundownItem) => {
+        if (confirm(`Hapus sesi "${item.session_name}"?`)) {
+            router.delete(route('projects.rundown.items.destroy', { project: projectId, item: item.id }), { preserveScroll: true });
+        }
+    };
 
     return (
-        <div className="divide-y rounded-lg border">
-            {items.map((item) => (
-                <div key={item.id} className="flex flex-col gap-2 p-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex gap-3">
-                        <div className="text-muted-foreground flex w-24 shrink-0 items-center gap-1 text-sm tabular-nums">
-                            <Clock className="size-3.5" />
-                            {item.start}–{item.end}
-                        </div>
-                        <div>
-                            <p className="text-sm font-medium">
-                                {item.session_name}
-                                {item.fixed_anchor && (
-                                    <Badge variant="outline" className="ml-2 align-middle">
-                                        <Lock className="mr-1 size-3" />
-                                        Fixed
-                                    </Badge>
-                                )}
-                            </p>
-                            <div className="mt-1 flex flex-wrap gap-1">
-                                {item.target_roles.map((role) => (
-                                    <Badge key={role} variant="secondary" className="text-[10px]">
-                                        {role}
-                                    </Badge>
-                                ))}
-                            </div>
-                            {item.notes && <p className="text-muted-foreground mt-1 text-xs">{item.notes}</p>}
-                        </div>
-                    </div>
-                    <Badge variant="outline">{item.item_status}</Badge>
+        <div className="space-y-3">
+            {canManage && (
+                <div className="flex justify-end">
+                    <Button size="sm" variant={adding ? 'outline' : 'default'} onClick={() => setAdding(!adding)}>
+                        {adding ? (
+                            'Tutup'
+                        ) : (
+                            <>
+                                <Plus className="size-4" /> Tambah sesi
+                            </>
+                        )}
+                    </Button>
                 </div>
-            ))}
+            )}
+
+            {adding && <RundownForm projectId={projectId} onDone={() => setAdding(false)} />}
+
+            {items.length === 0 ? (
+                <p className="text-muted-foreground text-sm">Rundown belum disusun. Tambah sesi, import CSV, atau salin dari acara sebelumnya.</p>
+            ) : (
+                <div className="divide-y rounded-lg border">
+                    {items.map((item, index) => (
+                        <div key={item.id}>
+                            <div className="flex flex-col gap-2 p-3 sm:flex-row sm:items-start sm:justify-between">
+                                <div className="flex gap-3">
+                                    <div className="text-muted-foreground flex w-24 shrink-0 items-center gap-1 text-sm tabular-nums">
+                                        <Clock className="size-3.5" />
+                                        {item.start}–{item.end}
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium">
+                                            {item.session_name}
+                                            {item.fixed_anchor && (
+                                                <Badge variant="outline" className="ml-2 align-middle">
+                                                    <Lock className="mr-1 size-3" />
+                                                    Fixed
+                                                </Badge>
+                                            )}
+                                        </p>
+                                        <div className="mt-1 flex flex-wrap gap-1">
+                                            {item.target_roles.map((role) => (
+                                                <Badge key={role} variant="secondary" className="text-[10px]">
+                                                    {role}
+                                                </Badge>
+                                            ))}
+                                        </div>
+                                        {item.notes && <p className="text-muted-foreground mt-1 text-xs">{item.notes}</p>}
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-1">
+                                    <Badge variant="outline">{item.item_status}</Badge>
+                                    {canManage && (
+                                        <>
+                                            <Button
+                                                size="icon"
+                                                variant="ghost"
+                                                disabled={index === 0}
+                                                onClick={() => move(index, -1)}
+                                                title="Naikkan"
+                                            >
+                                                <ChevronUp className="size-4" />
+                                            </Button>
+                                            <Button
+                                                size="icon"
+                                                variant="ghost"
+                                                disabled={index === items.length - 1}
+                                                onClick={() => move(index, 1)}
+                                                title="Turunkan"
+                                            >
+                                                <ChevronDown className="size-4" />
+                                            </Button>
+                                            <Button
+                                                size="icon"
+                                                variant="ghost"
+                                                onClick={() => setEditingId(editingId === item.id ? null : item.id)}
+                                                title="Edit"
+                                            >
+                                                <Pencil className="size-4" />
+                                            </Button>
+                                            <Button size="icon" variant="ghost" onClick={() => remove(item)} title="Hapus">
+                                                <Trash2 className="size-4" />
+                                            </Button>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                            {editingId === item.id && (
+                                <div className="bg-muted/30 border-t p-3">
+                                    <RundownForm projectId={projectId} item={item} onDone={() => setEditingId(null)} />
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
+    );
+}
+
+function RundownForm({ projectId, item, onDone }: { projectId: string; item?: RundownItem; onDone: () => void }) {
+    const { data, setData, post, patch, processing, errors, reset } = useForm({
+        session_name: item?.session_name ?? '',
+        start: item?.start ?? '09:00',
+        end: item?.end ?? '10:00',
+        target_roles: item?.target_roles.join(', ') ?? 'ALL',
+        fixed_anchor: item?.fixed_anchor ?? false,
+        notes: item?.notes ?? '',
+        item_status: item?.item_status ?? 'PENDING',
+    });
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+
+        const options = {
+            preserveScroll: true,
+            onSuccess: () => {
+                if (!item) {
+                    reset();
+                }
+                onDone();
+            },
+        };
+
+        if (item) {
+            patch(route('projects.rundown.items.update', { project: projectId, item: item.id }), options);
+        } else {
+            post(route('projects.rundown.items.store', { project: projectId }), options);
+        }
+    };
+
+    return (
+        <form onSubmit={submit} className="bg-background space-y-3 rounded-lg border p-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1 sm:col-span-2">
+                    <Label htmlFor={`session-${item?.id ?? 'new'}`}>Nama sesi</Label>
+                    <Input
+                        id={`session-${item?.id ?? 'new'}`}
+                        value={data.session_name}
+                        onChange={(event) => setData('session_name', event.target.value)}
+                        placeholder="Akad Nikah"
+                    />
+                    {errors.session_name && <p className="text-destructive text-xs">{errors.session_name}</p>}
+                </div>
+                <div className="space-y-1">
+                    <Label htmlFor={`start-${item?.id ?? 'new'}`}>Mulai</Label>
+                    <Input
+                        id={`start-${item?.id ?? 'new'}`}
+                        type="time"
+                        value={data.start}
+                        onChange={(event) => setData('start', event.target.value)}
+                    />
+                    {errors.start && <p className="text-destructive text-xs">{errors.start}</p>}
+                </div>
+                <div className="space-y-1">
+                    <Label htmlFor={`end-${item?.id ?? 'new'}`}>Selesai</Label>
+                    <Input id={`end-${item?.id ?? 'new'}`} type="time" value={data.end} onChange={(event) => setData('end', event.target.value)} />
+                    {errors.end && <p className="text-destructive text-xs">{errors.end}</p>}
+                </div>
+                <div className="space-y-1">
+                    <Label htmlFor={`roles-${item?.id ?? 'new'}`}>Role</Label>
+                    <Input
+                        id={`roles-${item?.id ?? 'new'}`}
+                        value={data.target_roles}
+                        onChange={(event) => setData('target_roles', event.target.value)}
+                        placeholder="MC, Sound, ALL"
+                    />
+                </div>
+                <div className="space-y-1">
+                    <Label htmlFor={`status-${item?.id ?? 'new'}`}>Status</Label>
+                    <select
+                        id={`status-${item?.id ?? 'new'}`}
+                        value={data.item_status}
+                        onChange={(event) => setData('item_status', event.target.value)}
+                        className="border-input bg-background focus-visible:ring-ring flex h-10 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-hidden"
+                    >
+                        <option value="PENDING">Menunggu</option>
+                        <option value="IN_PROGRESS">Berjalan</option>
+                        <option value="DONE">Selesai</option>
+                    </select>
+                </div>
+                <div className="flex items-center gap-2 sm:col-span-2">
+                    <Checkbox checked={data.fixed_anchor} onCheckedChange={(checked) => setData('fixed_anchor', checked === true)} />
+                    <Label>Fixed anchor — sesi ini tidak ikut bergeser</Label>
+                </div>
+                <div className="space-y-1 sm:col-span-2">
+                    <Label htmlFor={`notes-${item?.id ?? 'new'}`}>Catatan internal</Label>
+                    <textarea
+                        id={`notes-${item?.id ?? 'new'}`}
+                        value={data.notes}
+                        onChange={(event) => setData('notes', event.target.value)}
+                        rows={2}
+                        className="border-input bg-background focus-visible:ring-ring w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                    />
+                </div>
+            </div>
+            <Button type="submit" size="sm" disabled={processing}>
+                {item ? 'Simpan perubahan' : 'Tambah sesi'}
+            </Button>
+        </form>
     );
 }
 

@@ -5,7 +5,7 @@
 
 ## 1. Dokumen Wajib
 
-- [ ] Terms of Service Ventra
+- [ ] Terms of Service Ravlo
 - [ ] Privacy Policy (UU PDP)
 - [ ] Design Partner Agreement (5 EO pilot)
 - [ ] Kebijakan refund dan pembatalan
@@ -24,18 +24,18 @@
 
 ## 3. Aliran Dana
 
-- [ ] Ventra tidak menampung dana klien.
+- [ ] Ravlo tidak menampung dana klien.
 - [ ] Pembayaran klien masuk ke rekening/sub-account EO.
 - [ ] Biaya gateway ditanggung EO untuk pembayaran klien.
-- [ ] Komisi Ventra (jika ada) dipotong lewat split payment, bukan rekening pribadi.
+- [ ] Komisi Ravlo (jika ada) dipotong lewat split payment, bukan rekening pribadi.
 - [ ] Refund/chargeback mengikuti kebijakan gateway dan EO.
 
 ## 4. Pajak
 
-- [ ] Status PKP Ventra.
+- [ ] Status PKP Ravlo.
 - [ ] PPN atas langganan (jika PKP).
 - [ ] Bukti potong/pajak untuk vendor (jika diperlukan).
-- [ ] Invoice Ventra memiliki nomor dan identitas yang benar.
+- [ ] Invoice Ravlo memiliki nomor dan identitas yang benar.
 
 ## 5. Kontrak & Tanda Tangan
 
@@ -47,6 +47,6 @@
 ## 6. Kekayaan Intelektual
 
 - [ ] Kepemilikan data klien dan EO.
-- [ ] Lisensi penggunaan Ventra.
+- [ ] Lisensi penggunaan Ravlo.
 - [ ] Kebijakan white-label/logo.
 - [ ] Hak penggunaan studi kasus dan testimoni.
