@@ -1,4 +1,3 @@
-import AppLogoIcon from '@/components/app-logo-icon';
 import { CalendarPanel } from '@/components/dashboard/calendar-panel';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
@@ -15,19 +14,13 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import DashboardLayout from '@/layouts/dashboard-layout';
 import { type Organization } from '@/types';
 import { Head, Link } from '@inertiajs/react';
-import { CalendarDays, Check, ChevronDown, Layers3, Plus, Search, UserRound } from 'lucide-react';
+import { CalendarDays, Check, ChevronDown, Layers3, Plus, UserRound } from 'lucide-react';
 import { useState } from 'react';
 
 const statusOptions = [
     { value: 'ALL', label: 'Semua status' },
     { value: 'ACTIVE', label: 'Aktif' },
     { value: 'DRAFT', label: 'Draft' },
-];
-
-const navigation = [
-    { label: 'Ringkasan', href: '/dashboard' },
-    { label: 'Proyek', href: '/projects' },
-    { label: 'Kru', href: '/settings/crew' },
 ];
 
 function FilterMenu({
@@ -107,46 +100,6 @@ export default function Dashboard({
     return (
         <DashboardLayout>
             <Head title="Control Room" />
-
-            <header className="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] px-4 md:px-6">
-                <div className="flex min-w-0 items-center gap-2">
-                    <Link href="/dashboard" className="mr-1 hidden items-center gap-2 sm:flex">
-                        <span className="bg-dash-accent flex size-8 items-center justify-center rounded-full text-[#0b0d0b]">
-                            <AppLogoIcon className="size-5" />
-                        </span>
-                        <span className="font-display text-dash-ink text-[11px] font-bold tracking-[0.26em] uppercase">Ravlo</span>
-                    </Link>
-
-                    <nav className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.035] p-1" aria-label="Navigasi utama">
-                        {navigation.map((item) => {
-                            const isActive = item.href === '/dashboard';
-
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    aria-current={isActive ? 'page' : undefined}
-                                    className={
-                                        isActive
-                                            ? 'text-dash-ink rounded-full bg-black/55 px-3 py-2 text-[11px] font-semibold shadow-inner ring-1 ring-white/10'
-                                            : 'text-dash-muted hover:text-dash-ink rounded-full px-3 py-2 text-[11px] font-medium transition-colors hover:bg-white/[0.05]'
-                                    }
-                                >
-                                    {item.label}
-                                </Link>
-                            );
-                        })}
-                    </nav>
-
-                    <Link
-                        href={route('projects.index')}
-                        aria-label="Cari proyek"
-                        className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg hidden size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors hover:border-white/20 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex"
-                    >
-                        <Search className="size-4" />
-                    </Link>
-                </div>
-            </header>
 
             <div className="flex-1 px-4 pb-6 md:px-6 lg:px-8">
                 <div className="dash-rise flex flex-col gap-5 pt-7 2xl:flex-row 2xl:items-end 2xl:justify-between">
