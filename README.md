@@ -5,11 +5,24 @@ mengelola termin, dan menjaga rundown tetap sinkron di Hari-H.
 
 ## Status
 
-- **Fase:** Phase 0 — fondasi
+- **Fase:** MVP core implemented — pilot preparation
 - **Backlog:** [`todo.md`](./todo.md)
 - **Keputusan produk:** [`docs/00_keputusan_produk.md`](./docs/00_keputusan_produk.md)
 - **Desain teknis:** [`docs/07_technical_design.md`](./docs/07_technical_design.md)
 - **Pembayaran:** [`docs/payments-module.md`](./docs/payments-module.md)
+
+## Fitur Saat Ini
+
+- Organisasi, membership, role owner/admin/show director
+- Proyek + client portal magic link + PIN
+- Brief + lock + change request dual approval
+- Termin, bukti transfer, verifikasi manual, webhook Midtrans
+- Upload kontrak/moodboard + signed URL
+- Import CSV rundown + copy acara sebelumnya
+- Live rundown: shift +5/+15/+30, fixed anchor, broadcast, polling vendor
+- Kru, deteksi bentrok, check-in magic link
+- Profit proyek, kas masuk, expense
+- Google login + undangan anggota
 
 ## Stack
 

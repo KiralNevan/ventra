@@ -6,12 +6,16 @@ namespace App\Http\Controllers;
 
 use App\Enums\ProjectStatus;
 use App\Models\ChangeRequest;
+use App\Models\CrewAssignment;
+use App\Models\CrewMember;
 use App\Models\EventProject;
+use App\Models\ExpenseItem;
 use App\Models\File;
 use App\Models\PaymentTerm;
 use App\Models\RundownItem;
 use App\Services\CurrentOrganization;
 use App\Services\MagicLinkService;
+use App\Services\ProfitService;
 use App\Services\ProjectFileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -161,6 +165,42 @@ final class ProjectController extends Controller
             ])
             ->all();
 
+        $crewMembers = CrewMember::query()
+            ->orderBy('full_name')
+            ->get()
+            ->map(fn (CrewMember $member): array => [
+                'id' => $member->id,
+                'full_name' => $member->full_name,
+                'skill_role' => $member->skill_role,
+                'default_fee' => $member->default_fee,
+            ])
+            ->all();
+
+        $crewAssignments = $project->crewAssignments()
+            ->with('crewMember')
+            ->get()
+            ->map(fn (CrewAssignment $assignment): array => [
+                'id' => $assignment->id,
+                'crew_name' => $assignment->crewMember?->full_name,
+                'crew_role' => $assignment->crewMember?->skill_role,
+                'agreed_fee' => $assignment->agreed_fee,
+                'transport_allowance' => $assignment->transport_allowance,
+                'checked_in_at' => $assignment->checked_in_at?->toIso8601String(),
+            ])
+            ->all();
+
+        $expenses = $project->expenses()
+            ->latest()
+            ->get()
+            ->map(fn (ExpenseItem $expense): array => [
+                'id' => $expense->id,
+                'category' => $expense->category,
+                'vendor_name' => $expense->vendor_name,
+                'amount' => $expense->amount,
+                'notes' => $expense->notes,
+            ])
+            ->all();
+
         return Inertia::render('projects/show', [
             'project' => $this->detail($project),
             'files' => $projectFiles,
@@ -176,6 +216,10 @@ final class ProjectController extends Controller
             ],
             'terms' => $terms,
             'changeRequests' => $changeRequests,
+            'crewMembers' => $crewMembers,
+            'crewAssignments' => $crewAssignments,
+            'expenses' => $expenses,
+            'profit' => app(ProfitService::class)->summary($project),
         ]);
     }
 
@@ -209,6 +253,15 @@ final class ProjectController extends Controller
         $project->delete();
 
         return to_route('projects.index')->with('success', 'Proyek diarsipkan.');
+    }
+
+    public function complete(EventProject $project): RedirectResponse
+    {
+        Gate::authorize('update', $project);
+
+        $project->forceFill(['status' => ProjectStatus::COMPLETED])->save();
+
+        return back()->with('success', 'Proyek ditandai selesai. Profit final sudah dihitung.');
     }
 
     public function rotateTokens(EventProject $project, MagicLinkService $links): RedirectResponse
