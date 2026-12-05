@@ -13,7 +13,6 @@ import {
     type StatusBreakdown,
 } from '@/components/dashboard/types';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { SidebarTrigger } from '@/components/ui/sidebar';
 import DashboardLayout from '@/layouts/dashboard-layout';
 import { type Organization, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
@@ -113,8 +112,6 @@ export default function Dashboard({
 
             <header className="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] px-4 md:px-6">
                 <div className="flex min-w-0 items-center gap-2">
-                    <SidebarTrigger className="text-dash-muted hover:text-dash-ink size-9 rounded-full border border-white/10 bg-white/[0.035] hover:bg-white/[0.07]" />
-
                     <Link href="/dashboard" className="mr-1 hidden items-center gap-2 sm:flex">
                         <span className="bg-dash-accent flex size-8 items-center justify-center rounded-full text-[#0b0d0b]">
                             <AppLogoIcon className="size-5" />

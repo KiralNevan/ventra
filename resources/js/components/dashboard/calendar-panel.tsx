@@ -147,7 +147,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
             </div>
 
             <div className="dash-scroll hidden flex-1 overflow-x-auto px-5 pb-4 md:block md:px-6">
-                <div className="flex h-full min-w-[680px] flex-col">
+                <div className="flex h-full min-w-[520px] flex-col">
                     <div className="grid grid-cols-7 border-t border-l border-white/[0.055]">
                         {weekdays.map((weekday) => (
                             <div
