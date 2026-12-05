@@ -64,12 +64,28 @@ npm install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-php artisan migrate
+php artisan migrate --seed
 npm run build
 php artisan serve
 ```
 
 Buka `http://localhost:8000`.
+
+### Data Demo
+
+`php artisan migrate --seed` membuat:
+
+- Login: `test@example.com` / `password`
+- Organisasi: **Ventra Demo EO**
+- Proyek: **Pernikahan Demo Andi & Sari**
+- 2 termin, brief, 4 sesi rundown, 3 kru, 3 expense, 1 change request, dan 1 broadcast
+- Link client portal & live rundown dicetak di console
+
+Kalau database sudah ada dan tidak ingin menghapus data:
+
+```bash
+php artisan db:seed --class=DemoSeeder
+```
 
 ### Database
 
