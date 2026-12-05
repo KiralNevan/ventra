@@ -38,9 +38,9 @@ function actionDetail(action: DashboardAction): string {
 export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
     return (
         <Panel>
-            <div className="mb-4 flex items-start justify-between gap-3">
+            <div className="mb-5 flex items-start justify-between gap-3">
                 <div>
-                    <h2 className="text-dash-muted text-[11px] font-medium">Perlu tindakan</h2>
+                    <h2 className="text-dash-muted text-xs font-medium">Perlu tindakan</h2>
                     <p className="text-dash-muted mt-1 text-xs">Hal yang paling dekat atau paling berdampak.</p>
                 </div>
                 {actions.length > 0 && (
@@ -67,7 +67,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                             <Link
                                 key={`${action.kind}-${action.project}-${index}`}
                                 href={action.href}
-                                className="group flex items-start gap-3 border-t border-white/[0.06] py-3 transition-colors first:border-t-0 first:pt-0 last:pb-0 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                className="group flex items-start gap-3 border-t border-white/[0.06] py-3.5 transition-colors first:border-t-0 first:pt-0 last:pb-0 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
                             >
                                 <span
                                     className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border ${toneByKind[action.kind]}`}
@@ -76,22 +76,22 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                                 </span>
 
                                 <span className="min-w-0 flex-1">
-                                    <span className="text-dash-ink block truncate text-[11px] font-semibold">{action.title}</span>
-                                    <span className="text-dash-muted mt-0.5 block truncate text-[10px]">{action.project}</span>
+                                    <span className="text-dash-ink block truncate text-xs font-semibold">{action.title}</span>
+                                    <span className="text-dash-muted mt-0.5 block truncate text-[11px]">{action.project}</span>
                                 </span>
 
-                                <span className="text-dash-muted shrink-0 pt-0.5 text-right text-[10px] tabular-nums">{actionDetail(action)}</span>
+                                <span className="text-dash-muted shrink-0 pt-0.5 text-right text-[11px] tabular-nums">{actionDetail(action)}</span>
                             </Link>
                         );
                     })}
                 </div>
             )}
 
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.06] pt-3">
-                <span className="text-dash-muted text-[9px]">Prioritas otomatis</span>
+            <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+                <span className="text-dash-muted text-[10px]">Prioritas otomatis</span>
                 <Link
                     href={route('projects.index')}
-                    className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     Semua acara
                     <ArrowUpRight className="size-3" />

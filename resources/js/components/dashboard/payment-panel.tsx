@@ -34,17 +34,17 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <p className="text-dash-muted text-[10px]">Diterima</p>
+                    <p className="text-dash-muted text-[11px]">Diterima</p>
                     <p className="font-display text-dash-accent mt-1 text-3xl leading-none font-bold tracking-[-0.04em] tabular-nums">
                         {compactCurrency(payment.collected_total)}
                     </p>
-                    <p className="text-dash-muted mt-1.5 text-[10px]">dari {compactCurrency(payment.billed_total)} ditagihkan</p>
+                    <p className="text-dash-muted mt-1.5 text-[11px]">dari {compactCurrency(payment.billed_total)} ditagihkan</p>
                 </div>
 
                 <div className="text-right">
-                    <p className="text-dash-muted text-[10px]">Sisa tagihan</p>
+                    <p className="text-dash-muted text-[11px]">Sisa tagihan</p>
                     <p className="text-dash-ink mt-1 text-sm font-semibold">{compactCurrency(payment.outstanding_total)}</p>
-                    <p className="text-dash-muted mt-0.5 text-[10px]">{outstandingRate}% dari total</p>
+                    <p className="text-dash-muted mt-0.5 text-[11px]">{outstandingRate}% dari total</p>
                 </div>
             </div>
 
@@ -60,8 +60,8 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
             <div className="mt-6">
                 <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-dash-muted text-[10px]">Enam bulan terakhir</p>
-                    <p className="text-dash-muted text-[9px]">nilai kontrak / diterima</p>
+                    <p className="text-dash-muted text-[11px]">Enam bulan terakhir</p>
+                    <p className="text-dash-muted text-[10px]">nilai kontrak / diterima</p>
                 </div>
 
                 <div
@@ -87,7 +87,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                                         title={`${point.label}: diterima ${compactCurrency(point.paid)}`}
                                     />
                                 </div>
-                                <span className="text-dash-muted text-center text-[9px]">{point.label}</span>
+                                <span className="text-dash-muted text-center text-[10px]">{point.label}</span>
                             </div>
                         );
                     })}
@@ -95,7 +95,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
             </div>
 
             {payment.pending_total > 0 && (
-                <p className="text-dash-muted mt-3 text-[10px]">
+                <p className="text-dash-muted mt-3 text-[11px]">
                     <span className="text-dash-warn font-semibold">{compactCurrency(payment.pending_total)}</span> menunggu verifikasi
                 </p>
             )}

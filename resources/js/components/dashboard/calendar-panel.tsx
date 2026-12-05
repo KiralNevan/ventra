@@ -105,7 +105,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
         <Panel className="p-0 md:p-0">
             <div className="flex flex-col gap-3 p-5 pb-4 md:flex-row md:items-start md:justify-between md:p-6 md:pb-4">
                 <div className="min-w-0">
-                    <h2 className="text-dash-muted text-[11px] font-medium">Kalender acara</h2>
+                    <h2 className="text-dash-muted text-xs font-medium">Kalender acara</h2>
                     <p className="text-dash-muted mt-2 text-xs">Klik acara untuk membuka proyek.</p>
                 </div>
 
@@ -118,7 +118,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                     >
                         <ChevronLeft className="size-4" />
                     </button>
-                    <span className="text-dash-ink min-w-32 text-center text-[11px] font-semibold">{monthLabel}</span>
+                    <span className="text-dash-ink min-w-32 text-center text-xs font-semibold">{monthLabel}</span>
                     <button
                         type="button"
                         onClick={() => moveMonth(1)}
@@ -130,7 +130,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                     <button
                         type="button"
                         onClick={resetMonth}
-                        className="text-dash-muted hover:text-dash-ink ml-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-medium transition-colors hover:border-white/20"
+                        className="text-dash-muted hover:text-dash-ink ml-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium transition-colors hover:border-white/20"
                     >
                         Hari ini
                     </button>
@@ -156,18 +156,18 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                     <span className="font-display text-dash-ink text-base leading-none font-bold tabular-nums">
                                         {formatDay(event.event_date)}
                                     </span>
-                                    <span className="text-dash-muted mt-0.5 text-[7px] font-semibold tracking-[0.1em] uppercase">
+                                    <span className="text-dash-muted mt-0.5 text-[8px] font-semibold tracking-[0.1em] uppercase">
                                         {formatMonth(event.event_date)}
                                     </span>
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-dash-ink truncate text-xs font-semibold">{event.title}</p>
-                                    <p className="text-dash-muted mt-0.5 truncate text-[10px]">{event.client_name}</p>
+                                    <p className="text-dash-ink truncate text-[13px] font-semibold">{event.title}</p>
+                                    <p className="text-dash-muted mt-0.5 truncate text-[11px]">{event.client_name}</p>
                                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                                        <span className={cn('rounded-full border px-1.5 py-0.5 text-[8px] font-medium', toneFor(event))}>
+                                        <span className={cn('rounded-full border px-1.5 py-0.5 text-[9px] font-medium', toneFor(event))}>
                                             {event.status_label}
                                         </span>
-                                        <span className="text-dash-muted text-[9px]">{event.readiness}% rundown siap</span>
+                                        <span className="text-dash-muted text-[10px]">{event.readiness}% rundown siap</span>
                                     </div>
                                 </div>
                             </Link>
@@ -181,14 +181,14 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                         {weekdays.map((weekday) => (
                             <div
                                 key={weekday}
-                                className="text-dash-muted flex h-8 items-center border-r border-b border-white/[0.055] px-2 text-[9px] font-semibold tracking-[0.16em] uppercase"
+                                className="text-dash-muted flex h-8 items-center border-r border-b border-white/[0.055] px-2 text-[10px] font-semibold tracking-[0.16em] uppercase"
                             >
                                 {weekday}
                             </div>
                         ))}
                     </div>
 
-                    <div className="grid flex-1 auto-rows-[minmax(84px,1fr)] grid-cols-7 border-l border-white/[0.055]">
+                    <div className="grid flex-1 auto-rows-[minmax(88px,1fr)] grid-cols-7 border-l border-white/[0.055]">
                         {days.map((day) => {
                             const key = dateKey(day);
                             const dayEvents = (eventsByDate.get(key) ?? []).sort((first, second) => first.title.localeCompare(second.title));
@@ -199,15 +199,15 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                 <div
                                     key={key}
                                     className={cn(
-                                        'min-h-[84px] border-r border-b border-white/[0.055] p-1.5',
+                                        'min-h-[88px] border-r border-b border-white/[0.055] p-2',
                                         !isCurrentMonth && 'bg-white/[0.015]',
                                         isToday && 'bg-dash-soft/[0.035]',
                                     )}
                                 >
-                                    <div className="mb-1 flex items-center justify-between">
+                                    <div className="mb-1.5 flex items-center justify-between">
                                         <span
                                             className={cn(
-                                                'flex size-6 items-center justify-center rounded-full text-[10px] tabular-nums',
+                                                'flex size-6 items-center justify-center rounded-full text-[11px] tabular-nums',
                                                 isToday
                                                     ? 'bg-dash-soft font-bold text-[#0b0d0b]'
                                                     : isCurrentMonth
@@ -218,7 +218,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                             {day.getDate()}
                                         </span>
                                         {dayEvents.length > 2 && (
-                                            <span className="text-dash-muted text-[8px] font-medium">+{dayEvents.length - 2}</span>
+                                            <span className="text-dash-muted text-[9px] font-medium">+{dayEvents.length - 2}</span>
                                         )}
                                     </div>
 
@@ -230,7 +230,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                                 title={`${event.title} — ${event.client_name} · ${event.status_label} · ${event.readiness}% rundown siap`}
                                                 aria-label={`${event.title}, ${event.client_name}, ${event.status_label}, ${event.readiness}% rundown siap`}
                                                 className={cn(
-                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-1.5 py-1 text-[9px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-2 py-1 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
                                                     toneFor(event),
                                                 )}
                                             >
@@ -246,13 +246,13 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
             </div>
 
             <div className="flex items-center justify-between gap-3 px-5 py-4 md:px-6">
-                <span className="text-dash-muted text-[10px]">{monthEvents.length} acara bulan ini</span>
+                <span className="text-dash-muted text-[11px]">{monthEvents.length} acara bulan ini</span>
 
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <button
                             type="button"
-                            className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1.5 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                            className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
                             <Palette className="size-3.5" />
                             Arti warna
@@ -278,15 +278,15 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                 <div key={item.label} className="flex items-center gap-3 rounded-lg px-1.5 py-2">
                                     <span
                                         className={cn(
-                                            'flex h-6 w-20 shrink-0 items-center justify-center truncate rounded-md border px-1.5 text-[8px] font-medium',
+                                            'flex h-6 w-20 shrink-0 items-center justify-center truncate rounded-md border px-1.5 text-[9px] font-medium',
                                             item.tone,
                                         )}
                                     >
                                         Acara
                                     </span>
                                     <span className="min-w-0">
-                                        <span className="text-dash-ink block text-[10px] font-semibold">{item.label}</span>
-                                        <span className="text-dash-muted mt-0.5 block text-[9px] leading-snug">{item.hint}</span>
+                                        <span className="text-dash-ink block text-[11px] font-semibold">{item.label}</span>
+                                        <span className="text-dash-muted mt-0.5 block text-[10px] leading-snug">{item.hint}</span>
                                     </span>
                                 </div>
                             ))}

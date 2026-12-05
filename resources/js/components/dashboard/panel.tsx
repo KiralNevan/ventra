@@ -24,13 +24,13 @@ export function PanelHeading({
     return (
         <div className="mb-5 flex items-start justify-between gap-3">
             <div className="min-w-0">
-                <h2 className="text-dash-muted text-[11px] font-medium">{title}</h2>
+                <h2 className="text-dash-muted text-xs font-medium">{title}</h2>
                 {children}
             </div>
             {actionHref && (
                 <Link
                     href={actionHref}
-                    className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex shrink-0 items-center gap-1 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex shrink-0 items-center gap-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     {actionLabel}
                     <ArrowUpRight className="size-3" />
@@ -44,12 +44,12 @@ export function PanelLegend({ items, trailing }: { items: Array<{ label: string;
     return (
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.06] pt-4">
             {items.map((item) => (
-                <span key={item.label} className="text-dash-muted inline-flex items-center gap-1.5 text-[10px] font-medium">
+                <span key={item.label} className="text-dash-muted inline-flex items-center gap-1.5 text-[11px] font-medium">
                     <span className={cn('size-1.5 rounded-full', item.className)} />
                     {item.label}
                 </span>
             ))}
-            {trailing && <span className="text-dash-muted ml-auto text-[10px]">{trailing}</span>}
+            {trailing && <span className="text-dash-muted ml-auto text-[11px]">{trailing}</span>}
         </div>
     );
 }
