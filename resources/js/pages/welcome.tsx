@@ -27,7 +27,7 @@ export default function Welcome() {
 
     return (
         <div className="bg-background min-h-screen">
-            <Head title="Ravlo — Event & Crew Operating System" />
+            <Head title="Event & Crew Operating System" />
 
             <header className="border-b">
                 <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-6">
