@@ -62,6 +62,8 @@ class HandleInertiaRequests extends Middleware
                 'error' => $request->session()->get('error'),
                 'client_url' => $request->session()->get('client_url'),
                 'rundown_url' => $request->session()->get('rundown_url'),
+                'invite_url' => $request->session()->get('invite_url'),
+                'checkin_url' => $request->session()->get('checkin_url'),
             ],
         ]);
     }
