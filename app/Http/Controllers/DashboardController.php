@@ -65,18 +65,18 @@ final class DashboardController extends Controller
             ->values()
             ->all();
 
-        $timeline = EventProject::query()
+        $calendarEvents = EventProject::query()
             ->with([
                 'rundownItems:id,project_id,item_status',
                 'crewAssignments:id,project_id,crew_member_id',
                 'crewAssignments.crewMember:id,full_name',
             ])
-            ->whereDate('event_date', '>=', $today->copy()->subDays(7)->toDateString())
-            ->whereDate('event_date', '<=', $today->copy()->addDays(60)->toDateString())
+            ->whereDate('event_date', '>=', $today->copy()->startOfMonth()->subMonth()->toDateString())
+            ->whereDate('event_date', '<=', $today->copy()->startOfMonth()->addMonths(3)->endOfMonth()->toDateString())
             ->orderBy('event_date')
-            ->take(10)
+            ->take(200)
             ->get()
-            ->map(fn (EventProject $project): array => $this->timelinePayload($project, $today))
+            ->map(fn (EventProject $project): array => $this->calendarPayload($project, $today))
             ->values()
             ->all();
 
@@ -98,7 +98,7 @@ final class DashboardController extends Controller
             'payment' => $canManage ? $this->paymentPayload($today) : null,
             'statusBreakdown' => $statusBreakdown,
             'readiness' => $readiness,
-            'timeline' => $timeline,
+            'calendarEvents' => $calendarEvents,
         ]);
     }
 
@@ -176,7 +176,7 @@ final class DashboardController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function timelinePayload(EventProject $project, Carbon $today): array
+    private function calendarPayload(EventProject $project, Carbon $today): array
     {
         $total = $project->rundownItems->count();
         $done = $project->rundownItems->where('item_status', 'DONE')->count();
@@ -186,7 +186,6 @@ final class DashboardController extends Controller
             'title' => $project->title,
             'client_name' => $project->client_name,
             'event_date' => $project->event_date?->toDateString(),
-            'created_at' => $project->created_at?->toDateString(),
             'status' => $project->status->value,
             'status_label' => $project->status->label(),
             'days_until' => $project->event_date !== null ? (int) $today->diffInDays($project->event_date, false) : 0,

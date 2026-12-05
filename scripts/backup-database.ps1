@@ -12,7 +12,7 @@ if (-not (Test-Path $Database)) {
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
 
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-$backup = Join-Path $Target "ventra-$stamp.sqlite"
+$backup = Join-Path $Target "ravlo-$stamp.sqlite"
 
 Copy-Item -Path $Database -Destination $backup -Force
 

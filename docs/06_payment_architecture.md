@@ -1,6 +1,6 @@
-# 06 — Arsitektur Pembayaran Ventra
+# 06 — Arsitektur Pembayaran Ravlo
 
-**Produk:** Ventra — Event & Crew Operating System
+**Produk:** Ravlo — Event & Crew Operating System
 **Versi:** 1.0
 **Tanggal:** 5 Desember 2026
 **Status:** Keputusan arsitektur + implementasi awal di `app/Payments`
@@ -9,16 +9,16 @@
 
 | Alur | Siapa bayar | Uang masuk ke | Gateway | Modul |
 |---|---|---|---|---|
-| **A. Revenue Ventra** | EO → Ventra | Rekening Ventra | Midtrans Snap | `BillingInvoice` |
+| **A. Revenue Ravlo** | EO → Ravlo | Rekening Ravlo | Midtrans Snap | `BillingInvoice` |
 | **B. Termin proyek** | Klien → EO | Rekening/sub-account EO | Manual (pilot) → Xendit XenPlatform | `PaymentTerm` |
 
 Menggabungkan keduanya ke satu rekening adalah kesalahan desain yang berisiko
-regulasi. Ventra boleh menerima **fee-nya sendiri**, tetapi tidak boleh
+regulasi. Ravlo boleh menerima **fee-nya sendiri**, tetapi tidak boleh
 menampung dana klien lalu meneruskannya ke EO tanpa izin/escrow berizin.
 
 ## 2. Keputusan Gateway
 
-### A. EO membayar Ventra — Midtrans Snap
+### A. EO membayar Ravlo — Midtrans Snap
 
 - QRIS 0,7%, VA ± Rp4.000, e-wallet 1,5–2%, kartu 2,9% + Rp2.000.
 - Tidak ada biaya bulanan.
@@ -35,9 +35,9 @@ Cepat, aman, dan tidak menahan dana.
 
 **Fase 2 (setelah validasi):** Xendit XenPlatform.
 
-- Satu master account Ventra, satu sub-account per EO.
-- Dana klien masuk ke sub-account EO, bukan ke Ventra.
-- Split payment otomatis memotong komisi Ventra.
+- Satu master account Ravlo, satu sub-account per EO.
+- Dana klien masuk ke sub-account EO, bukan ke Ravlo.
+- Split payment otomatis memotong komisi Ravlo.
 - Xendit menangani KYC dan settlement EO.
 
 Alternatif: Midtrans Partner Checkout atau DOKU sub-account/split settlement.
@@ -46,7 +46,7 @@ Keduanya valid, tetapi XenPlatform paling jelas untuk model platform.
 ### Yang Tidak Dipakai
 
 - **Stripe/Paddle** — tidak cocok untuk QRIS/VA dan pasar Indonesia.
-- **Rekening Ventra sebagai penampung dana klien** — berisiko dianggap
+- **Rekening Ravlo sebagai penampung dana klien** — berisiko dianggap
   payment/escrow.
 - **Auto-recurring kartu di MVP** — penetrasi kartu rendah dan menambah
   kompleksitas.
@@ -55,7 +55,7 @@ Keduanya valid, tetapi XenPlatform paling jelas untuk model platform.
 
 | Tabel | Fungsi |
 |---|---|
-| `billing_invoices` | Invoice Ventra ke EO (Pro/PPE) |
+| `billing_invoices` | Invoice Ravlo ke EO (Pro/PPE) |
 | `payment_transactions` | Percobaan pembayaran, polymorphic ke `BillingInvoice` atau `PaymentTerm` |
 | `webhook_events` | Audit + idempotensi webhook |
 | `payment_accounts` | Akun/sub-account gateway per EO (disiapkan untuk Xendit) |
@@ -126,19 +126,19 @@ Untuk pembayaran klien ke EO:
 
 - Biaya gateway ditanggung EO dan ditampilkan di kalkulator profit.
 - Contoh QRIS 0,7%: klien bayar Rp10.000.000 → potongan Rp70.000 →
-  EO menerima Rp9.930.000 sebelum komisi Ventra.
+  EO menerima Rp9.930.000 sebelum komisi Ravlo.
 - Jangan menambahkan *surcharge* ke klien tanpa memastikan aturan gateway
   membolehkan.
 
-Untuk langganan Ventra:
+Untuk langganan Ravlo:
 
-- Biaya gateway adalah biaya revenue Ventra.
+- Biaya gateway adalah biaya revenue Ravlo.
 - Pro Rp199.000 via QRIS: biaya ± Rp1.400.
 - VA: ± Rp4.000.
 
 ## 8. Implementasi
 
-Kode ada di `app/Payments/` dan sudah terpasang di repo Ventra:
+Kode ada di `app/Payments/` dan sudah terpasang di repo Ravlo:
 
 - `app/Payments/Contracts/Payable.php`
 - `app/Payments/Contracts/PaymentGateway.php`

@@ -77,7 +77,7 @@ async fn main() -> anyhow::Result<()> {
 
     tracing_subscriber::fmt()
         .with_env_filter(
-            env::var("RUST_LOG").unwrap_or_else(|_| "ventra_realtime=info,tower_http=info".to_string()),
+            env::var("RUST_LOG").unwrap_or_else(|_| "ravlo_realtime=info,tower_http=info".to_string()),
         )
         .init();
 
@@ -130,7 +130,7 @@ async fn main() -> anyhow::Result<()> {
 
     let listener = tokio::net::TcpListener::bind(&bind).await?;
     let addr = listener.local_addr()?;
-    info!("Ventra realtime gateway listening on {}", addr);
+    info!("Ravlo realtime gateway listening on {}", addr);
 
     axum::serve(listener, app).await?;
 
@@ -257,13 +257,13 @@ async fn subscribe_redis(url: String, sender: broadcast::Sender<GatewayEvent>) {
         match redis::Client::open(url.clone()) {
             Ok(client) => match client.get_async_pubsub().await {
                 Ok(mut pubsub) => {
-                    if let Err(exception) = pubsub.subscribe("ventra:events").await {
+                    if let Err(exception) = pubsub.subscribe("ravlo:events").await {
                         error!(?exception, "Redis subscribe failed");
                         tokio::time::sleep(Duration::from_secs(5)).await;
                         continue;
                     }
 
-                    info!("Subscribed to ventra:events");
+                    info!("Subscribed to ravlo:events");
 
                     let mut messages = pubsub.on_message();
 

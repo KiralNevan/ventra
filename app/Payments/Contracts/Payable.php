@@ -7,7 +7,7 @@ namespace App\Payments\Contracts;
 use App\Payments\Models\PaymentTransaction;
 
 /**
- * Apa pun yang bisa dibayar: BillingInvoice (EO ke Ventra) atau PaymentTerm
+ * Apa pun yang bisa dibayar: BillingInvoice (EO ke Ravlo) atau PaymentTerm
  * (klien ke EO). Implementasi harus mengembalikan nominal dalam rupiah bulat.
  */
 interface Payable

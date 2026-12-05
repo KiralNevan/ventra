@@ -1,4 +1,4 @@
-const VERSION = 'ventra-v1';
+const VERSION = 'ravlo-v1';
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNDOWN_CACHE = `${VERSION}-rundown`;
 
@@ -17,7 +17,7 @@ self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches
             .keys()
-            .then((keys) => Promise.all(keys.filter((key) => key.startsWith('ventra-') && key !== STATIC_CACHE && key !== RUNDOWN_CACHE).map((key) => caches.delete(key))))
+            .then((keys) => Promise.all(keys.filter((key) => (key.startsWith('ravlo-') || key.startsWith('ventra-')) && key !== STATIC_CACHE && key !== RUNDOWN_CACHE).map((key) => caches.delete(key))))
             .then(() => self.clients.claim()),
     );
 });

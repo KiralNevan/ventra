@@ -32,7 +32,7 @@ final class RealtimePublisher
             ];
 
             Redis::connection()->publish(
-                'ventra:events',
+                'ravlo:events',
                 json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
             );
         } catch (Throwable $exception) {

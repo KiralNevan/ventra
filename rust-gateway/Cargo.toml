@@ -1,5 +1,5 @@
 [package]
-name = "ventra-realtime"
+name = "ravlo-realtime"
 version = "0.1.0"
 edition = "2021"
 

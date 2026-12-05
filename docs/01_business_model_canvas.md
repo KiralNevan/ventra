@@ -1,6 +1,6 @@
-# 01 — Business Plan & Business Model Canvas (Ventra)
+# 01 — Business Plan & Business Model Canvas (Ravlo)
 
-**Produk:** Ventra — Event & Crew Operating System  
+**Produk:** Ravlo — Event & Crew Operating System  
 **Versi:** 1.0 (Modular Docs)  
 **Tanggal:** 5 Desember 2026
 
@@ -14,7 +14,7 @@ Industri Event Organizer (EO), Wedding Organizer (WO), dan vendor acara di Indon
 3. **Kekacauan Eksekusi Hari-H (*The Chaos Window*):** *Rundown* dibagikan sebagai gambar Excel; saat satu sesi molor 15–30 menit, jadwal di tangan MC, katering, *sound*, dan fotografer langsung tidak sinkron.
 4. **Kru *Freelance* & Profitabilitas Buram:** Rawan *double booking* kru lepas di akhir pekan ramai, dan pemilik baru sadar profit proyeknya tipis setelah acara selesai.
 
-**Solusi Ventra:** Sistem operasi web (*magic link* + PWA) yang menyatukan **kendali kesepakatan & arus kas pra-acara** dengan **kendali eksekusi lapangan Hari-H (*Live Dynamic Rundown*)**.
+**Solusi Ravlo:** Sistem operasi web (*magic link* + PWA) yang menyatukan **kendali kesepakatan & arus kas pra-acara** dengan **kendali eksekusi lapangan Hari-H (*Live Dynamic Rundown*)**.
 
 ## 2. Segmentasi Pasar & Buyer Persona
 
@@ -25,15 +25,15 @@ Industri Event Organizer (EO), Wedding Organizer (WO), dan vendor acara di Indon
 ### Buyer Persona Utama
 - **Profil:** Pendiri / *Project Manager* WO atau EO (usia 23–40 tahun).
 - **Pemicu Beli:** Pernah mengalami insiden Hari-H akibat jadwal tidak sinkron, pernah rugi karena revisi klien tanpa catatan, atau kewalahan menangani >3 acara di satu akhir pekan.
-- **Keberatan & Jawaban Ventra:** Takut kru/vendor senior malas instal aplikasi (dijawab dengan ***Zero-Login Magic Link***) dan khawatir biaya bulanan jalan saat bulan sepi (dijawab dengan opsi ***Pay-Per-Event***).
+- **Keberatan & Jawaban Ravlo:** Takut kru/vendor senior malas instal aplikasi (dijawab dengan ***Zero-Login Magic Link***) dan khawatir biaya bulanan jalan saat bulan sepi (dijawab dengan opsi ***Pay-Per-Event***).
 
 ## 3. Business Model Canvas (9 Blok Lengkap)
 
-| Blok BMC | Strategi & Implementasi Ventra |
+| Blok BMC | Strategi & Implementasi Ravlo |
 | :--- | :--- |
 | **Customer Segments** | Pembayar utama: WO/EO (2–15 acara/bln). Pembayar sekunder: Vendor mandiri. Pengguna gratis: Klien, vendor Hari-H, dan kru lepas. |
 | **Value Propositions** | Kendali proyek terpusat tanpa nambah admin, *Live Auto-Shift Rundown* tanpa *login*, pengunci *brief* H-3 + *Change Request* berbayar, penagihan otomatis WA + QRIS/VA, dan profit bersih *real-time*. |
-| **Channels** | *Product-Led Viral Loop* (label *"Powered by Ventra"* di *magic link* Hari-H), komunitas WO/EO daerah, konten studi kasus TikTok/IG Reels, dan kemitraan pengelola *venue*. |
+| **Channels** | *Product-Led Viral Loop* (label *"Powered by Ravlo"* di *magic link* Hari-H), komunitas WO/EO daerah, konten studi kasus TikTok/IG Reels, dan kemitraan pengelola *venue*. |
 | **Customer Relationships** | *Self-serve freemium* (1 proyek penuh gratis), pendampingan *onboarding* WA untuk 50 EO pertama, dan *operational lock-in* dari database kru & *template rundown*. |
 | **Revenue Streams** | Starter (Gratis, 1 proyek), *Pay-Per-Event* (Rp59.000/acara), Pro Langganan (Rp199.000/bln atau Rp1.990.000/thn), komisi transaksi QRIS/VA, serta *split payout* & *event financing* di Tahap 3. |
 | **Key Resources** | Arsitektur Web/PWA *mobile-first*, mesin *real-time* WebSocket/SSE + *offline cache*, integrasi WA Business API & *payment gateway*, dan jaringan vendor lintas kota. |
@@ -43,13 +43,13 @@ Industri Event Organizer (EO), Wedding Organizer (WO), dan vendor acara di Indon
 
 ## 4. Analisis Kompetitor & Keunggulan Unik (*Selling Points*)
 
-| Dimensi | Cara Manual (WA + Excel) | Kompetitor Global (HoneyBook, Dubsado) | Alat Umum (Notion, Trello) | **Ventra** |
+| Dimensi | Cara Manual (WA + Excel) | Kompetitor Global (HoneyBook, Dubsado) | Alat Umum (Notion, Trello) | **Ravlo** |
 | :--- | :--- | :--- | :--- | :--- |
 | **Eksekusi Hari-H** | *Screenshot* Excel, kacau saat molor | Hanya dokumen statis sebelum acara | Statis, harus edit manual satu-satu | ***Live Auto-Shift Rundown*** — 1 klik geser jadwal *real-time* tanpa *login* |
 | **Kesesuaian RI** | Akrab tapi rawan bocor | Berbasis *email*, kartu kredit, mahal | Butuh setup rumit tiap proyek | **Lokal-First:** Notifikasi WA otomatis & bayar QRIS/VA |
 | **Kontrol Revisi** | Tercecer di WA | Tidak terhubung ke alur WA klien | Tidak ada pengunci & tagihan | **Kunci *Brief* H-3 + *Change Request*** otomatis tambah tagihan |
 | **Kru & Profit** | Cek bentrok manual | Tidak mendukung kru lepas harian | Tidak ada kalkulasi profit | **Deteksi Bentrok Kru + Profit Bersih *Real-Time*** |
-| **Efek Viral** | Tidak ada | Nol (hanya internal) | Rendah | **Viral Bawaan:** 1 acara memperkenalkan Ventra ke 5–8 vendor lain |
+| **Efek Viral** | Tidak ada | Nol (hanya internal) | Rendah | **Viral Bawaan:** 1 acara memperkenalkan Ravlo ke 5–8 vendor lain |
 
 ## 5. Matriks Paket Harga & Simulasi Proyeksi 12 Bulan
 
@@ -58,7 +58,7 @@ Industri Event Organizer (EO), Wedding Organizer (WO), dan vendor acara di Indon
 | Fitur | Starter (Gratis) | Pay-Per-Event (Rp59.000/acara) | Pro (Rp199.000/bulan) |
 | :--- | :--- | :--- | :--- |
 | Proyek Aktif | 1 proyek | 1 proyek penuh | Tidak terbatas |
-| *Client Portal* & *Live Rundown* | Ya (label Ventra) | Ya (*White-Label*) | Ya (*White-Label* + *Custom Logo*) |
+| *Client Portal* & *Live Rundown* | Ya (label Ravlo) | Ya (*White-Label*) | Ya (*White-Label* + *Custom Logo*) |
 | Kunci *Brief* & *Change Request* | Ya | Ya | Ya |
 | Pembayaran QRIS/VA Otomatis | Ya | Ya | Ya |
 | Pengingat Termin WA Otomatis | Manual (*Share link*) | Otomatis (H-7 & H-1) | Otomatis (H-7 & H-1) |
@@ -77,7 +77,7 @@ Industri Event Organizer (EO), Wedding Organizer (WO), dan vendor acara di Indon
 ## 6. Playbook Go-To-Market & Mitigasi Risiko
 
 ### 6.1 Langkah Akuisisi 50 EO Pertama
-1. **5 *Design Partner* (Minggu 1–4):** Akses Pro gratis 3 bulan untuk 5 WO/EO lokal dengan syarat dipakai di minimal 2 acara akhir pekan sambil didampingi tim Ventra di lapangan.
+1. **5 *Design Partner* (Minggu 1–4):** Akses Pro gratis 3 bulan untuk 5 WO/EO lokal dengan syarat dipakai di minimal 2 acara akhir pekan sambil didampingi tim Ravlo di lapangan.
 2. **Aktivasi Efek Viral (Bulan 2–3):** Sisipkan ajakan halus di *footer* *Live Rundown* versi gratis agar 5–8 vendor pendukung di setiap acara ikut mencoba.
 3. **Konversi & Kemitraan (Bulan 4–6):** Promo *Founding Member* (Rp99.000/bln selama 6 bulan) bagi pengguna aktif dan kemitraan dengan pengelola gedung/*venue*.
 

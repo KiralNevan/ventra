@@ -1,4 +1,4 @@
-# TODO — Ventra MVP Execution Plan
+# TODO — Ravlo MVP Execution Plan
 
 **Status:** Active
 **Last updated:** 5 Desember 2026
@@ -15,7 +15,7 @@
 2. `docs/07_technical_design.md` — desain teknis
 3. `docs/06_payment_architecture.md` — pembayaran
 4. `docs/03_arsitektur_database_api.md` — database & API awal
-5. `docs/prd_teknis_ventra.md` — requirement produk
+5. `docs/prd_teknis_ravlo.md` — requirement produk
 
 > Jika ada konflik antar dokumen, urutan di atas yang berlaku.
 > `docs/05_roadmap_sprint_qa.md` berstatus **historical** dan bukan acuan sprint.
@@ -94,7 +94,7 @@ support runbook, dan legal minimum.
 | D-06 | Admin menyusun rundown; import Excel/CSV wajib |
 | D-07 | SSE + snapshot versioned; Rust gateway target, Reverb fallback |
 | D-08 | CR dual approval + bayar dulu; belum bayar = brief lama |
-| D-09 | Kontrak PDF + klik setuju; Ventra tidak menampung dana klien |
+| D-09 | Kontrak PDF + klik setuju; Ravlo tidak menampung dana klien |
 | D-10 | Pilot 5 EO, 10 acara, 80% vendor buka rundown, 3 EO mau bayar |
 
 ### 0.2 Keputusan Eksekusi yang Sudah Dikunci
@@ -104,7 +104,7 @@ support runbook, dan legal minimum.
 | E-01 | Official Laravel React Starter Kit v1.0.1 + layer organisasi sendiri; Laravel 12/PHP 8.2 dulu |
 | E-02 | Railway region Singapore |
 | E-03 | Fonnte/Wablas untuk pilot; Meta Cloud API untuk scale |
-| E-04 | Domain `ventra.id` (cek ketersediaan) |
+| E-04 | Domain `ravlo.id` (cek ketersediaan) |
 | E-05 | PT/CV sebelum invoice berbayar pertama |
 | E-06 | Sentry + Better Stack |
 | E-07 | WhatsApp Business + knowledge base |
@@ -112,7 +112,7 @@ support runbook, dan legal minimum.
 
 ### 0.3 Aturan yang Tidak Boleh Dilanggar
 
-- Ventra tidak menampung dana klien.
+- Ravlo tidak menampung dana klien.
 - `PAID` hanya dari webhook terverifikasi atau konfirmasi admin.
 - Vendor tidak boleh melihat sesi di luar role-nya.
 - Klien tidak boleh melihat fee kru, harga vendor, atau profit.
@@ -129,7 +129,7 @@ Target: selesai sebelum Sprint 1. Tidak ada fitur produk di fase ini.
 
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
-| [~] | P0-01 | Verifikasi domain `ventra.id` dan handle sosial | Domain/handle tersedia atau fallback dipilih | E-04 | S |
+| [~] | P0-01 | Verifikasi domain `ravlo.id` dan handle sosial | Domain/handle tersedia atau fallback dipilih | E-04 | S |
 | [x] | P0-02 | Scaffold Laravel 12 + Official React Starter Kit v1.0.1 | `php artisan serve` jalan; halaman auth tampil; repo terinisialisasi | E-01 | S |
 | [~] | P0-03 | Konfigurasi PostgreSQL, Redis, queue, storage | Migration awal jalan; queue worker jalan; file storage bisa upload | P-02 | S |
 | [x] | P0-04 | Verifikasi modul payment `app/Payments` | `PaymentFlowTest` lulus; route webhook terdaftar | D-09 | S |
@@ -174,7 +174,7 @@ Target: EO bisa membuat proyek, mengimpor rundown, dan membagikan portal.
 | [x] | S1-10 | Copy dari acara sebelumnya | Duplikasi rundown + item; tanggal disesuaikan | D-06 | S |
 | [x] | S1-11 | Dashboard + daftar proyek | Filter status; empty state; responsive 360px | D-02 | M |
 | [x] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
-| [x] | S1-13 | Landing page + pricing + signup CTA | Halaman publik menjelaskan Ventra, paket, dan CTA daftar | D-02 | M |
+| [x] | S1-13 | Landing page + pricing + signup CTA | Halaman publik menjelaskan Ravlo, paket, dan CTA daftar | D-02 | M |
 | [x] | S1-14 | Onboarding organisasi pertama | Setelah daftar, user membuat organisasi + proyek pertama | D-05 | S |
 | [ ] | S1-15 | Deploy Sprint 1 ke staging | Smoke test manual lulus; tidak ada error di Sentry | — | S |
 
@@ -195,7 +195,7 @@ Target: termin, pembayaran, kunci brief, dan change request berjalan.
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
 | [x] | S2-01 | Payment terms CRUD | Termin nominal/persentase, due date, status; validasi total = kontrak | D-04 | M |
-| [~] | S2-02 | Midtrans checkout invoice Ventra | Invoice Pro/PPE bisa dibayar; redirect URL tampil | D-04 | M |
+| [~] | S2-02 | Midtrans checkout invoice Ravlo | Invoice Pro/PPE bisa dibayar; redirect URL tampil | D-04 | M |
 | [x] | S2-03 | Manual proof upload + verifikasi | Klien upload bukti; admin setujui/tolak; status berubah | D-09 | M |
 | [x] | S2-04 | Webhook idempotent + amount check | Duplicate webhook tidak dobel; nominal beda ditolak | D-09 | S |
 | [x] | S2-05 | Brief editor + versions | Simpan versi; riwayat bisa dilihat; hanya EO yang edit | D-08 | M |
@@ -276,7 +276,7 @@ Target: operasional lengkap dan siap uji 5 EO.
 
 **Exit criteria Sprint 4:**
 
-- 5 EO memakai Ventra di acara nyata.
+- 5 EO memakai Ravlo di acara nyata.
 - 80% vendor membuka rundown.
 - Profit dan kas masuk akurat, termasuk expense.
 - Proyek bisa ditutup dengan profit final.
@@ -314,7 +314,7 @@ deadline.
 | O-01 | Kota pilot: Jakarta atau domisili? | Phase 0 | Jakarta | `SETUJU` |
 | O-02 | Template: Official, XCO, atau AhmedAfni? | Phase 0 | Official React Starter | `SETUJU` |
 | O-03 | Runtime: Laravel 12/PHP 8.2 atau upgrade 8.4? | Phase 0 | Laravel 12 dulu | `SETUJU` |
-| O-04 | Domain `ventra.id` tersedia? | Phase 0 | Cek; fallback `ventra.app` | `TUNDA` |
+| O-04 | Domain `ravlo.id` tersedia? | Phase 0 | Cek; fallback `ravlo.app` | `TUNDA` |
 | O-05 | Badan hukum: PT atau CV? | Sebelum invoice pertama | PT | `TUNDA` |
 | O-06 | WA provider: Fonnte atau Wablas? | Post-pilot | Fonnte | `SETUJU` |
 | O-07 | Midtrans production KYC | Minggu 1 | Ajukan sekarang | `TUNDA` |
@@ -384,7 +384,7 @@ Tidak di MVP. Deteksi hanya dalam satu organisasi. Ini batasan yang harus
 ditulis di UI.
 
 ### Q9. Siapa menanggung biaya gateway?
-Pembayaran klien ke EO: EO. Langganan Ventra: Ventra. Tampilkan biaya gateway
+Pembayaran klien ke EO: EO. Langganan Ravlo: Ravlo. Tampilkan biaya gateway
 di kalkulator profit.
 
 ### Q10. Webhook Midtrans datang dua kali, bagaimana?
@@ -482,7 +482,7 @@ Task boleh masuk sprint jika sudah punya:
 - 5 EO/WO wedding di Jakarta.
 - Minimal 2 acara per EO.
 - Total 10 acara.
-- 1 admin Ventra mendampingi Hari-H.
+- 1 admin Ravlo mendampingi Hari-H.
 
 ### 11.2 Metrik
 
@@ -570,7 +570,7 @@ corporate EO atau alat rundown murni.
 | `docs/05_roadmap_sprint_qa.md` | Historical; bukan acuan |
 | `docs/06_payment_architecture.md` | Desain pembayaran |
 | `docs/07_technical_design.md` | Desain teknis final |
-| `docs/prd_teknis_ventra.md` | Requirement produk |
+| `docs/prd_teknis_ravlo.md` | Requirement produk |
 | `docs/payments-module.md` | Modul payment Laravel |
 
 ---

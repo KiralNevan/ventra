@@ -1,4 +1,4 @@
-# 08 — Runbook Operasional Ventra
+# 08 — Runbook Operasional Ravlo
 
 **Status:** v1.0 (pilot)
 **Support hours:** Jumat 17.00 – Minggu 23.00 WIB
@@ -53,7 +53,7 @@ Lokal (SQLite):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/backup-database.ps1
-powershell -ExecutionPolicy Bypass -File scripts/restore-database.ps1 -Backup storage/backups/ventra-YYYYMMDD-HHMMSS.sqlite
+powershell -ExecutionPolicy Bypass -File scripts/restore-database.ps1 -Backup storage/backups/ravlo-YYYYMMDD-HHMMSS.sqlite
 ```
 
 Restore test 5 Des 2026: backup SQLite disalin ke database uji, `PRAGMA integrity_check`

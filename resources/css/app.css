@@ -11,17 +11,17 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 
-    --color-dash-bg: #060a07;
-    --color-dash-panel: #0f1510;
-    --color-dash-panel-2: #151c15;
-    --color-dash-line: rgba(238, 243, 230, 0.09);
-    --color-dash-ink: #eef3e6;
-    --color-dash-muted: #94a191;
-    --color-dash-lime: #c9f75b;
-    --color-dash-amber: #ffb86b;
-    --color-dash-bone: #e9ecdf;
-    --color-dash-red: #ff7a6b;
-    --color-dash-dim: #35402f;
+    --color-dash-bg: #0e0f10;
+    --color-dash-panel: #17181a;
+    --color-dash-panel-2: #202124;
+    --color-dash-line: rgba(236, 233, 225, 0.09);
+    --color-dash-ink: #ece9e1;
+    --color-dash-muted: #9b9a94;
+    --color-dash-accent: #c9c4b8;
+    --color-dash-warn: #b7a38e;
+    --color-dash-soft: #dedbd1;
+    --color-dash-danger: #a8756a;
+    --color-dash-dim: #3c3a36;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -183,58 +183,58 @@
 .dashboard-theme {
     color-scheme: dark;
 
-    --background: #060a07;
-    --foreground: #eef3e6;
-    --card: #0f1510;
-    --card-foreground: #eef3e6;
-    --popover: #101710;
-    --popover-foreground: #eef3e6;
-    --primary: #c9f75b;
-    --primary-foreground: #071006;
-    --secondary: #151c15;
-    --secondary-foreground: #eef3e6;
-    --muted: #131a13;
-    --muted-foreground: #94a191;
-    --accent: #182018;
-    --accent-foreground: #eef3e6;
-    --destructive: #ff7a6b;
+    --background: #0e0f10;
+    --foreground: #ece9e1;
+    --card: #17181a;
+    --card-foreground: #ece9e1;
+    --popover: #17181a;
+    --popover-foreground: #ece9e1;
+    --primary: #c9c4b8;
+    --primary-foreground: #0b0d0b;
+    --secondary: #202124;
+    --secondary-foreground: #ece9e1;
+    --muted: #17181a;
+    --muted-foreground: #9b9a94;
+    --accent: #202124;
+    --accent-foreground: #ece9e1;
+    --destructive: #a8756a;
     --destructive-foreground: #190604;
-    --border: rgba(238, 243, 230, 0.1);
-    --input: rgba(238, 243, 230, 0.14);
-    --ring: #c9f75b;
-    --sidebar-background: #070b08;
-    --sidebar-foreground: #a6b2a2;
-    --sidebar-primary: #c9f75b;
-    --sidebar-primary-foreground: #071006;
-    --sidebar-accent: #151d15;
-    --sidebar-accent-foreground: #eef3e6;
-    --sidebar-border: rgba(238, 243, 230, 0.08);
-    --sidebar-ring: #c9f75b;
+    --border: rgba(236, 233, 225, 0.1);
+    --input: rgba(236, 233, 225, 0.14);
+    --ring: #c9c4b8;
+    --sidebar-background: #0e0f10;
+    --sidebar-foreground: #b5b1a8;
+    --sidebar-primary: #c9c4b8;
+    --sidebar-primary-foreground: #0b0d0b;
+    --sidebar-accent: #202124;
+    --sidebar-accent-foreground: #ece9e1;
+    --sidebar-border: rgba(236, 233, 225, 0.08);
+    --sidebar-ring: #c9c4b8;
 }
 
 .dash-canvas {
     background:
-        radial-gradient(900px 360px at 8% -12%, rgba(201, 247, 91, 0.075), transparent 68%),
-        radial-gradient(760px 420px at 100% 0%, rgba(112, 151, 74, 0.09), transparent 70%), #060a07;
+        radial-gradient(900px 360px at 8% -12%, rgba(201, 196, 184, 0.075), transparent 68%),
+        radial-gradient(760px 420px at 100% 0%, rgba(183, 163, 142, 0.07), transparent 70%), #0e0f10;
 }
 
 .dash-panel {
     position: relative;
-    border: 1px solid rgba(238, 243, 230, 0.09);
+    border: 1px solid rgba(236, 233, 225, 0.09);
     border-radius: 1.5rem;
-    background: radial-gradient(120% 110% at 0% 0%, rgba(201, 247, 91, 0.045), transparent 46%), #0f1510;
+    background: radial-gradient(120% 110% at 0% 0%, rgba(201, 196, 184, 0.045), transparent 46%), #17181a;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.035),
         0 24px 60px -42px rgba(0, 0, 0, 0.95);
 }
 
 .dash-grid-line {
-    background-image: linear-gradient(to right, rgba(238, 243, 230, 0.07) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(236, 233, 225, 0.07) 1px, transparent 1px);
     background-size: 25% 100%;
 }
 
 .dash-scroll {
-    scrollbar-color: rgba(201, 247, 91, 0.3) transparent;
+    scrollbar-color: rgba(201, 196, 184, 0.3) transparent;
     scrollbar-width: thin;
 }
 
@@ -244,7 +244,7 @@
 
 .dash-scroll::-webkit-scrollbar-thumb {
     border-radius: 999px;
-    background: rgba(201, 247, 91, 0.3);
+    background: rgba(201, 196, 184, 0.3);
 }
 
 .dash-scroll::-webkit-scrollbar-track {

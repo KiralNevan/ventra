@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ventra">
-    <rect width="512" height="512" rx="132" fill="#060a07"/>
-    <path d="M112 138h82l62 190 62-190h82L318 390h-84L112 138z" fill="#c9f75b"/>
-    <circle cx="402" cy="110" r="34" fill="#eef3e6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ravlo">
+    <rect width="512" height="512" rx="112" fill="#dedbd1"/>
+    <rect x="158" y="106" width="292" height="68" rx="34" fill="#0b0d0b"/>
+    <rect x="58" y="216" width="284" height="68" rx="34" fill="#0b0d0b"/>
+    <circle cx="409" cy="250" r="39" fill="#0b0d0b"/>
+    <rect x="158" y="326" width="292" height="68" rx="34" fill="#0b0d0b"/>
 </svg>

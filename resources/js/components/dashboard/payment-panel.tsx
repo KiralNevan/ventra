@@ -18,7 +18,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                     </p>
                     <Link
                         href={route('projects.index')}
-                        className="border-dash-lime/30 bg-dash-lime/10 text-dash-lime hover:bg-dash-lime/15 mt-4 inline-flex w-fit items-center rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors"
+                        className="border-dash-accent/30 bg-dash-accent/10 text-dash-accent hover:bg-dash-accent/15 mt-4 inline-flex w-fit items-center rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors"
                     >
                         Atur termin
                     </Link>
@@ -42,10 +42,10 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
             <div className="grid grid-cols-2 gap-3">
                 <div>
                     <div className="flex items-start gap-1">
-                        <span className="font-display text-dash-lime text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                        <span className="font-display text-dash-accent text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
                             {payment.collection_rate}%
                         </span>
-                        <ArrowUpRight className="text-dash-lime/80 mt-1 size-4" strokeWidth={2.4} />
+                        <ArrowUpRight className="text-dash-accent/80 mt-1 size-4" strokeWidth={2.4} />
                     </div>
                     <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Dana masuk</p>
                     <p className="text-dash-ink mt-0.5 text-xs font-medium">{compactCurrency(payment.collected_total)}</p>
@@ -53,10 +53,10 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
                 <div>
                     <div className="flex items-start gap-1">
-                        <span className="font-display text-dash-amber text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                        <span className="font-display text-dash-warn text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
                             {outstandingRate}%
                         </span>
-                        <ArrowDownRight className="text-dash-amber/80 mt-1 size-4" strokeWidth={2.4} />
+                        <ArrowDownRight className="text-dash-warn/80 mt-1 size-4" strokeWidth={2.4} />
                     </div>
                     <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Sisa tagihan</p>
                     <p className="text-dash-ink mt-0.5 text-xs font-medium">{compactCurrency(payment.outstanding_total)}</p>
@@ -67,8 +67,8 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
             <PanelLegend
                 items={[
-                    { label: 'Diterima', className: 'bg-dash-lime' },
-                    { label: 'Nilai kontrak', className: 'bg-dash-amber' },
+                    { label: 'Diterima', className: 'bg-dash-accent' },
+                    { label: 'Nilai kontrak', className: 'bg-dash-warn' },
                 ]}
                 trailing={payment.pending_total > 0 ? `${compactCurrency(payment.pending_total)} menunggu verifikasi` : undefined}
             />

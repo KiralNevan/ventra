@@ -32,12 +32,11 @@ export type ReadinessProject = {
     readiness: number;
 };
 
-export type TimelineProject = {
+export type CalendarEvent = {
     id: string;
     title: string;
     client_name: string;
     event_date: string;
-    created_at: string | null;
     status: string;
     status_label: string;
     days_until: number;

@@ -1,4 +1,4 @@
-const DB_NAME = 'ventra';
+const DB_NAME = 'ravlo';
 const DB_VERSION = 1;
 const STORE = 'rundown_snapshots';
 const LOCAL_PREFIX = 'rundown:';

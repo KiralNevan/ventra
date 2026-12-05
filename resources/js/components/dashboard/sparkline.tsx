@@ -59,8 +59,8 @@ export function Sparkline({ trend, className }: { trend: PaymentTrendPoint[]; cl
             >
                 <defs>
                     <linearGradient id="paid-area" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor="#c9f75b" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#c9f75b" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#c9c4b8" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#c9c4b8" stopOpacity="0" />
                     </linearGradient>
                 </defs>
 
@@ -70,14 +70,14 @@ export function Sparkline({ trend, className }: { trend: PaymentTrendPoint[]; cl
                         <path
                             d={bookedPath}
                             fill="none"
-                            stroke="#ffb86b"
+                            stroke="#b7a38e"
                             strokeWidth="1.5"
                             strokeDasharray="4 5"
                             vectorEffect="non-scaling-stroke"
                             opacity="0.75"
                         />
-                        <path d={paidPath} fill="none" stroke="#c9f75b" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-                        {lastPoint && <circle cx={lastPoint.x} cy={lastPoint.y} r="3" fill="#c9f75b" />}
+                        <path d={paidPath} fill="none" stroke="#c9c4b8" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                        {lastPoint && <circle cx={lastPoint.x} cy={lastPoint.y} r="3" fill="#c9c4b8" />}
                     </>
                 )}
             </svg>

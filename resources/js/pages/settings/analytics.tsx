@@ -183,7 +183,7 @@ export default function AnalyticsIndex({
                     </Card>
                     <Card>
                         <CardHeader className="pb-2">
-                            <CardTitle className="text-xs font-medium">Invoice Ventra lunas</CardTitle>
+                            <CardTitle className="text-xs font-medium">Invoice Ravlo lunas</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <p className="text-xl font-semibold">{currency.format(summary.invoice_paid_total)}</p>
