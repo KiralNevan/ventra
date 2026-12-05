@@ -16,6 +16,8 @@ export interface Flash {
     error: string | null;
     client_url: string | null;
     rundown_url: string | null;
+    invite_url: string | null;
+    checkin_url: string | null;
 }
 
 export interface NavGroup {
@@ -97,6 +99,77 @@ export interface SourceProject {
     id: string;
     title: string;
     event_date: string | null;
+}
+
+export interface BriefData {
+    content: string;
+    status: string;
+    status_label: string;
+    version: number;
+    locked_at: string | null;
+    is_locked: boolean;
+}
+
+export interface PaymentTermData {
+    id: string;
+    label: string;
+    amount: number;
+    due_date: string | null;
+    status: string;
+    status_label: string;
+    proof_url: string | null;
+    can_verify?: boolean;
+    can_delete?: boolean;
+    can_upload?: boolean;
+}
+
+export interface ChangeRequestData {
+    id: string;
+    description: string;
+    extra_fee: number;
+    status: string;
+    status_label: string;
+    requested_by: string;
+    can_approve?: boolean;
+    can_set_fee?: boolean;
+    can_approve_client?: boolean;
+    payment_status?: string | null;
+    payment_status_label?: string | null;
+}
+
+export interface CrewMemberData {
+    id: string;
+    full_name: string;
+    skill_role: string;
+    default_fee: number;
+}
+
+export interface CrewAssignmentData {
+    id: string;
+    crew_name: string | null;
+    crew_role: string | null;
+    agreed_fee: number;
+    transport_allowance: number;
+    checked_in_at: string | null;
+}
+
+export interface ExpenseData {
+    id: string;
+    category: string;
+    vendor_name: string | null;
+    amount: number;
+    notes: string | null;
+}
+
+export interface ProfitData {
+    revenue: number;
+    change_request_revenue: number;
+    crew_cost: number;
+    expense_cost: number;
+    cost: number;
+    profit: number;
+    cash_in: number;
+    margin_percent: number;
 }
 
 export interface SharedData {

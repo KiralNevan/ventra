@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\ClientPortalController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectFileController;
 use App\Http\Controllers\RundownCopyController;
@@ -15,6 +18,18 @@ use Inertia\Inertia;
 Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
+
+Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])
+    ->middleware('guest')
+    ->name('auth.google');
+
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
+    ->middleware('guest')
+    ->name('auth.google.callback');
+
+Route::get('/invitations/{token}', [InvitationController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->name('invitations.show');
 
 Route::get('/p/{token}', [ClientPortalController::class, 'show'])
     ->middleware('throttle:60,1')
@@ -51,6 +66,18 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('projects/{project}/rundown/copy', [RundownCopyController::class, 'store'])
         ->name('projects.rundown.copy');
+
+    Route::post('invitations/{token}/accept', [InvitationController::class, 'accept'])
+        ->name('invitations.accept');
+
+    Route::get('settings/members', [OrganizationMemberController::class, 'index'])
+        ->name('members.index');
+
+    Route::post('settings/members/invite', [OrganizationMemberController::class, 'store'])
+        ->name('members.invite');
+
+    Route::delete('settings/members/invitations/{invitation}', [OrganizationMemberController::class, 'destroy'])
+        ->name('members.invitations.destroy');
 });
 
 require __DIR__.'/settings.php';

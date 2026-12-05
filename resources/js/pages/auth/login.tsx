@@ -88,6 +88,15 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
                         Log in
                     </Button>
+
+                    <div className="text-muted-foreground relative my-2 text-center text-xs">
+                        <span className="bg-background relative z-10 px-2">atau</span>
+                        <span className="absolute inset-x-0 top-1/2 -z-0 border-t" />
+                    </div>
+
+                    <Button type="button" variant="outline" className="w-full" asChild>
+                        <a href={route('auth.google')}>Masuk dengan Google</a>
+                    </Button>
                 </div>
 
                 <div className="text-muted-foreground text-center text-sm">
