@@ -132,6 +132,18 @@ class CrewProfitTest extends TestCase
             ->assertOk();
     }
 
+    public function test_checkin_link_expires_after_event_window(): void
+    {
+        [$user, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($user, $organization);
+        $crew = $this->crew($organization->id, 'Budi MC', 'MC', 1_500_000);
+
+        $result = app(CrewService::class)->assign($project, $crew, 1_500_000, 0);
+        $result['assignment']->forceFill(['checkin_expires_at' => now()->subMinute()])->save();
+
+        $this->get(route('checkin.show', ['token' => $result['token']]))->assertNotFound();
+    }
+
     private function crew(string $organizationId, string $name, string $role, int $fee): CrewMember
     {
         return CrewMember::create([

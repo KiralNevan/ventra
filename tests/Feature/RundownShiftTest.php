@@ -112,6 +112,20 @@ class RundownShiftTest extends TestCase
             ->assertJsonPath('items.0.session_name', 'Akad');
     }
 
+    public function test_public_snapshot_hides_internal_notes(): void
+    {
+        [$user, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($user, $organization);
+        $item = $this->item($project->id, 1, 'Akad', '09:00', '10:00');
+        $item->forceFill(['notes' => 'Catatan internal EO'])->save();
+
+        $token = app(MagicLinkService::class)->issue($project, MagicLinkService::RUNDOWN);
+
+        $this->getJson(route('rundown.snapshot', ['token' => $token]))
+            ->assertOk()
+            ->assertJsonPath('items.0.notes', null);
+    }
+
     private function item(
         string $projectId,
         int $order,

@@ -66,5 +66,8 @@ Temuan yang sudah diperbaiki:
 - [x] **Tidak ada security headers**. Sekarang `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS (HTTPS), dan `Cache-Control: no-store` untuk halaman token.
 - [x] **Dependency backend**. `composer audit` bersih.
 - [ ] **Dependency frontend/build**. `npm audit` masih menyisakan 8 advisory di dev/build dependencies (`typescript-eslint`, `brace-expansion`, `minimatch`); tidak dipakai saat runtime backend.
+- [ ] **Email verification belum diwajibkan.** `MustVerifyEmail` masih dikomentari; aktifkan dan tambahkan middleware `verified` sebelum produksi.
+- [ ] **Audit log aksi sensitif** (lock brief, CR, verifikasi pembayaran, shift) belum terpusat.
+- [x] **Rate limit register/forgot/reset** ditambahkan (5/menit).
 - [ ] **Uji penetrasi eksternal** dan review legal sebelum produksi.
 

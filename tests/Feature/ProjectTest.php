@@ -190,6 +190,46 @@ class ProjectTest extends TestCase
                 ->where('profit.revenue', 0));
     }
 
+    public function test_show_director_dashboard_and_project_list_hide_contract_value(): void
+    {
+        [$owner, $organization] = $this->userWithOrganization();
+        $this->projectFor($owner, $organization, ['contract_value' => 99_000_000]);
+
+        $showDirector = User::factory()->create();
+        $organization->memberships()->create([
+            'user_id' => $showDirector->id,
+            'role' => MembershipRole::SHOW_DIRECTOR,
+        ]);
+
+        $this->actingAs($showDirector)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('canManage', false)
+                ->where('stats.contract_value', 0));
+
+        $this->actingAs($showDirector)
+            ->get(route('projects.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('canManage', false)
+                ->where('projects.data.0.contract_value', 0));
+    }
+
+    public function test_public_portal_has_security_headers(): void
+    {
+        [$user, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($user, $organization);
+        $token = app(MagicLinkService::class)->issue($project, MagicLinkService::CLIENT);
+
+        $this->get(route('portal.show', ['token' => $token]))
+            ->assertOk()
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'no-referrer')
+            ->assertHeader('Cache-Control', 'no-store, private');
+    }
+
     public function test_global_scope_fails_closed_without_organization_context(): void
     {
         [$owner, $organization] = $this->userWithOrganization();
