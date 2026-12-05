@@ -118,7 +118,7 @@ export default function Dashboard({
                             Control Room
                         </h1>
                         <p className="text-dash-muted mt-3 max-w-xl text-xs leading-relaxed sm:text-sm">
-                            Satu layar untuk melihat kalender acara, kesiapan rundown, dan arus pembayaran.
+                            Acara terdekat, kesiapan rundown, dan pembayaran dalam satu pandangan.
                         </p>
                     </div>
 
