@@ -31,7 +31,7 @@ export function PanelHeading({
                 <Link
                     href={actionHref}
                     aria-label={actionLabel}
-                    className="text-dash-muted hover:border-dash-lime/40 hover:text-dash-lime focus-visible:ring-dash-lime/70 flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    className="text-dash-muted hover:border-dash-accent/40 hover:text-dash-accent focus-visible:ring-dash-accent/70 flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     <MoreHorizontal className="size-4" />
                 </Link>
@@ -65,7 +65,7 @@ export function AvatarStack({ initials, compact = false }: { initials: string[];
                 <span
                     key={`${initialsText}-${index}`}
                     className={cn(
-                        'flex items-center justify-center rounded-full border border-black/20 bg-[#f0f4e8] font-semibold text-[#0a0f08]',
+                        'flex items-center justify-center rounded-full border border-black/20 bg-[#f0f4e8] font-semibold text-[#0b0d0b]',
                         compact ? 'size-5 text-[8px]' : 'size-6 text-[9px]',
                     )}
                 >

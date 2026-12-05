@@ -1,16 +1,16 @@
 import AppLogoIcon from '@/components/app-logo-icon';
-import { diffDays, initialsOf, parseDateOnly } from '@/components/dashboard/format';
+import { CalendarPanel } from '@/components/dashboard/calendar-panel';
+import { initialsOf } from '@/components/dashboard/format';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
 import { SchedulePanel } from '@/components/dashboard/schedule-panel';
 import { StatusPanel } from '@/components/dashboard/status-panel';
-import { TimelinePanel } from '@/components/dashboard/timeline-panel';
 import {
+    type CalendarEvent,
     type DashboardStats,
     type PaymentSummary,
     type ReadinessProject,
     type StatusBreakdown,
-    type TimelineProject,
 } from '@/components/dashboard/types';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { SidebarTrigger } from '@/components/ui/sidebar';
@@ -19,12 +19,6 @@ import { type Organization, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { CalendarDays, Check, ChevronDown, Layers3, Plus, Search, UserRound } from 'lucide-react';
 import { useState } from 'react';
-
-const periodOptions = [
-    { value: '14', label: '2 minggu' },
-    { value: '28', label: '4 minggu' },
-    { value: '42', label: '6 minggu' },
-];
 
 const statusOptions = [
     { value: 'ALL', label: 'Semua status' },
@@ -56,7 +50,7 @@ function FilterMenu({
             <DropdownMenuTrigger asChild>
                 <button
                     type="button"
-                    className="group text-dash-muted focus-visible:ring-dash-lime/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] pr-3 pl-4 text-[11px] font-medium transition-colors hover:border-white/20 hover:bg-white/[0.055] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="group text-dash-muted focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] pr-3 pl-4 text-[11px] font-medium transition-colors hover:border-white/20 hover:bg-white/[0.055] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                     <Icon className="size-3.5 opacity-70" />
                     <span>{label}</span>
@@ -75,7 +69,7 @@ function FilterMenu({
                         className="text-dash-muted focus:text-dash-ink flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2 text-xs focus:bg-white/[0.07]"
                     >
                         {option.label}
-                        {option.value === value && <Check className="text-dash-lime size-3.5" />}
+                        {option.value === value && <Check className="text-dash-accent size-3.5" />}
                     </DropdownMenuItem>
                 ))}
             </DropdownMenuContent>
@@ -93,7 +87,7 @@ export default function Dashboard({
     payment,
     statusBreakdown,
     readiness,
-    timeline,
+    calendarEvents,
 }: {
     organization: Organization;
     today: string;
@@ -104,25 +98,14 @@ export default function Dashboard({
     payment: PaymentSummary | null;
     statusBreakdown: StatusBreakdown[];
     readiness: ReadinessProject[];
-    timeline: TimelineProject[];
+    calendarEvents: CalendarEvent[];
 }) {
     const { auth } = usePage<SharedData>().props;
-    const [rangeDays, setRangeDays] = useState(42);
     const [statusFilter, setStatusFilter] = useState('ALL');
 
-    const activePeriod = periodOptions.find((option) => option.value === String(rangeDays))?.label ?? '6 minggu';
     const activeStatus = statusOptions.find((option) => option.value === statusFilter)?.label ?? 'Semua status';
-    const todayDate = parseDateOnly(today);
 
-    const filteredTimeline = timeline.filter((project) => {
-        const daysUntil = diffDays(todayDate, parseDateOnly(project.event_date));
-
-        if (daysUntil < -7 || daysUntil > rangeDays) {
-            return false;
-        }
-
-        return statusFilter === 'ALL' || project.status === statusFilter;
-    });
+    const filteredCalendarEvents = calendarEvents.filter((project) => statusFilter === 'ALL' || project.status === statusFilter);
 
     return (
         <DashboardLayout>
@@ -133,7 +116,7 @@ export default function Dashboard({
                     <SidebarTrigger className="text-dash-muted hover:text-dash-ink size-9 rounded-full border border-white/10 bg-white/[0.035] hover:bg-white/[0.07]" />
 
                     <Link href="/dashboard" className="mr-1 hidden items-center gap-2 sm:flex">
-                        <span className="bg-dash-lime flex size-8 items-center justify-center rounded-full text-[#071006]">
+                        <span className="bg-dash-accent flex size-8 items-center justify-center rounded-full text-[#0b0d0b]">
                             <AppLogoIcon className="size-5" />
                         </span>
                         <span className="font-display text-dash-ink text-[11px] font-bold tracking-[0.26em] uppercase">Ravlo</span>
@@ -163,7 +146,7 @@ export default function Dashboard({
                     <Link
                         href={route('projects.index')}
                         aria-label="Cari proyek"
-                        className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-lime/70 focus-visible:ring-offset-dash-bg hidden size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors hover:border-white/20 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex"
+                        className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg hidden size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors hover:border-white/20 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex"
                     >
                         <Search className="size-4" />
                     </Link>
@@ -178,7 +161,7 @@ export default function Dashboard({
                     <Link
                         href={route('profile.edit')}
                         aria-label={`${initialsOf(auth.user.name)} — Buka pengaturan profil`}
-                        className="border-dash-lime/30 bg-dash-lime font-display focus-visible:ring-dash-lime/70 focus-visible:ring-offset-dash-bg relative flex size-10 items-center justify-center rounded-full border text-xs font-bold text-[#071006] transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="border-dash-accent/30 bg-dash-accent font-display focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg relative flex size-10 items-center justify-center rounded-full border text-xs font-bold text-[#0b0d0b] transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                         {initialsOf(auth.user.name)}
                         <span className="border-dash-bg bg-dash-ink absolute right-0.5 bottom-0.5 size-2 rounded-full border" />
@@ -190,11 +173,11 @@ export default function Dashboard({
                 <div className="dash-rise flex flex-col gap-5 pt-7 2xl:flex-row 2xl:items-end 2xl:justify-between">
                     <div className="min-w-0">
                         <div className="text-dash-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-medium tracking-[0.08em] uppercase">
-                            <CalendarDays className="text-dash-lime/80 size-3.5" />
+                            <CalendarDays className="text-dash-accent/80 size-3.5" />
                             <span>{todayLabel}</span>
                             <span className="text-white/20">/</span>
                             <span className="text-dash-ink/80">{organization.name}</span>
-                            <span className="border-dash-lime/20 bg-dash-lime/10 text-dash-lime rounded-full border px-2 py-0.5 text-[8px] font-semibold tracking-[0.14em]">
+                            <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[8px] font-semibold tracking-[0.14em]">
                                 {organization.plan_tier}
                             </span>
                         </div>
@@ -203,18 +186,16 @@ export default function Dashboard({
                             Control Room
                         </h1>
                         <p className="text-dash-muted mt-3 max-w-xl text-xs leading-relaxed sm:text-sm">
-                            Satu layar untuk melihat runway acara, kesiapan rundown, dan arus pembayaran.
+                            Satu layar untuk melihat kalender acara, kesiapan rundown, dan arus pembayaran.
                         </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 xl:justify-end">
-                        <FilterMenu
-                            label="Periode"
-                            value={activePeriod}
-                            icon={CalendarDays}
-                            options={periodOptions}
-                            onSelect={(value) => setRangeDays(Number(value))}
-                        />
+                        <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-[11px] font-medium">
+                            <CalendarDays className="size-3.5 opacity-70" />
+                            <span>Tanggal</span>
+                            <span className="text-dash-ink font-semibold">Hari ini</span>
+                        </div>
                         <FilterMenu label="Acara" value={activeStatus} icon={Layers3} options={statusOptions} onSelect={setStatusFilter} />
 
                         <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-[11px] font-medium">
@@ -226,7 +207,7 @@ export default function Dashboard({
                         {canManage && (
                             <Link
                                 href={route('projects.create')}
-                                className="bg-dash-lime focus-visible:ring-dash-lime/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full px-5 text-[11px] font-bold text-[#071006] transition-colors hover:bg-[#d8ff78] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                                className="bg-dash-accent focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full px-5 text-[11px] font-bold text-[#0b0d0b] transition-colors hover:bg-[#bcc5b3] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                             >
                                 <Plus className="size-3.5" strokeWidth={2.6} />
                                 Acara baru
@@ -240,7 +221,7 @@ export default function Dashboard({
                         {canManage && payment ? (
                             <PaymentPanel payment={payment} />
                         ) : (
-                            <SchedulePanel timeline={timeline} today={today} upcoming={stats.upcoming_projects} active={stats.active_projects} />
+                            <SchedulePanel events={calendarEvents} today={today} upcoming={stats.upcoming_projects} active={stats.active_projects} />
                         )}
                     </div>
 
@@ -259,7 +240,7 @@ export default function Dashboard({
                         className="dash-rise h-full min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-6 xl:col-start-7 xl:row-span-2 xl:row-start-1"
                         style={{ animationDelay: '250ms' }}
                     >
-                        <TimelinePanel projects={filteredTimeline} today={today} rangeDays={rangeDays} />
+                        <CalendarPanel events={filteredCalendarEvents} today={today} />
                     </div>
                 </div>
             </div>

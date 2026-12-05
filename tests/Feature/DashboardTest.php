@@ -37,7 +37,7 @@ class DashboardTest extends TestCase
         $this->get('/dashboard')->assertRedirect(route('verification.notice'));
     }
 
-    public function test_owner_dashboard_includes_payment_readiness_and_timeline_data(): void
+    public function test_owner_dashboard_includes_payment_readiness_and_calendar_data(): void
     {
         [$owner, $organization] = $this->userWithOrganization();
 
@@ -88,7 +88,7 @@ class DashboardTest extends TestCase
                 ->has('payment.trend', 6)
                 ->has('statusBreakdown', 4)
                 ->has('readiness', 1)
-                ->has('timeline', 1));
+                ->has('calendarEvents', 1));
     }
 
     public function test_show_director_dashboard_does_not_receive_financial_data(): void
@@ -115,6 +115,6 @@ class DashboardTest extends TestCase
                 ->where('canManage', false)
                 ->where('payment', null)
                 ->where('stats.contract_value', 0)
-                ->has('timeline', 1));
+                ->has('calendarEvents', 1));
     }
 }

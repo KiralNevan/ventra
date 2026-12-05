@@ -6,8 +6,8 @@
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait-primary",
-    "background_color": "#060a07",
-    "theme_color": "#c9f75b",
+    "background_color": "#0e0f10",
+    "theme_color": "#0e0f10",
     "icons": [
         {
             "src": "/icons/ravlo-192.png",

@@ -1,0 +1,232 @@
+import { cn } from '@/lib/utils';
+import { Link } from '@inertiajs/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { addDays, formatDay, formatMonth, parseDateOnly } from './format';
+import { Panel, PanelLegend } from './panel';
+import { type CalendarEvent } from './types';
+
+const weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+const monthFormatter = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+
+function dateKey(date: Date): string {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function startOfWeekMonday(date: Date): Date {
+    const offset = (date.getDay() + 6) % 7;
+
+    return addDays(date, -offset);
+}
+
+function toneFor(event: CalendarEvent): string {
+    if (event.status === 'CANCELLED') {
+        return 'border-white/10 bg-white/[0.025] text-dash-muted line-through';
+    }
+
+    if (event.status === 'DRAFT') {
+        return 'border-white/10 bg-dash-dim/50 text-dash-muted';
+    }
+
+    if (event.status === 'COMPLETED') {
+        return 'border-dash-soft/15 bg-dash-soft/[0.07] text-dash-soft/80';
+    }
+
+    if (event.days_until >= 0 && event.days_until <= 7 && event.readiness < 60) {
+        return 'border-dash-warn/30 bg-dash-warn/10 text-dash-warn';
+    }
+
+    return 'border-dash-accent/25 bg-dash-accent/10 text-dash-accent hover:bg-dash-accent/15';
+}
+
+export function CalendarPanel({ events, today }: { events: CalendarEvent[]; today: string }) {
+    const todayDate = parseDateOnly(today);
+    const [viewMonth, setViewMonth] = useState(() => new Date(todayDate.getFullYear(), todayDate.getMonth(), 1));
+
+    const monthLabel = monthFormatter.format(viewMonth);
+    const gridStart = startOfWeekMonday(viewMonth);
+    const days = Array.from({ length: 42 }, (_, index) => addDays(gridStart, index));
+    const eventsByDate = useMemo(() => {
+        const map = new Map<string, CalendarEvent[]>();
+
+        for (const event of events) {
+            const list = map.get(event.event_date) ?? [];
+            list.push(event);
+            map.set(event.event_date, list);
+        }
+
+        return map;
+    }, [events]);
+
+    const monthKey = `${viewMonth.getFullYear()}-${String(viewMonth.getMonth() + 1).padStart(2, '0')}`;
+    const monthEvents = events.filter((event) => event.event_date.startsWith(monthKey));
+
+    const moveMonth = (offset: number) => {
+        setViewMonth(new Date(viewMonth.getFullYear(), viewMonth.getMonth() + offset, 1));
+    };
+
+    const resetMonth = () => {
+        setViewMonth(new Date(todayDate.getFullYear(), todayDate.getMonth(), 1));
+    };
+
+    return (
+        <Panel className="p-0 md:p-0">
+            <div className="flex flex-col gap-3 p-5 pb-4 md:flex-row md:items-start md:justify-between md:p-6 md:pb-4">
+                <div className="min-w-0">
+                    <h2 className="text-dash-muted text-[10px] font-semibold tracking-[0.26em] uppercase">Kalender acara</h2>
+                    <p className="text-dash-muted mt-2 text-xs">Klik acara untuk membuka proyek.</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                        type="button"
+                        onClick={() => moveMonth(-1)}
+                        className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
+                        aria-label="Bulan sebelumnya"
+                    >
+                        <ChevronLeft className="size-4" />
+                    </button>
+                    <span className="text-dash-ink min-w-32 text-center text-[11px] font-semibold">{monthLabel}</span>
+                    <button
+                        type="button"
+                        onClick={() => moveMonth(1)}
+                        className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
+                        aria-label="Bulan berikutnya"
+                    >
+                        <ChevronRight className="size-4" />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={resetMonth}
+                        className="text-dash-muted hover:text-dash-ink ml-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-medium transition-colors hover:border-white/20"
+                    >
+                        Hari ini
+                    </button>
+                </div>
+            </div>
+
+            <div className="space-y-2 px-5 pb-4 md:hidden">
+                {monthEvents.length === 0 ? (
+                    <p className="text-dash-muted rounded-xl border border-dashed border-white/10 px-4 py-8 text-center text-xs">
+                        Belum ada acara bulan ini.
+                    </p>
+                ) : (
+                    monthEvents
+                        .slice()
+                        .sort((first, second) => first.event_date.localeCompare(second.event_date) || first.title.localeCompare(second.title))
+                        .map((event) => (
+                            <Link
+                                key={event.id}
+                                href={route('projects.show', { project: event.id })}
+                                className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.04]"
+                            >
+                                <div className="flex w-10 shrink-0 flex-col items-center rounded-lg border border-white/[0.06] bg-white/[0.03] py-1">
+                                    <span className="font-display text-dash-ink text-base leading-none font-bold tabular-nums">
+                                        {formatDay(event.event_date)}
+                                    </span>
+                                    <span className="text-dash-muted mt-0.5 text-[7px] font-semibold tracking-[0.1em] uppercase">
+                                        {formatMonth(event.event_date)}
+                                    </span>
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-dash-ink truncate text-xs font-semibold">{event.title}</p>
+                                    <p className="text-dash-muted mt-0.5 truncate text-[10px]">{event.client_name}</p>
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                        <span className={cn('rounded-full border px-1.5 py-0.5 text-[8px] font-medium', toneFor(event))}>
+                                            {event.status_label}
+                                        </span>
+                                        <span className="text-dash-muted text-[9px]">{event.readiness}% rundown siap</span>
+                                    </div>
+                                </div>
+                            </Link>
+                        ))
+                )}
+            </div>
+
+            <div className="dash-scroll hidden flex-1 overflow-x-auto px-5 pb-4 md:block md:px-6">
+                <div className="flex h-full min-w-[680px] flex-col">
+                    <div className="grid grid-cols-7 border-t border-l border-white/[0.055]">
+                        {weekdays.map((weekday) => (
+                            <div
+                                key={weekday}
+                                className="text-dash-muted flex h-8 items-center border-r border-b border-white/[0.055] px-2 text-[9px] font-semibold tracking-[0.16em] uppercase"
+                            >
+                                {weekday}
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="grid flex-1 auto-rows-[minmax(84px,1fr)] grid-cols-7 border-l border-white/[0.055]">
+                        {days.map((day) => {
+                            const key = dateKey(day);
+                            const dayEvents = (eventsByDate.get(key) ?? []).sort((first, second) => first.title.localeCompare(second.title));
+                            const isCurrentMonth = day.getMonth() === viewMonth.getMonth();
+                            const isToday = key === today;
+
+                            return (
+                                <div
+                                    key={key}
+                                    className={cn(
+                                        'min-h-[84px] border-r border-b border-white/[0.055] p-1.5',
+                                        !isCurrentMonth && 'bg-white/[0.015]',
+                                        isToday && 'bg-dash-soft/[0.035]',
+                                    )}
+                                >
+                                    <div className="mb-1 flex items-center justify-between">
+                                        <span
+                                            className={cn(
+                                                'flex size-6 items-center justify-center rounded-full text-[10px] tabular-nums',
+                                                isToday
+                                                    ? 'bg-dash-soft font-bold text-[#0b0d0b]'
+                                                    : isCurrentMonth
+                                                      ? 'text-dash-ink/80'
+                                                      : 'text-dash-muted/50',
+                                            )}
+                                        >
+                                            {day.getDate()}
+                                        </span>
+                                        {dayEvents.length > 2 && (
+                                            <span className="text-dash-muted text-[8px] font-medium">+{dayEvents.length - 2}</span>
+                                        )}
+                                    </div>
+
+                                    <div className="space-y-1">
+                                        {dayEvents.slice(0, 2).map((event) => (
+                                            <Link
+                                                key={event.id}
+                                                href={route('projects.show', { project: event.id })}
+                                                title={`${event.title} — ${event.client_name} · ${event.readiness}% rundown siap`}
+                                                className={cn(
+                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-1.5 py-1 text-[9px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                                                    toneFor(event),
+                                                )}
+                                            >
+                                                {event.title}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </div>
+
+            <div className="p-5 pt-0 md:p-6 md:pt-0">
+                <PanelLegend
+                    items={[
+                        { label: 'Aktif', className: 'bg-dash-accent' },
+                        { label: 'Perlu perhatian', className: 'bg-dash-warn' },
+                        { label: 'Selesai', className: 'bg-dash-soft' },
+                        { label: 'Draft', className: 'bg-dash-dim' },
+                        { label: 'Batal', className: 'bg-white/25' },
+                    ]}
+                    trailing={`${monthEvents.length} acara bulan ini`}
+                />
+            </div>
+        </Panel>
+    );
+}
