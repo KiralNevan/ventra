@@ -1,9 +1,17 @@
 import { Link } from '@inertiajs/react';
+import { formatShortDate } from './format';
 import { Panel, PanelHeading, PanelLegend } from './panel';
 import { type ReadinessProject } from './types';
 
+function dayLabel(days: number): string {
+    if (days === 0) {
+        return 'Hari ini';
+    }
+
+    return days === 1 ? 'Besok' : `H-${days}`;
+}
+
 export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
-    const maxTotal = Math.max(...projects.map((project) => project.total), 1);
     const totalSessions = projects.reduce((total, project) => total + project.total, 0);
     const totalDone = projects.reduce((total, project) => total + project.done, 0);
     const totalLive = projects.reduce((total, project) => total + project.in_progress, 0);
@@ -11,88 +19,92 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
     const averageReadiness = totalSessions > 0 ? Math.round((totalDone / totalSessions) * 100) : 0;
 
     return (
-        <Panel className="overflow-hidden">
+        <Panel>
             <PanelHeading title="Kesiapan rundown" actionHref={route('projects.index')} actionLabel="Buka proyek" />
 
             {projects.length === 0 ? (
-                <div className="flex flex-1 flex-col items-start justify-center py-6">
+                <div className="flex flex-1 flex-col justify-center py-5">
                     <p className="font-display text-dash-ink text-2xl font-bold">Belum ada acara aktif</p>
                     <p className="text-dash-muted mt-2 max-w-sm text-xs leading-relaxed">
                         Rundown setiap acara akan muncul di sini begitu proyek berstatus aktif.
                     </p>
                     <Link
                         href={route('projects.create')}
-                        className="bg-dash-accent mt-4 inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold text-[#0b0d0b] transition-colors hover:bg-[#bcc5b3]"
+                        className="bg-dash-accent mt-4 inline-flex w-fit items-center rounded-full px-4 py-2 text-xs font-semibold text-[#0b0d0b] transition-colors hover:bg-[#d8d3c6]"
                     >
                         Buat acara
                     </Link>
                 </div>
             ) : (
                 <>
-                    <div className="flex flex-1 items-end gap-4">
-                        <div className="dash-scroll flex min-w-0 flex-1 items-end justify-between gap-2 overflow-x-auto pt-1 pb-2">
-                            {projects.map((project, index) => {
-                                const barHeight = project.total === 0 ? 44 : 54 + (project.total / maxTotal) * 62;
+                    <div className="flex items-end justify-between gap-4">
+                        <p className="text-dash-muted text-[11px]">Rata-rata dari {projects.length} acara terdekat</p>
+                        <span className="font-display text-dash-soft text-2xl leading-none font-bold tracking-[-0.04em] tabular-nums">
+                            {averageReadiness}%
+                        </span>
+                    </div>
 
-                                return (
-                                    <div
-                                        key={project.id}
-                                        className="flex w-full max-w-[52px] min-w-[40px] flex-1 basis-0 flex-col items-center gap-2"
-                                    >
-                                        <span className="text-dash-muted text-[9px] font-semibold tabular-nums">{project.readiness}%</span>
+                    <div className="mt-4 flex flex-1 flex-col">
+                        {projects.map((project) => {
+                            const donePercent = project.total > 0 ? (project.done / project.total) * 100 : 0;
+                            const livePercent = project.total > 0 ? (project.in_progress / project.total) * 100 : 0;
+                            const pendingPercent = project.total > 0 ? (project.pending / project.total) * 100 : 0;
 
-                                        <div
-                                            className="dash-bar relative w-9 rounded-full border border-white/[0.06] bg-black/35 p-[3px]"
-                                            style={{ height: `${barHeight}px`, animationDelay: `${120 + index * 55}ms` }}
-                                            title={`${project.title}: ${project.done} selesai, ${project.in_progress} berjalan, ${project.pending} menunggu`}
-                                        >
-                                            <div className="flex h-full w-full flex-col-reverse gap-[3px] overflow-hidden rounded-full">
-                                                {project.done > 0 && (
-                                                    <span
-                                                        className="bg-dash-accent min-h-[3px] flex-1 rounded-full"
-                                                        style={{ flexGrow: project.done }}
-                                                    />
-                                                )}
-                                                {project.in_progress > 0 && (
-                                                    <span
-                                                        className="bg-dash-warn min-h-[3px] flex-1 rounded-full"
-                                                        style={{ flexGrow: project.in_progress }}
-                                                    />
-                                                )}
-                                                {project.pending > 0 && (
-                                                    <span
-                                                        className="bg-dash-soft min-h-[3px] flex-1 rounded-full"
-                                                        style={{ flexGrow: project.pending }}
-                                                    />
-                                                )}
-                                                {project.total === 0 && <span className="flex-1 rounded-full border border-dashed border-white/15" />}
-                                            </div>
+                            return (
+                                <Link
+                                    key={project.id}
+                                    href={route('projects.show', { project: project.id })}
+                                    className="group block border-t border-white/[0.06] py-3 transition-colors first:border-t-0 first:pt-0 last:pb-0 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                >
+                                    <div className="flex items-baseline justify-between gap-3">
+                                        <div className="min-w-0">
+                                            <p className="text-dash-ink truncate text-[11px] font-semibold" title={project.title}>
+                                                {project.title}
+                                            </p>
+                                            <p className="text-dash-muted mt-0.5 text-[10px]">
+                                                {project.event_date ? formatShortDate(project.event_date) : 'Tanggal belum diisi'}
+                                                <span className="text-white/20"> / </span>
+                                                {dayLabel(project.days_until)}
+                                                <span className="text-white/20"> / </span>
+                                                {project.total} sesi
+                                            </p>
                                         </div>
-
-                                        <p className="text-dash-muted line-clamp-2 h-7 text-center text-[9px] leading-[1.15]">
-                                            {project.short_title}
-                                        </p>
+                                        <span className="font-display text-dash-soft shrink-0 text-lg leading-none font-bold tracking-[-0.03em] tabular-nums">
+                                            {project.readiness}%
+                                        </span>
                                     </div>
-                                );
-                            })}
-                        </div>
 
-                        <div className="hidden w-36 shrink-0 self-stretch border-l border-white/[0.06] pl-5 md:flex">
-                            <div className="flex flex-col justify-center">
-                                <p className="text-dash-muted text-[9px] font-medium tracking-[0.14em] uppercase">Rata-rata siap</p>
-                                <p className="font-display text-dash-accent mt-1 text-3xl leading-none font-bold tracking-[-0.04em] tabular-nums">
-                                    {averageReadiness}%
-                                </p>
-                                <p className="text-dash-muted mt-2 text-[9px] leading-relaxed">Dari {projects.length} acara aktif terdekat.</p>
-                            </div>
-                        </div>
+                                    {project.total === 0 ? (
+                                        <div className="mt-2 h-1.5 rounded-full border border-dashed border-white/15" />
+                                    ) : (
+                                        <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                                            {project.done > 0 && <span className="bg-dash-accent h-full" style={{ width: `${donePercent}%` }} />}
+                                            {project.in_progress > 0 && <span className="bg-dash-warn h-full" style={{ width: `${livePercent}%` }} />}
+                                            {project.pending > 0 && <span className="bg-dash-dim h-full" style={{ width: `${pendingPercent}%` }} />}
+                                        </div>
+                                    )}
+
+                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px]">
+                                        {project.total === 0 ? (
+                                            <span>Belum ada sesi rundown</span>
+                                        ) : (
+                                            <>
+                                                <span>{project.done} selesai</span>
+                                                <span>{project.in_progress} berjalan</span>
+                                                <span>{project.pending} menunggu</span>
+                                            </>
+                                        )}
+                                    </div>
+                                </Link>
+                            );
+                        })}
                     </div>
 
                     <PanelLegend
                         items={[
                             { label: `Selesai ${totalDone}`, className: 'bg-dash-accent' },
                             { label: `Berjalan ${totalLive}`, className: 'bg-dash-warn' },
-                            { label: `Menunggu ${totalPending}`, className: 'bg-dash-soft' },
+                            { label: `Menunggu ${totalPending}`, className: 'bg-dash-dim' },
                         ]}
                         trailing={`${totalSessions} sesi`}
                     />

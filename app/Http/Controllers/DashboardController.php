@@ -33,35 +33,14 @@ final class DashboardController extends Controller
         $base = EventProject::query();
         $totalProjects = (clone $base)->count();
 
-        $statusCounts = (clone $base)
-            ->select('status')
-            ->selectRaw('count(*) as aggregate')
-            ->groupBy('status')
-            ->get()
-            ->mapWithKeys(fn (EventProject $project): array => [$project->status->value => (int) $project->aggregate]);
-
-        $statusBreakdown = collect([ProjectStatus::ACTIVE, ProjectStatus::COMPLETED, ProjectStatus::DRAFT, ProjectStatus::CANCELLED])
-            ->map(function (ProjectStatus $status) use ($statusCounts, $totalProjects): array {
-                $count = (int) ($statusCounts[$status->value] ?? 0);
-
-                return [
-                    'status' => $status->value,
-                    'label' => $status->label(),
-                    'count' => $count,
-                    'percent' => $totalProjects > 0 ? (int) round($count / $totalProjects * 100) : 0,
-                ];
-            })
-            ->values()
-            ->all();
-
         $readiness = EventProject::query()
             ->with(['rundownItems:id,project_id,item_status'])
             ->where('status', ProjectStatus::ACTIVE)
             ->whereDate('event_date', '>=', $todayDate)
             ->orderBy('event_date')
-            ->take(7)
+            ->take(5)
             ->get()
-            ->map(fn (EventProject $project): array => $this->readinessPayload($project))
+            ->map(fn (EventProject $project): array => $this->readinessPayload($project, $today))
             ->values()
             ->all();
 
@@ -96,10 +75,112 @@ final class DashboardController extends Controller
                 'contract_value' => $canManage ? (int) (clone $base)->sum('contract_value') : 0,
             ],
             'payment' => $canManage ? $this->paymentPayload($today) : null,
-            'statusBreakdown' => $statusBreakdown,
+            'actions' => $this->actionPayload($today, $canManage),
             'readiness' => $readiness,
             'calendarEvents' => $calendarEvents,
         ]);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function actionPayload(Carbon $today, bool $canManage): array
+    {
+        $actions = [];
+
+        if ($canManage) {
+            $overdue = PaymentTerm::query()
+                ->whereIn('project_id', EventProject::query()->select('id'))
+                ->whereIn('payment_status', [PaymentTermStatus::UNPAID, PaymentTermStatus::EXPIRED])
+                ->whereDate('due_date', '<', $today->toDateString())
+                ->with('project:id,title')
+                ->orderBy('due_date')
+                ->take(2)
+                ->get();
+
+            foreach ($overdue as $term) {
+                $actions[] = [
+                    'kind' => 'payment_overdue',
+                    'severity' => 100,
+                    'title' => 'Tagihan lewat jatuh tempo',
+                    'project' => $term->project?->title ?? 'Proyek',
+                    'href' => route('projects.show', $term->project_id),
+                    'amount' => (int) $term->amount,
+                    'days' => max(1, (int) $term->due_date?->diffInDays($today, false)),
+                ];
+            }
+
+            $pending = PaymentTerm::query()
+                ->whereIn('project_id', EventProject::query()->select('id'))
+                ->where('payment_status', PaymentTermStatus::PENDING)
+                ->with('project:id,title')
+                ->orderBy('due_date')
+                ->take(2)
+                ->get();
+
+            foreach ($pending as $term) {
+                $actions[] = [
+                    'kind' => 'payment_pending',
+                    'severity' => 60,
+                    'title' => 'Verifikasi pembayaran',
+                    'project' => $term->project?->title ?? 'Proyek',
+                    'href' => route('projects.show', $term->project_id),
+                    'amount' => (int) $term->amount,
+                ];
+            }
+        }
+
+        $upcoming = EventProject::query()
+            ->where('status', ProjectStatus::ACTIVE)
+            ->whereDate('event_date', '>=', $today->toDateString())
+            ->whereDate('event_date', '<=', $today->copy()->addDays(14)->toDateString())
+            ->withCount([
+                'rundownItems as rundown_total_count',
+                'rundownItems as rundown_done_count' => fn ($query) => $query->where('item_status', 'DONE'),
+                'crewAssignments as crew_total_count',
+            ])
+            ->orderBy('event_date')
+            ->get();
+
+        foreach ($upcoming as $project) {
+            $days = (int) $today->diffInDays($project->event_date, false);
+            $total = (int) $project->rundown_total_count;
+            $done = (int) $project->rundown_done_count;
+            $readiness = $total > 0 ? (int) round($done / $total * 100) : 0;
+
+            if ($days <= 7 && $readiness < 60) {
+                $actions[] = [
+                    'kind' => $total === 0 ? 'rundown_missing' : 'rundown_low',
+                    'severity' => 90,
+                    'title' => $total === 0 ? 'Rundown belum dibuat' : 'Rundown belum siap',
+                    'project' => $project->title,
+                    'href' => route('projects.show', $project->id),
+                    'readiness' => $readiness,
+                    'days' => $days,
+                ];
+
+                continue;
+            }
+
+            if ($days <= 14 && (int) $project->crew_total_count === 0) {
+                $actions[] = [
+                    'kind' => 'crew_missing',
+                    'severity' => 50,
+                    'title' => 'Kru belum ditugaskan',
+                    'project' => $project->title,
+                    'href' => route('projects.show', $project->id),
+                    'days' => $days,
+                ];
+            }
+        }
+
+        usort($actions, static fn (array $first, array $second): int => $second['severity'] <=> $first['severity']);
+
+        return array_map(static function (array $action): array {
+            unset($action['severity']);
+
+            return $action;
+        }, array_slice($actions, 0, 5));
     }
 
     /**
@@ -154,7 +235,7 @@ final class DashboardController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function readinessPayload(EventProject $project): array
+    private function readinessPayload(EventProject $project, Carbon $today): array
     {
         $total = $project->rundownItems->count();
         $done = $project->rundownItems->where('item_status', 'DONE')->count();
@@ -165,6 +246,7 @@ final class DashboardController extends Controller
             'title' => $project->title,
             'short_title' => Str::limit($project->title, 16, '…'),
             'event_date' => $project->event_date?->toDateString(),
+            'days_until' => $project->event_date !== null ? (int) $today->diffInDays($project->event_date, false) : 0,
             'total' => $total,
             'done' => $done,
             'in_progress' => $inProgress,
@@ -185,6 +267,7 @@ final class DashboardController extends Controller
             'id' => $project->id,
             'title' => $project->title,
             'client_name' => $project->client_name,
+            'venue' => $project->venue,
             'event_date' => $project->event_date?->toDateString(),
             'status' => $project->status->value,
             'status_label' => $project->status->label(),

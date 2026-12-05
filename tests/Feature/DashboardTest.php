@@ -86,9 +86,38 @@ class DashboardTest extends TestCase
                 ->where('payment.collected_total', 25_000_000)
                 ->where('payment.outstanding_total', 25_000_000)
                 ->has('payment.trend', 6)
-                ->has('statusBreakdown', 4)
+                ->has('actions', 1)
+                ->where('actions.0.kind', 'crew_missing')
                 ->has('readiness', 1)
                 ->has('calendarEvents', 1));
+    }
+
+    public function test_dashboard_prioritises_overdue_payments_and_unready_events(): void
+    {
+        [$owner, $organization] = $this->userWithOrganization();
+
+        $project = $this->projectFor($owner, $organization, [
+            'status' => ProjectStatus::ACTIVE,
+            'event_date' => now()->addDays(3)->toDateString(),
+            'contract_value' => 40_000_000,
+        ]);
+
+        $project->paymentTerms()->create([
+            'label' => 'DP',
+            'amount' => 20_000_000,
+            'due_date' => now()->subDays(2)->toDateString(),
+            'payment_status' => PaymentTermStatus::UNPAID,
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('actions', 2)
+                ->where('actions.0.kind', 'payment_overdue')
+                ->where('actions.0.amount', 20_000_000)
+                ->where('actions.1.kind', 'rundown_missing')
+                ->where('actions.1.days', 3));
     }
 
     public function test_show_director_dashboard_does_not_receive_financial_data(): void
@@ -115,6 +144,8 @@ class DashboardTest extends TestCase
                 ->where('canManage', false)
                 ->where('payment', null)
                 ->where('stats.contract_value', 0)
+                ->has('actions', 1)
+                ->where('actions.0.kind', 'crew_missing')
                 ->has('calendarEvents', 1));
     }
 }

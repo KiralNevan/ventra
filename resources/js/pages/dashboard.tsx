@@ -1,17 +1,18 @@
+import { ActionQueuePanel } from '@/components/dashboard/action-queue-panel';
 import { CalendarPanel } from '@/components/dashboard/calendar-panel';
+import { NextEventPanel } from '@/components/dashboard/next-event-panel';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
-import { SchedulePanel } from '@/components/dashboard/schedule-panel';
-import { StatusPanel } from '@/components/dashboard/status-panel';
 import {
     type CalendarEvent,
+    type DashboardAction,
     type DashboardStats,
     type PaymentSummary,
     type ReadinessProject,
-    type StatusBreakdown,
 } from '@/components/dashboard/types';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import DashboardLayout from '@/layouts/dashboard-layout';
+import { cn } from '@/lib/utils';
 import { type Organization } from '@/types';
 import { Head, Link } from '@inertiajs/react';
 import { CalendarDays, Check, ChevronDown, Layers3, Plus, UserRound } from 'lucide-react';
@@ -76,7 +77,7 @@ export default function Dashboard({
     canManage,
     stats,
     payment,
-    statusBreakdown,
+    actions,
     readiness,
     calendarEvents,
 }: {
@@ -87,7 +88,7 @@ export default function Dashboard({
     canManage: boolean;
     stats: DashboardStats;
     payment: PaymentSummary | null;
-    statusBreakdown: StatusBreakdown[];
+    actions: DashboardAction[];
     readiness: ReadinessProject[];
     calendarEvents: CalendarEvent[];
 }) {
@@ -96,6 +97,10 @@ export default function Dashboard({
     const activeStatus = statusOptions.find((option) => option.value === statusFilter)?.label ?? 'Semua status';
 
     const filteredCalendarEvents = calendarEvents.filter((project) => statusFilter === 'ALL' || project.status === statusFilter);
+    const nextEvent =
+        calendarEvents
+            .filter((project) => project.status === 'ACTIVE' && project.days_until >= 0)
+            .sort((first, second) => first.days_until - second.days_until || first.event_date.localeCompare(second.event_date))[0] ?? null;
 
     return (
         <DashboardLayout>
@@ -109,6 +114,10 @@ export default function Dashboard({
                             <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[8px] font-semibold tracking-[0.14em]">
                                 {organization.plan_tier}
                             </span>
+                            <span className="text-white/20">/</span>
+                            <span>{stats.active_projects} aktif</span>
+                            <span className="text-white/20">/</span>
+                            <span>{stats.upcoming_projects} mendatang</span>
                         </div>
 
                         <h1 className="font-display text-dash-ink mt-3 text-[2.9rem] leading-[0.88] font-extrabold tracking-[-0.04em] uppercase sm:text-6xl xl:text-[4.6rem]">
@@ -146,31 +155,39 @@ export default function Dashboard({
                 </div>
 
                 <div className="mt-6 grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-12">
-                    <div className="dash-rise h-full min-w-0 xl:col-span-3" style={{ animationDelay: '70ms' }}>
-                        {canManage && payment ? (
-                            <PaymentPanel payment={payment} />
-                        ) : (
-                            <SchedulePanel events={calendarEvents} today={today} upcoming={stats.upcoming_projects} active={stats.active_projects} />
-                        )}
+                    <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-8 xl:col-start-1 xl:row-start-1" style={{ animationDelay: '70ms' }}>
+                        <NextEventPanel event={nextEvent} canManage={canManage} />
                     </div>
 
-                    <div className="dash-rise h-full min-w-0 xl:col-span-3" style={{ animationDelay: '130ms' }}>
-                        <StatusPanel breakdown={statusBreakdown} total={stats.total_projects} />
+                    <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-4 xl:col-start-9 xl:row-start-1" style={{ animationDelay: '120ms' }}>
+                        <ActionQueuePanel actions={actions} />
                     </div>
 
                     <div
-                        className="dash-rise h-full min-w-0 sm:col-span-2 xl:col-span-6 xl:col-start-1 xl:row-start-2"
-                        style={{ animationDelay: '190ms' }}
+                        className="dash-rise min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-7 xl:col-start-6 xl:row-span-2 xl:row-start-2"
+                        style={{ animationDelay: '170ms' }}
+                    >
+                        <CalendarPanel events={filteredCalendarEvents} today={today} />
+                    </div>
+
+                    <div
+                        className={cn(
+                            'dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1',
+                            canManage ? 'xl:row-start-2' : 'xl:row-span-2 xl:row-start-2',
+                        )}
+                        style={{ animationDelay: '220ms' }}
                     >
                         <ReadinessPanel projects={readiness} />
                     </div>
 
-                    <div
-                        className="dash-rise h-full min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-6 xl:col-start-7 xl:row-span-2 xl:row-start-1"
-                        style={{ animationDelay: '250ms' }}
-                    >
-                        <CalendarPanel events={filteredCalendarEvents} today={today} />
-                    </div>
+                    {canManage && payment && (
+                        <div
+                            className="dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1 xl:row-start-3"
+                            style={{ animationDelay: '270ms' }}
+                        >
+                            <PaymentPanel payment={payment} />
+                        </div>
+                    )}
                 </div>
             </div>
         </DashboardLayout>
