@@ -16,7 +16,7 @@ final class ProjectFileService
         EventProject $project,
         UploadedFile $file,
         string $category,
-        int $uploadedBy,
+        ?int $uploadedBy,
     ): File {
         $path = $file->store("projects/{$project->id}/{$category}", 'local');
 
