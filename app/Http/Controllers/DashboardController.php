@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Enums\MembershipRole;
 use App\Enums\PaymentTermStatus;
 use App\Enums\ProjectStatus;
+use App\Models\CrewMember;
 use App\Models\EventProject;
 use App\Models\PaymentTerm;
 use App\Services\CurrentOrganization;
@@ -34,7 +35,11 @@ final class DashboardController extends Controller
         $totalProjects = (clone $base)->count();
 
         $readiness = EventProject::query()
-            ->with(['rundownItems:id,project_id,item_status'])
+            ->with([
+                'rundownItems:id,project_id,item_status',
+                'crewAssignments:id,project_id,crew_member_id',
+                'crewAssignments.crewMember:id,full_name',
+            ])
             ->where('status', ProjectStatus::ACTIVE)
             ->whereDate('event_date', '>=', $todayDate)
             ->orderBy('event_date')
@@ -73,6 +78,12 @@ final class DashboardController extends Controller
                     ->where('status', '!=', ProjectStatus::CANCELLED)
                     ->count(),
                 'contract_value' => $canManage ? (int) (clone $base)->sum('contract_value') : 0,
+                'crew_members' => CrewMember::query()
+                    ->whereHas('assignments', fn ($query) => $query->whereIn(
+                        'project_id',
+                        EventProject::query()->where('status', ProjectStatus::ACTIVE)->select('id'),
+                    ))
+                    ->count(),
             ],
             'payment' => $canManage ? $this->paymentPayload($today) : null,
             'actions' => $this->actionPayload($today, $canManage),
@@ -252,6 +263,12 @@ final class DashboardController extends Controller
             'in_progress' => $inProgress,
             'pending' => max(0, $total - $done - $inProgress),
             'readiness' => $total > 0 ? (int) round($done / $total * 100) : 0,
+            'crew_count' => $project->crewAssignments->count(),
+            'crew_initials' => $project->crewAssignments
+                ->take(3)
+                ->map(fn ($assignment): string => $this->initials($assignment->crewMember?->full_name ?? 'Kru'))
+                ->values()
+                ->all(),
         ];
     }
 

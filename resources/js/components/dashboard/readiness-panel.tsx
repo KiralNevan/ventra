@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { formatShortDate } from './format';
-import { Panel, PanelHeading, PanelLegend } from './panel';
+import { AvatarStack, Panel, PanelHeading, PanelLegend } from './panel';
 import { type ReadinessProject } from './types';
 
 function dayLabel(days: number): string {
@@ -20,7 +20,9 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
 
     return (
         <Panel>
-            <PanelHeading title="Kesiapan rundown" actionHref={route('projects.index')} actionLabel="Buka proyek" />
+            <PanelHeading title="Kesiapan rundown" actionHref={route('projects.index')} actionLabel="Buka proyek">
+                <p className="text-dash-muted mt-1 text-[11px]">Progres sesi dan kru dari acara terdekat.</p>
+            </PanelHeading>
 
             {projects.length === 0 ? (
                 <div className="flex flex-1 flex-col justify-center py-5">
@@ -38,13 +40,13 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
             ) : (
                 <>
                     <div className="flex items-end justify-between gap-4">
-                        <p className="text-dash-muted text-[11px]">Rata-rata dari {projects.length} acara terdekat</p>
+                        <p className="text-dash-muted text-xs">Rata-rata dari {projects.length} acara terdekat</p>
                         <span className="font-display text-dash-soft text-2xl leading-none font-bold tracking-[-0.04em] tabular-nums">
                             {averageReadiness}%
                         </span>
                     </div>
 
-                    <div className="mt-4 flex flex-1 flex-col">
+                    <div className="mt-4 flex flex-1 flex-col gap-4">
                         {projects.map((project) => {
                             const donePercent = project.total > 0 ? (project.done / project.total) * 100 : 0;
                             const livePercent = project.total > 0 ? (project.in_progress / project.total) * 100 : 0;
@@ -54,14 +56,14 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                 <Link
                                     key={project.id}
                                     href={route('projects.show', { project: project.id })}
-                                    className="group block border-t border-white/[0.06] py-3 transition-colors first:border-t-0 first:pt-0 last:pb-0 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                    className="group block transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
                                 >
                                     <div className="flex items-baseline justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-dash-ink truncate text-[11px] font-semibold" title={project.title}>
+                                            <p className="text-dash-ink truncate text-xs font-semibold" title={project.title}>
                                                 {project.title}
                                             </p>
-                                            <p className="text-dash-muted mt-0.5 text-[10px]">
+                                            <p className="text-dash-muted mt-0.5 text-[11px]">
                                                 {project.event_date ? formatShortDate(project.event_date) : 'Tanggal belum diisi'}
                                                 <span className="text-white/20"> / </span>
                                                 {dayLabel(project.days_until)}
@@ -69,7 +71,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                                 {project.total} sesi
                                             </p>
                                         </div>
-                                        <span className="font-display text-dash-soft shrink-0 text-lg leading-none font-bold tracking-[-0.03em] tabular-nums">
+                                        <span className="font-display text-dash-soft shrink-0 text-xl leading-none font-bold tracking-[-0.03em] tabular-nums">
                                             {project.readiness}%
                                         </span>
                                     </div>
@@ -84,7 +86,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                         </div>
                                     )}
 
-                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px]">
+                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px]">
                                         {project.total === 0 ? (
                                             <span>Belum ada sesi rundown</span>
                                         ) : (
@@ -94,6 +96,17 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                                 <span>{project.pending} menunggu</span>
                                             </>
                                         )}
+
+                                        <span className="ml-auto flex items-center gap-1.5">
+                                            {project.crew_count > 0 ? (
+                                                <>
+                                                    <AvatarStack initials={project.crew_initials} compact />
+                                                    <span>{project.crew_count} kru</span>
+                                                </>
+                                            ) : (
+                                                <span>Belum ada kru</span>
+                                            )}
+                                        </span>
                                     </div>
                                 </Link>
                             );
