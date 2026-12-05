@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\ProjectStatus;
+use App\Models\ChangeRequest;
 use App\Models\EventProject;
 use App\Models\File;
+use App\Models\PaymentTerm;
 use App\Models\RundownItem;
 use App\Services\CurrentOrganization;
 use App\Services\MagicLinkService;
@@ -124,11 +126,56 @@ final class ProjectController extends Controller
             ])
             ->all();
 
+        $brief = $project->brief()->first();
+
+        $terms = $project->paymentTerms()
+            ->with('proofFile')
+            ->get()
+            ->map(fn (PaymentTerm $term): array => [
+                'id' => $term->id,
+                'label' => $term->label,
+                'amount' => $term->amount,
+                'due_date' => $term->due_date?->toDateString(),
+                'status' => $term->payment_status->value,
+                'status_label' => $term->payment_status->label(),
+                'proof_url' => $term->proofFile !== null ? $fileUrls->downloadUrl($term->proofFile) : null,
+                'can_verify' => $term->payment_status->value === 'PENDING',
+                'can_delete' => $term->payment_status->value !== 'PAID',
+            ])
+            ->all();
+
+        $changeRequests = $project->changeRequests()
+            ->with('paymentTerm')
+            ->get()
+            ->map(fn (ChangeRequest $changeRequest): array => [
+                'id' => $changeRequest->id,
+                'description' => $changeRequest->description,
+                'extra_fee' => $changeRequest->extra_fee,
+                'status' => $changeRequest->status->value,
+                'status_label' => $changeRequest->status->label(),
+                'requested_by' => $changeRequest->requested_by->value,
+                'can_approve' => $changeRequest->status->value === 'PENDING_EO',
+                'can_set_fee' => in_array($changeRequest->status->value, ['PENDING_EO', 'PENDING_CLIENT', 'APPROVED'], true),
+                'payment_status' => $changeRequest->paymentTerm?->payment_status->value,
+                'payment_status_label' => $changeRequest->paymentTerm?->payment_status->label(),
+            ])
+            ->all();
+
         return Inertia::render('projects/show', [
             'project' => $this->detail($project),
             'files' => $projectFiles,
             'rundownItems' => $rundownItems,
             'sourceProjects' => $sourceProjects,
+            'brief' => $brief === null ? null : [
+                'content' => $brief->content,
+                'status' => $brief->status->value,
+                'status_label' => $brief->status->label(),
+                'version' => $brief->version,
+                'locked_at' => $brief->locked_at?->toIso8601String(),
+                'is_locked' => $brief->isLocked(),
+            ],
+            'terms' => $terms,
+            'changeRequests' => $changeRequests,
         ]);
     }
 

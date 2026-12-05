@@ -42,4 +42,14 @@ final class EventProjectPolicy
     {
         return $this->update($user, $project);
     }
+
+    public function operateRundown(User $user, EventProject $project): bool
+    {
+        return $user->hasRoleIn(
+            $project->organization,
+            MembershipRole::OWNER,
+            MembershipRole::ADMIN,
+            MembershipRole::SHOW_DIRECTOR,
+        );
+    }
 }
