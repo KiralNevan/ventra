@@ -105,9 +105,6 @@ export default function Dashboard({
                 <div className="dash-rise flex flex-col gap-5 pt-7 2xl:flex-row 2xl:items-end 2xl:justify-between">
                     <div className="min-w-0">
                         <div className="text-dash-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-medium tracking-[0.08em] uppercase">
-                            <CalendarDays className="text-dash-accent/80 size-3.5" />
-                            <span>{todayLabel}</span>
-                            <span className="text-white/20">/</span>
                             <span className="text-dash-ink/80">{organization.name}</span>
                             <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[8px] font-semibold tracking-[0.14em]">
                                 {organization.plan_tier}
@@ -126,7 +123,7 @@ export default function Dashboard({
                         <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-[11px] font-medium">
                             <CalendarDays className="size-3.5 opacity-70" />
                             <span>Tanggal</span>
-                            <span className="text-dash-ink font-semibold">Hari ini</span>
+                            <span className="text-dash-ink font-semibold">{todayLabel}</span>
                         </div>
                         <FilterMenu label="Acara" value={activeStatus} icon={Layers3} options={statusOptions} onSelect={setStatusFilter} />
 
