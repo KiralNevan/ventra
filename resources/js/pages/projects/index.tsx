@@ -38,7 +38,15 @@ function statusVariant(status: string): 'default' | 'secondary' | 'destructive' 
     }
 }
 
-export default function ProjectsIndex({ projects, filters }: { projects: Paginated<ProjectSummary>; filters: { search: string } }) {
+export default function ProjectsIndex({
+    projects,
+    filters,
+    canManage,
+}: {
+    projects: Paginated<ProjectSummary>;
+    filters: { search: string };
+    canManage: boolean;
+}) {
     const [search, setSearch] = useState(filters.search ?? '');
 
     const submitSearch = (event: FormEvent) => {
@@ -113,7 +121,7 @@ export default function ProjectsIndex({ projects, filters }: { projects: Paginat
                                             <MapPin className="size-4" />
                                             {project.venue || 'Venue belum diisi'}
                                         </div>
-                                        <div className="font-medium">{currency.format(project.contract_value)}</div>
+                                        <div className="font-medium">{canManage ? currency.format(project.contract_value) : '—'}</div>
                                     </CardContent>
                                 </Card>
                             </Link>

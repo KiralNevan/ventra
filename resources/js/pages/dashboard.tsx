@@ -37,16 +37,18 @@ export default function Dashboard({
     organization,
     stats,
     recentProjects,
+    canManage,
 }: {
     organization: Organization;
     stats: { total_projects: number; active_projects: number; upcoming_projects: number; contract_value: number };
     recentProjects: ProjectSummary[];
+    canManage: boolean;
 }) {
     const cards = [
         { label: 'Total Proyek', value: stats.total_projects, icon: FolderKanban },
         { label: 'Proyek Aktif', value: stats.active_projects, icon: CalendarDays },
         { label: 'Acara Mendatang', value: stats.upcoming_projects, icon: TrendingUp },
-        { label: 'Nilai Kontrak', value: currency.format(stats.contract_value), icon: Wallet },
+        ...(canManage ? [{ label: 'Nilai Kontrak', value: currency.format(stats.contract_value), icon: Wallet }] : []),
     ];
 
     return (

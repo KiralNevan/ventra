@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\MembershipRole;
 use App\Enums\ProjectStatus;
 use App\Models\EventProject;
 use App\Services\CurrentOrganization;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 final class DashboardController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(Request $request): Response
     {
         $organization = app(CurrentOrganization::class)->require();
+        $canManage = $request->user()->hasRoleIn($organization, MembershipRole::OWNER, MembershipRole::ADMIN);
 
         $base = EventProject::query();
 
@@ -22,7 +25,7 @@ final class DashboardController extends Controller
             'total_projects' => (clone $base)->count(),
             'active_projects' => (clone $base)->where('status', ProjectStatus::ACTIVE)->count(),
             'upcoming_projects' => (clone $base)->whereDate('event_date', '>=', today())->count(),
-            'contract_value' => (int) (clone $base)->sum('contract_value'),
+            'contract_value' => $canManage ? (int) (clone $base)->sum('contract_value') : 0,
         ];
 
         $recentProjects = (clone $base)
@@ -44,6 +47,7 @@ final class DashboardController extends Controller
             'organization' => $organization->only(['id', 'name', 'slug', 'plan_tier']),
             'stats' => $stats,
             'recentProjects' => $recentProjects,
+            'canManage' => $canManage,
         ]);
     }
 }

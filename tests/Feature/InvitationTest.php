@@ -111,4 +111,22 @@ class InvitationTest extends TestCase
             ])
             ->assertForbidden();
     }
+
+    public function test_admin_cannot_invite_another_owner(): void
+    {
+        [$owner, $organization] = $this->userWithOrganization();
+        $admin = User::factory()->create();
+
+        $organization->memberships()->create([
+            'user_id' => $admin->id,
+            'role' => MembershipRole::ADMIN,
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('members.invite'), [
+                'email' => 'newowner@example.com',
+                'role' => MembershipRole::OWNER->value,
+            ])
+            ->assertForbidden();
+    }
 }
