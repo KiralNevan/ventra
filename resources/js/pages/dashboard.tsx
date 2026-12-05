@@ -1,6 +1,5 @@
 import AppLogoIcon from '@/components/app-logo-icon';
 import { CalendarPanel } from '@/components/dashboard/calendar-panel';
-import { initialsOf } from '@/components/dashboard/format';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
 import { SchedulePanel } from '@/components/dashboard/schedule-panel';
@@ -14,8 +13,8 @@ import {
 } from '@/components/dashboard/types';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import DashboardLayout from '@/layouts/dashboard-layout';
-import { type Organization, type SharedData } from '@/types';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { type Organization } from '@/types';
+import { Head, Link } from '@inertiajs/react';
 import { CalendarDays, Check, ChevronDown, Layers3, Plus, Search, UserRound } from 'lucide-react';
 import { useState } from 'react';
 
@@ -99,7 +98,6 @@ export default function Dashboard({
     readiness: ReadinessProject[];
     calendarEvents: CalendarEvent[];
 }) {
-    const { auth } = usePage<SharedData>().props;
     const [statusFilter, setStatusFilter] = useState('ALL');
 
     const activeStatus = statusOptions.find((option) => option.value === statusFilter)?.label ?? 'Semua status';
@@ -146,22 +144,6 @@ export default function Dashboard({
                         className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg hidden size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors hover:border-white/20 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex"
                     >
                         <Search className="size-4" />
-                    </Link>
-                </div>
-
-                <div className="flex items-center gap-3">
-                    <div className="hidden text-right sm:block">
-                        <p className="text-dash-ink text-[11px] font-semibold">{auth.user.name}</p>
-                        <p className="text-dash-muted mt-0.5 text-[10px]">{auth.user.email}</p>
-                    </div>
-
-                    <Link
-                        href={route('profile.edit')}
-                        aria-label={`${initialsOf(auth.user.name)} — Buka pengaturan profil`}
-                        className="border-dash-accent/30 bg-dash-accent font-display focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg relative flex size-10 items-center justify-center rounded-full border text-xs font-bold text-[#0b0d0b] transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-                    >
-                        {initialsOf(auth.user.name)}
-                        <span className="border-dash-bg bg-dash-ink absolute right-0.5 bottom-0.5 size-2 rounded-full border" />
                     </Link>
                 </div>
             </header>

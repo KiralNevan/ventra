@@ -1,4 +1,5 @@
 import AppLogoIcon from '@/components/app-logo-icon';
+import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
@@ -64,6 +65,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
 export function AppRail() {
     const page = usePage<SharedData>();
     const { auth } = page.props;
+    const getInitials = useInitials();
     const url = page.url.split('?')[0];
     const canManage = auth.role === 'owner' || auth.role === 'admin';
 
@@ -109,6 +111,20 @@ export function AppRail() {
                         </nav>
 
                         <div className="flex w-full flex-col items-center gap-1 rounded-[24px] border border-white/[0.04] bg-black/35 p-2 shadow-[inset_0_2px_12px_rgba(0,0,0,0.65),0_1px_0_rgba(255,255,255,0.03)]">
+                            <Link
+                                href={route('profile.edit')}
+                                prefetch
+                                aria-label={`${getInitials(auth.user.name)} — Buka pengaturan profil`}
+                                className="group relative flex size-10 items-center justify-center rounded-full border border-[#dedbd1]/35 bg-[#dedbd1] text-[#0b0d0b] transition-colors hover:bg-[#eeeae1] focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#101112] focus-visible:outline-none"
+                            >
+                                <span className="font-display text-[11px] font-bold">{getInitials(auth.user.name)}</span>
+                                <span className="absolute right-0.5 bottom-0.5 size-2 rounded-full border border-[#101112] bg-[#b7a38e]" />
+                                <span className="pointer-events-none absolute left-full z-50 ml-3 hidden w-40 rounded-lg border border-white/10 bg-[#17181a] px-2.5 py-2 text-left shadow-xl group-hover:block group-focus-visible:block">
+                                    <span className="text-dash-ink block truncate text-[10px] font-semibold">{auth.user.name}</span>
+                                    <span className="text-dash-muted mt-0.5 block truncate text-[9px]">{auth.user.email}</span>
+                                </span>
+                            </Link>
+
                             <Link
                                 href={settingsItem.href}
                                 prefetch
