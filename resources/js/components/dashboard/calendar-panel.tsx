@@ -245,7 +245,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                 </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-5 py-4 md:px-6">
+            <div className="flex items-center justify-between gap-3 px-5 py-4 md:px-6">
                 <span className="text-dash-muted text-[10px]">{monthEvents.length} acara bulan ini</span>
 
                 <DropdownMenu>
