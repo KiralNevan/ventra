@@ -23,6 +23,7 @@ mengelola termin, dan menjaga rundown tetap sinkron di Hari-H.
 - Kru, deteksi bentrok, check-in magic link
 - Profit proyek, kas masuk, expense
 - Google login + undangan anggota
+- Dashboard **Control Room**: arus pembayaran, status portofolio, kesiapan rundown, timeline runway acara
 
 ## Stack
 
@@ -77,8 +78,9 @@ Buka `http://localhost:8000`.
 
 - Login: `test@example.com` / `password`
 - Organisasi: **Ventra Demo EO**
-- Proyek: **Pernikahan Demo Andi & Sari**
-- 2 termin, brief, 4 sesi rundown, 3 kru, 3 expense, 1 change request, dan 1 broadcast
+- 11 proyek demo: 6 aktif, 3 selesai, 1 draft, 1 dibatalkan
+- Proyek utama: **Pernikahan Demo Andi & Sari** dengan 2 termin, brief, 4 sesi rundown, 3 kru, 3 expense, 1 change request, dan 1 broadcast
+- Proyek lain tersebar dalam 6 minggu ke depan dan 5 bulan ke belakang supaya grafik pembayaran, timeline, dan kesiapan rundown langsung terisi
 - Link client portal & live rundown dicetak di console
 
 Kalau database sudah ada dan tidak ingin menghapus data:
