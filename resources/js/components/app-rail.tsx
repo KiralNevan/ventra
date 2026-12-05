@@ -89,7 +89,7 @@ export function AppRail() {
 
     return (
         <>
-            <aside className="sticky top-0 hidden h-svh w-[96px] shrink-0 py-3 pl-3 md:block">
+            <aside className="sticky top-0 z-40 hidden h-svh w-[96px] shrink-0 py-3 pl-3 md:block">
                 <div className="relative flex h-full flex-col items-center rounded-[30px] border border-white/[0.06] bg-[linear-gradient(180deg,#0d0e0f_0%,#101112_48%,#0b0c0d_100%)] py-4 shadow-[inset_0_2px_3px_rgba(255,255,255,0.035),inset_0_-28px_52px_-34px_rgba(0,0,0,0.95),inset_14px_0_36px_-26px_rgba(0,0,0,1),10px_22px_54px_-38px_rgba(0,0,0,0.95)] ring-1 ring-black/40 ring-inset">
                     <Link
                         href="/dashboard"
