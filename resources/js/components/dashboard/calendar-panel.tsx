@@ -1,13 +1,42 @@
+import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Palette } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { addDays, formatDay, formatMonth, parseDateOnly } from './format';
-import { Panel, PanelLegend } from './panel';
+import { Panel } from './panel';
 import { type CalendarEvent } from './types';
 
 const weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 const monthFormatter = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+
+const statusKey = [
+    {
+        label: 'Aktif',
+        hint: 'Acara berjalan normal.',
+        tone: 'border-dash-accent/25 bg-dash-accent/10 text-dash-accent',
+    },
+    {
+        label: 'Perlu perhatian',
+        hint: 'Kurang dari 7 hari dan rundown di bawah 60%.',
+        tone: 'border-dash-warn/30 bg-dash-warn/10 text-dash-warn',
+    },
+    {
+        label: 'Selesai',
+        hint: 'Acara sudah tuntas.',
+        tone: 'border-dash-soft/15 bg-dash-soft/[0.07] text-dash-soft/80',
+    },
+    {
+        label: 'Draft',
+        hint: 'Belum diaktifkan.',
+        tone: 'border-white/10 bg-dash-dim/50 text-dash-muted',
+    },
+    {
+        label: 'Batal',
+        hint: 'Acara dibatalkan.',
+        tone: 'border-white/10 bg-white/[0.025] text-dash-muted line-through',
+    },
+];
 
 function dateKey(date: Date): string {
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -198,7 +227,8 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                             <Link
                                                 key={event.id}
                                                 href={route('projects.show', { project: event.id })}
-                                                title={`${event.title} — ${event.client_name} · ${event.readiness}% rundown siap`}
+                                                title={`${event.title} — ${event.client_name} · ${event.status_label} · ${event.readiness}% rundown siap`}
+                                                aria-label={`${event.title}, ${event.client_name}, ${event.status_label}, ${event.readiness}% rundown siap`}
                                                 className={cn(
                                                     'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-1.5 py-1 text-[9px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
                                                     toneFor(event),
@@ -215,17 +245,54 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                 </div>
             </div>
 
-            <div className="p-5 pt-0 md:p-6 md:pt-0">
-                <PanelLegend
-                    items={[
-                        { label: 'Aktif', className: 'bg-dash-accent' },
-                        { label: 'Perlu perhatian', className: 'bg-dash-warn' },
-                        { label: 'Selesai', className: 'bg-dash-soft' },
-                        { label: 'Draft', className: 'bg-dash-dim' },
-                        { label: 'Batal', className: 'bg-white/25' },
-                    ]}
-                    trailing={`${monthEvents.length} acara bulan ini`}
-                />
+            <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-5 py-4 md:px-6">
+                <span className="text-dash-muted text-[10px]">{monthEvents.length} acara bulan ini</span>
+
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <button
+                            type="button"
+                            className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1.5 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Palette className="size-3.5" />
+                            Arti warna
+                        </button>
+                    </DropdownMenuTrigger>
+
+                    <DropdownMenuContent
+                        align="end"
+                        sideOffset={8}
+                        className="text-dash-ink w-72 rounded-2xl border-white/10 bg-[#17181a] p-2 shadow-2xl shadow-black/50"
+                    >
+                        <DropdownMenuLabel className="px-2 pt-1 pb-2">
+                            <span className="text-dash-ink block text-xs font-semibold">Arti warna kalender</span>
+                            <span className="text-dash-muted mt-1 block text-[10px] leading-relaxed font-normal">
+                                Warna mengikuti status dan urgensi acara.
+                            </span>
+                        </DropdownMenuLabel>
+
+                        <DropdownMenuSeparator className="bg-white/[0.07]" />
+
+                        <div className="space-y-1 p-1">
+                            {statusKey.map((item) => (
+                                <div key={item.label} className="flex items-center gap-3 rounded-lg px-1.5 py-2">
+                                    <span
+                                        className={cn(
+                                            'flex h-6 w-20 shrink-0 items-center justify-center truncate rounded-md border px-1.5 text-[8px] font-medium',
+                                            item.tone,
+                                        )}
+                                    >
+                                        Acara
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="text-dash-ink block text-[10px] font-semibold">{item.label}</span>
+                                        <span className="text-dash-muted mt-0.5 block text-[9px] leading-snug">{item.hint}</span>
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
         </Panel>
     );
