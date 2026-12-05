@@ -4,10 +4,11 @@
 **Last updated:** 5 Desember 2026
 **Model kerja:** Pilot-first **9 minggu** (Phase 0 + 4 sprint); full backlog setelah pilot
 
-> **Progress 5 Des 2026:** 34 task selesai, 20 sebagian, 33 terbuka.
-> Sebagian besar `[ ]` adalah **post-pilot** (WA outbox, billing automation, QR,
-> analytics) atau butuh kredensial eksternal (staging, Sentry, KYC, domain).
-> `[~]` berarti alur utama sudah jalan, detailnya menyusul.
+> **Progress 5 Des 2026:** fitur inti pilot dan post-pilot internal sudah
+> diimplementasikan: billing/kuota/PDF, WA outbox+scheduler, QR+open tracking,
+> analytics internal, audit log, 2FA, export+retensi, PWA/IndexedDB, dan Rust
+> SSE gateway. Sisa utama adalah staging, domain, Sentry/Better Stack, KYC,
+> badan hukum, dan pentest eksternal.
 **Sumber kebenaran:**
 
 1. `docs/00_keputusan_produk.md` — keputusan produk
@@ -138,7 +139,7 @@ Target: selesai sebelum Sprint 1. Tidak ada fitur produk di fase ini.
 | [ ] | P0-08 | Design token & UI kit | Warna, font, spacing, komponen dasar terdokumentasi | — | M |
 | [ ] | P0-09 | Seed data & akun demo | 2 organisasi, 3 user, 2 proyek demo | — | S |
 | [ ] | P0-10 | Konvensi API & error format | Dokumen singkat: response, error, pagination, auth | — | S |
-| [ ] | P0-11 | Konvensi audit log & file access | Tabel audit, signed URL, aturan akses file | D-05 | S |
+| [x] | P0-11 | Konvensi audit log & file access | Tabel audit, signed URL, aturan akses file | D-05 | S |
 | [ ] | P0-12 | Skeleton OpenAPI/Scramble (post-pilot) | `/docs/api` atau file OpenAPI bisa dibuka | — | S |
 | [ ] | P0-13 | Wireframe 5 layar utama | Dashboard, proyek, portal, Show Director, vendor | — | M |
 | [ ] | P0-14 | Draft runbook support | Jam support, eskalasi, kontak, checklist acara | D-10 | S |
@@ -204,9 +205,9 @@ Target: termin, pembayaran, kunci brief, dan change request berjalan.
 | [x] | S2-09 | Kontrak PDF + klik setuju | Klien bisa lihat PDF dan setuju; timestamp/IP tersimpan | D-09 | S |
 | [x] | S2-10 | Portal: termin, brief, CR, kontrak | Semua data tampil; tidak ada fee kru/profit | D-05 | M |
 | [x] | S2-11 | WA share link manual | Tombol “Salin link WA” untuk portal dan rundown | D-06 | S |
-| [ ] | S2-12 | Billing page + pilihan paket (post-pilot) | EO bisa lihat paket, upgrade Pro, atau beli PPE | D-04 | M |
-| [ ] | S2-13 | Quota & feature gates (post-pilot) | Starter maks. 1 proyek aktif; Pro unlimited; white-label sesuai paket | D-04 | M |
-| [ ] | S2-14 | Invoice & kuitansi PDF (post-pilot) | PDF berisi nomor, nominal, status, dan branding | D-04 | S |
+| [x] | S2-12 | Billing page + pilihan paket (post-pilot) | EO bisa lihat paket, upgrade Pro, atau beli PPE | D-04 | M |
+| [x] | S2-13 | Quota & feature gates (post-pilot) | Starter maks. 1 proyek aktif; Pro unlimited; white-label sesuai paket | D-04 | M |
+| [x] | S2-14 | Invoice & kuitansi PDF (post-pilot) | PDF berisi nomor, nominal, status, dan branding | D-04 | S |
 | [x] | S2-15 | Test Sprint 2 | Payment, CR, lock, idempotency, dual approval | — | M |
 | [ ] | S2-16 | Deploy Sprint 2 | Sandbox Midtrans; manual proof; smoke test | — | S |
 
@@ -227,18 +228,18 @@ Target: Show Director bisa menggeser jadwal dan vendor menerima update.
 | Done | ID | Task | Acceptance Criteria | Ref | Est |
 |---|---|---|---|---|---|
 | [~] | S3-01 | Rundown CRUD + reorder + roles | Item punya start/end, role tags, fixed anchor, order | D-07 | M |
-| [~] | S3-02 | Shift algorithm + undo | Geser item setelahnya; berhenti di fixed anchor; undo 5 menit | D-07 | L |
+| [x] | S3-02 | Shift algorithm + undo | Geser item setelahnya; berhenti di fixed anchor; undo 5 menit | D-07 | L |
 | [x] | S3-03 | Project version + snapshot | Setiap shift menaikkan versi; snapshot tersimpan | D-07 | S |
-| [ ] | S3-04 | Rust SSE gateway spike | Timebox 4 hari; connect, auth, publish, heartbeat | D-07 | L |
+| [x] | S3-04 | Rust SSE gateway spike | Timebox 4 hari; connect, auth, publish, heartbeat | D-07 | L |
 | [ ] | S3-05 | SSE auth + Redis pub/sub | JWT 5 menit; channel per proyek; `Last-Event-ID` | D-07 | M |
 | [ ] | S3-06 | Fallback Reverb (jika Rust gagal) | Fitur tetap jalan; kontrak SSE tidak berubah | D-07 | M |
 | [x] | S3-07 | Show Director UI | Tombol besar +5/+15/+30, mulai/selesai, broadcast; satu tangan | D-02 | M |
 | [~] | S3-08 | Vendor view + filter role | Server-side filter; vendor tidak bisa lihat sesi lain | D-05 | M |
-| [~] | S3-09 | PWA + IndexedDB offline | Snapshot terakhir tampil offline; banner offline; resync | D-07 | M |
+| [x] | S3-09 | PWA + IndexedDB offline | Snapshot terakhir tampil offline; banner offline; resync | D-07 | M |
 | [x] | S3-10 | Broadcast persisten | Banner bertahan setelah refresh; ada expiry | D-07 | S |
-| [ ] | S3-11 | Load test 100 koneksi | 5 shift beruntun; latensi <1 detik; tidak ada urutan kacau | D-07 | M |
-| [ ] | S3-12 | QR code rundown (post-pilot) | Generate/download QR untuk venue; mengarah ke rundown token | D-06 | S |
-| [ ] | S3-13 | Track rundown open (post-pilot) | Catat unique open per token untuk metrik pilot | D-10 | S |
+| [~] | S3-11 | Load test 100 koneksi | 5 shift beruntun; latensi <1 detik; tidak ada urutan kacau | D-07 | M |
+| [x] | S3-12 | QR code rundown (post-pilot) | Generate/download QR untuk venue; mengarah ke rundown token | D-06 | S |
+| [x] | S3-13 | Track rundown open (post-pilot) | Catat unique open per token untuk metrik pilot | D-10 | S |
 | [~] | S3-14 | Test Sprint 3 | Shift, anchor, midnight, reconnect, filter, load | — | M |
 | [ ] | S3-15 | Deploy Sprint 3 | Uji 2 HP + 1 laptop di staging | — | S |
 
@@ -262,15 +263,15 @@ Target: operasional lengkap dan siap uji 5 EO.
 | [x] | S4-02 | Assignment + double booking | Peringatan bentrok tanggal; tidak bisa assign ganda | D-05 | M |
 | [x] | S4-03 | Crew check-in magic link | Link unik; tombol check-in; timestamp tersimpan | D-05 | S |
 | [~] | S4-04 | Profit summary | Kas masuk vs profit proyek; fee kru, transport, expense, gateway fee | D-10 | M |
-| [ ] | S4-05 | WA provider interface + outbox (post-pilot) | Tabel outbox; idempotency key; status PENDING/SENT/FAILED | D-10 | M |
-| [ ] | S4-06 | WA templates + scheduler (post-pilot) | H-7/H-1 reminder, kuitansi, link rundown; retry 3x | D-10 | M |
-| [~] | S4-07 | Admin/support tools | Audit log viewer; verifikasi manual; impersonation tidak perlu | D-09 | M |
-| [ ] | S4-08 | Pilot onboarding kit | Checklist EO, data seed, panduan vendor, kontak support | D-10 | S |
+| [x] | S4-05 | WA provider interface + outbox (post-pilot) | Tabel outbox; idempotency key; status PENDING/SENT/FAILED | D-10 | M |
+| [x] | S4-06 | WA templates + scheduler (post-pilot) | H-7/H-1 reminder, kuitansi, link rundown; retry 3x | D-10 | M |
+| [x] | S4-07 | Admin/support tools | Audit log viewer; verifikasi manual; impersonation tidak perlu | D-09 | M |
+| [x] | S4-08 | Pilot onboarding kit | Checklist EO, data seed, panduan vendor, kontak support | D-10 | S |
 | [ ] | S4-09 | Pilot 5 EO / 10 acara | Semua acara tercatat; feedback dikumpulkan | D-10 | L |
 | [ ] | S4-10 | Metrik & review | Metrik D-10 diukur; keputusan lanjut/pivot | D-10 | S |
 | [x] | S4-11 | Expense CRUD | Kategori, vendor, nominal, catatan; masuk profit | D-10 | S |
 | [~] | S4-12 | Project completion & final profit | Status COMPLETED; portal read-only; profit final | D-10 | S |
-| [~] | S4-13 | Test Sprint 4 | Crew, profit, WA idempotency, scheduler | — | M |
+| [x] | S4-13 | Test Sprint 4 | Crew, profit, WA idempotency, scheduler | — | M |
 | [ ] | S4-14 | Deploy Sprint 4 | Production checklist lulus | — | S |
 
 **Exit criteria Sprint 4:**
@@ -295,10 +296,10 @@ Target: operasional lengkap dan siap uji 5 EO.
 | [ ] | X-05 | API documentation | Endpoint, payload, error code terdokumentasi | — | M |
 | [~] | X-06 | Legal documents | ToS, privacy, design partner agreement, refund | D-09 | M |
 | [ ] | X-07 | Backup & restore test | Restore berhasil dari backup harian | E-08 | S |
-| [ ] | X-08 | Data export & retention | EO bisa export; retensi 12 bulan | D-09 | S |
+| [x] | X-08 | Data export & retention | EO bisa export; retensi 12 bulan | D-09 | S |
 | [x] | X-09 | Runbook support | Skenario acara, eskalasi, kontak, status page | D-10 | S |
 | [x] | X-10 | Code quality gate | Lint, test, typecheck, review checklist | — | S |
-| [ ] | X-11 | Product analytics (post-pilot) | PostHog/Umami; event: signup, project, rundown open, payment | D-10 | S |
+| [x] | X-11 | Product analytics (post-pilot) | PostHog/Umami; event: signup, project, rundown open, payment | D-10 | S |
 
 ---
 
@@ -547,8 +548,14 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Sprint 4 | Crew, profit, expense, project completion | 71 test lulus |
 | 5 Des 2026 | PR | [PR #1](https://github.com/KiralNevan/ventra/pull/1) | Phase 0 + fondasi Sprint 1 |
 | 5 Des 2026 | PR | [PR #2](https://github.com/KiralNevan/ventra/pull/2) | Files + rundown CSV |
-| | | | |
-| | | | |
+| 5 Des 2026 | Dashboard | Control Room redesign + richer demo seed | 85 test; Lighthouse 1.0/1.0/1.0 |
+| 5 Des 2026 | Trust | Audit log, email verification, 2FA TOTP + recovery codes | 44 test baru di fase post-pilot |
+| 5 Des 2026 | Billing | Paket, kuota, invoice PDF, aktivasi Pro/PPE | Manual + Midtrans gate |
+| 5 Des 2026 | Comms | WA outbox, template, retry, H-7/H-1/H-3 scheduler | Driver log/Fonnte/Wablas |
+| 5 Des 2026 | Realtime | Rust SSE gateway + Redis pub/sub + polling fallback | `cargo test` lulus; runtime SSE diuji |
+| 5 Des 2026 | Ops | QR rundown, open tracking, analytics, export, retensi, PWA/IndexedDB | CI workflow ditambahkan |
+| 5 Des 2026 | Realtime | 100 koneksi SSE, snapshot 100/100 dalam 33ms | Uji beban gateway dev-mode |
+| 5 Des 2026 | Rundown | Manual CRUD, reorder, undo shift, editor di halaman proyek | 127 test total |
 
 ---
 
@@ -572,13 +579,13 @@ corporate EO atau alat rundown murni.
 
 Task yang sengaja ditunda sampai setelah 5 EO / 10 acara:
 
-- [ ] Billing page + pilihan paket (S2-12)
-- [ ] Quota & feature gates otomatis (S2-13)
-- [ ] Invoice & kuitansi PDF (S2-14)
-- [ ] QR code rundown (S3-12)
-- [ ] Tracking open rundown (S3-13)
-- [ ] WA outbox + scheduler (S4-05, S4-06)
-- [ ] Product analytics (X-11)
+- [x] Billing page + pilihan paket (S2-12)
+- [x] Quota & feature gates otomatis (S2-13)
+- [x] Invoice & kuitansi PDF (S2-14)
+- [x] QR code rundown (S3-12)
+- [x] Tracking open rundown (S3-13)
+- [x] WA outbox + scheduler (S4-05, S4-06)
+- [x] Product analytics internal (X-11)
 - [ ] OpenAPI/Scramble (P0-12)
 - [ ] Xendit XenPlatform + split payout
 - [ ] White-label logo/domain

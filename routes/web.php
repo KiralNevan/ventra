@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BriefController;
 use App\Http\Controllers\ChangeRequestController;
 use App\Http\Controllers\CheckInController;
@@ -10,16 +13,21 @@ use App\Http\Controllers\ClientPortalController;
 use App\Http\Controllers\CrewAssignmentController;
 use App\Http\Controllers\CrewMemberController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaymentTermController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectFileController;
+use App\Http\Controllers\ProjectQrController;
 use App\Http\Controllers\RundownController;
 use App\Http\Controllers\RundownCopyController;
 use App\Http\Controllers\RundownImportController;
+use App\Http\Controllers\RundownItemController;
 use App\Http\Controllers\RundownPreviewController;
+use App\Http\Controllers\RundownStreamController;
+use App\Http\Controllers\WhatsAppOutboxController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -75,6 +83,22 @@ Route::get('/r/{token}/snapshot', [RundownPreviewController::class, 'snapshot'])
     ->middleware('throttle:120,1')
     ->name('rundown.snapshot');
 
+Route::get('/r/q/{slug}', [RundownPreviewController::class, 'qrShow'])
+    ->middleware('throttle:120,1')
+    ->name('rundown.qr.show');
+
+Route::get('/r/q/{slug}/snapshot', [RundownPreviewController::class, 'qrSnapshot'])
+    ->middleware('throttle:120,1')
+    ->name('rundown.qr.snapshot');
+
+Route::get('/r/{token}/stream', [RundownStreamController::class, 'token'])
+    ->middleware('throttle:30,1')
+    ->name('rundown.stream');
+
+Route::get('/r/q/{slug}/stream', [RundownStreamController::class, 'qr'])
+    ->middleware('throttle:30,1')
+    ->name('rundown.qr.stream');
+
 Route::get('/checkin/{token}', [CheckInController::class, 'show'])
     ->middleware('throttle:30,1')
     ->name('checkin.show');
@@ -87,7 +111,7 @@ Route::get('/files/{file}/download', [ProjectFileController::class, 'download'])
     ->middleware('signed')
     ->name('files.download');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::resource('projects', ProjectController::class)->except(['edit']);
@@ -110,8 +134,23 @@ Route::middleware(['auth'])->group(function () {
     Route::post('projects/{project}/rundown/copy', [RundownCopyController::class, 'store'])
         ->name('projects.rundown.copy');
 
+    Route::post('projects/{project}/rundown/items', [RundownItemController::class, 'store'])
+        ->name('projects.rundown.items.store');
+
+    Route::patch('projects/{project}/rundown/items/{item}', [RundownItemController::class, 'update'])
+        ->name('projects.rundown.items.update');
+
+    Route::delete('projects/{project}/rundown/items/{item}', [RundownItemController::class, 'destroy'])
+        ->name('projects.rundown.items.destroy');
+
+    Route::post('projects/{project}/rundown/reorder', [RundownItemController::class, 'reorder'])
+        ->name('projects.rundown.reorder');
+
     Route::get('projects/{project}/rundown/control', [RundownController::class, 'control'])
         ->name('projects.rundown.control');
+
+    Route::get('projects/{project}/qr/rundown', [ProjectQrController::class, 'rundown'])
+        ->name('projects.qr.rundown');
 
     Route::patch('projects/{project}/rundown/shift', [RundownController::class, 'shift'])
         ->name('projects.rundown.shift');
@@ -166,6 +205,48 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('settings/members', [OrganizationMemberController::class, 'index'])
         ->name('members.index');
+
+    Route::get('settings/audit', [AuditLogController::class, 'index'])
+        ->name('audit.index');
+
+    Route::get('settings/analytics', [AnalyticsController::class, 'index'])
+        ->name('analytics.index');
+
+    Route::get('settings/data', [DataExportController::class, 'index'])
+        ->name('data.index');
+
+    Route::get('settings/data/projects.csv', [DataExportController::class, 'projects'])
+        ->name('data.projects');
+
+    Route::get('settings/data/audit.csv', [DataExportController::class, 'audit'])
+        ->name('data.audit');
+
+    Route::get('settings/data/whatsapp.csv', [DataExportController::class, 'whatsapp'])
+        ->name('data.whatsapp');
+
+    Route::get('settings/data/projects/{project}/rundown.csv', [DataExportController::class, 'rundown'])
+        ->name('data.rundown');
+
+    Route::get('settings/billing', [BillingController::class, 'index'])
+        ->name('billing.index');
+
+    Route::post('settings/billing/checkout', [BillingController::class, 'checkout'])
+        ->name('billing.checkout');
+
+    Route::post('settings/billing/invoices/{invoice}/mark-paid', [BillingController::class, 'markPaid'])
+        ->name('billing.invoices.mark-paid');
+
+    Route::get('settings/billing/invoices/{invoice}/pdf', [BillingController::class, 'pdf'])
+        ->name('billing.invoices.pdf');
+
+    Route::get('settings/whatsapp', [WhatsAppOutboxController::class, 'index'])
+        ->name('whatsapp.index');
+
+    Route::post('settings/whatsapp', [WhatsAppOutboxController::class, 'store'])
+        ->name('whatsapp.store');
+
+    Route::post('settings/whatsapp/{message}/retry', [WhatsAppOutboxController::class, 'retry'])
+        ->name('whatsapp.retry');
 
     Route::post('settings/members/invite', [OrganizationMemberController::class, 'store'])
         ->name('members.invite');

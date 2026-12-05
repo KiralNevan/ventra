@@ -2,9 +2,9 @@ import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/react';
-import { FolderKanban, Github, LayoutGrid, ListTodo } from 'lucide-react';
+import { type NavItem, type SharedData } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
+import { BarChart3, Database, FolderKanban, Github, LayoutGrid, ListTodo, MessageCircle, ShieldCheck, WalletCards } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -34,6 +34,39 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { auth } = usePage<SharedData>().props;
+    const canManage = auth.role === 'owner' || auth.role === 'admin';
+    const items = canManage
+        ? [
+              ...mainNavItems,
+              {
+                  title: 'Tagihan',
+                  url: '/settings/billing',
+                  icon: WalletCards,
+              },
+              {
+                  title: 'WA Outbox',
+                  url: '/settings/whatsapp',
+                  icon: MessageCircle,
+              },
+              {
+                  title: 'Analytics',
+                  url: '/settings/analytics',
+                  icon: BarChart3,
+              },
+              {
+                  title: 'Audit',
+                  url: '/settings/audit',
+                  icon: ShieldCheck,
+              },
+              {
+                  title: 'Data',
+                  url: '/settings/data',
+                  icon: Database,
+              },
+          ]
+        : mainNavItems;
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -49,7 +82,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <NavMain items={items} />
             </SidebarContent>
 
             <SidebarFooter>

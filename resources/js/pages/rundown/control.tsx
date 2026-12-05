@@ -6,8 +6,8 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem, type RundownItem } from '@/types';
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { ArrowLeft, Lock, Megaphone, Play, Square } from 'lucide-react';
-import { type FormEvent } from 'react';
+import { ArrowLeft, Lock, Megaphone, Play, Square, Undo2 } from 'lucide-react';
+import { type FormEvent, useState } from 'react';
 
 interface ControlProject {
     id: string;
@@ -46,12 +46,26 @@ export default function RundownControl({
     ];
 
     const broadcastForm = useForm({ message: '', severity: 'info' });
+    const [lastShift, setLastShift] = useState<{ itemId: string; minutes: number } | null>(null);
 
     const shift = (itemId: string, minutes: number) => {
+        setLastShift({ itemId, minutes });
         router.patch(
             route('projects.rundown.shift', { project: project.id }),
             { from_item_id: itemId, shift_minutes: minutes },
             { preserveScroll: true },
+        );
+    };
+
+    const undoShift = () => {
+        if (!lastShift) {
+            return;
+        }
+
+        router.patch(
+            route('projects.rundown.shift', { project: project.id }),
+            { from_item_id: lastShift.itemId, shift_minutes: -lastShift.minutes },
+            { preserveScroll: true, onSuccess: () => setLastShift(null) },
         );
     };
 
@@ -86,7 +100,15 @@ export default function RundownControl({
                             {project.version}
                         </p>
                     </div>
-                    <Badge variant="outline">Show Control</Badge>
+                    <div className="flex items-center gap-2">
+                        {lastShift && (
+                            <Button size="sm" variant="outline" onClick={undoShift}>
+                                <Undo2 className="size-4" />
+                                Undo
+                            </Button>
+                        )}
+                        <Badge variant="outline">Show Control</Badge>
+                    </div>
                 </div>
 
                 {broadcast && (

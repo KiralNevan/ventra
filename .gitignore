@@ -17,7 +17,9 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/storage/backups
 /vendor
+/rust-gateway/target
 /database/*.sqlite
 /database/*.sqlite-journal
 auth.json

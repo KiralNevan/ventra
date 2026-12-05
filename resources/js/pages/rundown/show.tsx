@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { loadRundownCache, saveRundownCache } from '@/lib/rundown-cache';
 import { type RundownItem } from '@/types';
 import { Head } from '@inertiajs/react';
 import { CalendarDays, Lock, MapPin, WifiOff } from 'lucide-react';
@@ -29,11 +30,15 @@ const dateFormatter = new Intl.DateTimeFormat('id-ID', {
 
 export default function RundownShow({
     token,
+    snapshot_url: snapshotUrl,
+    stream_url: streamUrl,
     project,
     items: initialItems,
     broadcast: initialBroadcast,
 }: {
     token: string;
+    snapshot_url: string;
+    stream_url: string | null;
     project: RundownProject;
     items: RundownItem[];
     broadcast: Broadcast | null;
@@ -47,24 +52,24 @@ export default function RundownShow({
     const visibleItems = roleFilter === 'ALL' ? items : items.filter((item) => item.target_roles.includes(roleFilter));
 
     useEffect(() => {
-        const cacheKey = `rundown:${token}`;
-
-        try {
-            const cached = localStorage.getItem(cacheKey);
-            if (cached) {
-                const parsed = JSON.parse(cached);
-                if (Array.isArray(parsed.items)) setItems(parsed.items);
-                if (parsed.broadcast !== undefined) setBroadcast(parsed.broadcast);
-            }
-        } catch {
-            // ignore corrupt cache
-        }
-
         let active = true;
+
+        const hydrate = async () => {
+            const cached = await loadRundownCache<{ items: RundownItem[]; broadcast: Broadcast | null; version?: number }>(token);
+
+            if (!active || !cached) {
+                return;
+            }
+
+            if (Array.isArray(cached.items)) setItems(cached.items);
+            if (cached.broadcast !== undefined) setBroadcast(cached.broadcast);
+        };
+
+        hydrate();
 
         const load = async () => {
             try {
-                const response = await fetch(route('rundown.snapshot', { token }), {
+                const response = await fetch(snapshotUrl, {
                     headers: { Accept: 'application/json' },
                 });
 
@@ -76,7 +81,7 @@ export default function RundownShow({
                 setItems(data.items);
                 setBroadcast(data.broadcast);
                 setOffline(false);
-                localStorage.setItem(cacheKey, JSON.stringify({ items: data.items, broadcast: data.broadcast, version: data.version }));
+                void saveRundownCache(token, { items: data.items, broadcast: data.broadcast, version: data.version });
             } catch {
                 if (active) setOffline(true);
             }
@@ -89,7 +94,34 @@ export default function RundownShow({
             active = false;
             window.clearInterval(interval);
         };
-    }, [token]);
+    }, [token, snapshotUrl]);
+
+    useEffect(() => {
+        if (!streamUrl || typeof EventSource === 'undefined') {
+            return;
+        }
+
+        const source = new EventSource(streamUrl);
+        const onSnapshot = (event: MessageEvent<string>) => {
+            try {
+                const data = JSON.parse(event.data) as { items: RundownItem[]; broadcast: Broadcast | null; version: number };
+                setItems(data.items);
+                setBroadcast(data.broadcast);
+                setOffline(false);
+                void saveRundownCache(token, data);
+            } catch {
+                // Ignore malformed events; polling remains the fallback.
+            }
+        };
+
+        source.addEventListener('snapshot', onSnapshot as EventListener);
+        source.onerror = () => setOffline(true);
+
+        return () => {
+            source.removeEventListener('snapshot', onSnapshot as EventListener);
+            source.close();
+        };
+    }, [streamUrl, token]);
 
     return (
         <div className="bg-muted/30 min-h-screen">

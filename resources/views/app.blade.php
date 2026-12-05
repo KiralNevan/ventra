@@ -15,6 +15,12 @@
             href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600"
             rel="stylesheet"
         />
+        <link rel="manifest" href="/manifest.webmanifest">
+        <meta name="theme-color" content="#060a07">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 
         @routes
         @viteReactRefresh
