@@ -1,33 +1,27 @@
-import AppLogoIcon from '@/components/app-logo-icon';
+import { ActionQueuePanel } from '@/components/dashboard/action-queue-panel';
 import { CalendarPanel } from '@/components/dashboard/calendar-panel';
+import { NextEventPanel } from '@/components/dashboard/next-event-panel';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
-import { SchedulePanel } from '@/components/dashboard/schedule-panel';
-import { StatusPanel } from '@/components/dashboard/status-panel';
 import {
     type CalendarEvent,
+    type DashboardAction,
     type DashboardStats,
     type PaymentSummary,
     type ReadinessProject,
-    type StatusBreakdown,
 } from '@/components/dashboard/types';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import DashboardLayout from '@/layouts/dashboard-layout';
+import { cn } from '@/lib/utils';
 import { type Organization } from '@/types';
 import { Head, Link } from '@inertiajs/react';
-import { CalendarDays, Check, ChevronDown, Layers3, Plus, Search, UserRound } from 'lucide-react';
+import { CalendarDays, Check, ChevronDown, Layers3, Plus, UserRound } from 'lucide-react';
 import { useState } from 'react';
 
 const statusOptions = [
     { value: 'ALL', label: 'Semua status' },
     { value: 'ACTIVE', label: 'Aktif' },
     { value: 'DRAFT', label: 'Draft' },
-];
-
-const navigation = [
-    { label: 'Ringkasan', href: '/dashboard' },
-    { label: 'Proyek', href: '/projects' },
-    { label: 'Kru', href: '/settings/crew' },
 ];
 
 function FilterMenu({
@@ -83,7 +77,7 @@ export default function Dashboard({
     canManage,
     stats,
     payment,
-    statusBreakdown,
+    actions,
     readiness,
     calendarEvents,
 }: {
@@ -94,7 +88,7 @@ export default function Dashboard({
     canManage: boolean;
     stats: DashboardStats;
     payment: PaymentSummary | null;
-    statusBreakdown: StatusBreakdown[];
+    actions: DashboardAction[];
     readiness: ReadinessProject[];
     calendarEvents: CalendarEvent[];
 }) {
@@ -103,69 +97,34 @@ export default function Dashboard({
     const activeStatus = statusOptions.find((option) => option.value === statusFilter)?.label ?? 'Semua status';
 
     const filteredCalendarEvents = calendarEvents.filter((project) => statusFilter === 'ALL' || project.status === statusFilter);
+    const nextEvent =
+        calendarEvents
+            .filter((project) => project.status === 'ACTIVE' && project.days_until >= 0)
+            .sort((first, second) => first.days_until - second.days_until || first.event_date.localeCompare(second.event_date))[0] ?? null;
 
     return (
         <DashboardLayout>
             <Head title="Control Room" />
 
-            <header className="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] px-4 md:px-6">
-                <div className="flex min-w-0 items-center gap-2">
-                    <Link href="/dashboard" className="mr-1 hidden items-center gap-2 sm:flex">
-                        <span className="bg-dash-accent flex size-8 items-center justify-center rounded-full text-[#0b0d0b]">
-                            <AppLogoIcon className="size-5" />
-                        </span>
-                        <span className="font-display text-dash-ink text-[11px] font-bold tracking-[0.26em] uppercase">Ravlo</span>
-                    </Link>
-
-                    <nav className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.035] p-1" aria-label="Navigasi utama">
-                        {navigation.map((item) => {
-                            const isActive = item.href === '/dashboard';
-
-                            return (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    aria-current={isActive ? 'page' : undefined}
-                                    className={
-                                        isActive
-                                            ? 'text-dash-ink rounded-full bg-black/55 px-3 py-2 text-[11px] font-semibold shadow-inner ring-1 ring-white/10'
-                                            : 'text-dash-muted hover:text-dash-ink rounded-full px-3 py-2 text-[11px] font-medium transition-colors hover:bg-white/[0.05]'
-                                    }
-                                >
-                                    {item.label}
-                                </Link>
-                            );
-                        })}
-                    </nav>
-
-                    <Link
-                        href={route('projects.index')}
-                        aria-label="Cari proyek"
-                        className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg hidden size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors hover:border-white/20 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex"
-                    >
-                        <Search className="size-4" />
-                    </Link>
-                </div>
-            </header>
-
             <div className="flex-1 px-4 pb-6 md:px-6 lg:px-8">
                 <div className="dash-rise flex flex-col gap-5 pt-7 2xl:flex-row 2xl:items-end 2xl:justify-between">
                     <div className="min-w-0">
                         <div className="text-dash-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-medium tracking-[0.08em] uppercase">
-                            <CalendarDays className="text-dash-accent/80 size-3.5" />
-                            <span>{todayLabel}</span>
-                            <span className="text-white/20">/</span>
                             <span className="text-dash-ink/80">{organization.name}</span>
                             <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[8px] font-semibold tracking-[0.14em]">
                                 {organization.plan_tier}
                             </span>
+                            <span className="text-white/20">/</span>
+                            <span>{stats.active_projects} aktif</span>
+                            <span className="text-white/20">/</span>
+                            <span>{stats.upcoming_projects} mendatang</span>
                         </div>
 
                         <h1 className="font-display text-dash-ink mt-3 text-[2.9rem] leading-[0.88] font-extrabold tracking-[-0.04em] uppercase sm:text-6xl xl:text-[4.6rem]">
                             Control Room
                         </h1>
                         <p className="text-dash-muted mt-3 max-w-xl text-xs leading-relaxed sm:text-sm">
-                            Satu layar untuk melihat kalender acara, kesiapan rundown, dan arus pembayaran.
+                            Acara terdekat, kesiapan rundown, dan pembayaran dalam satu pandangan.
                         </p>
                     </div>
 
@@ -173,7 +132,7 @@ export default function Dashboard({
                         <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-[11px] font-medium">
                             <CalendarDays className="size-3.5 opacity-70" />
                             <span>Tanggal</span>
-                            <span className="text-dash-ink font-semibold">Hari ini</span>
+                            <span className="text-dash-ink font-semibold">{todayLabel}</span>
                         </div>
                         <FilterMenu label="Acara" value={activeStatus} icon={Layers3} options={statusOptions} onSelect={setStatusFilter} />
 
@@ -196,31 +155,39 @@ export default function Dashboard({
                 </div>
 
                 <div className="mt-6 grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-12">
-                    <div className="dash-rise h-full min-w-0 xl:col-span-3" style={{ animationDelay: '70ms' }}>
-                        {canManage && payment ? (
-                            <PaymentPanel payment={payment} />
-                        ) : (
-                            <SchedulePanel events={calendarEvents} today={today} upcoming={stats.upcoming_projects} active={stats.active_projects} />
-                        )}
+                    <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-8 xl:col-start-1 xl:row-start-1" style={{ animationDelay: '70ms' }}>
+                        <NextEventPanel event={nextEvent} canManage={canManage} />
                     </div>
 
-                    <div className="dash-rise h-full min-w-0 xl:col-span-3" style={{ animationDelay: '130ms' }}>
-                        <StatusPanel breakdown={statusBreakdown} total={stats.total_projects} />
+                    <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-4 xl:col-start-9 xl:row-start-1" style={{ animationDelay: '120ms' }}>
+                        <ActionQueuePanel actions={actions} />
                     </div>
 
                     <div
-                        className="dash-rise h-full min-w-0 sm:col-span-2 xl:col-span-6 xl:col-start-1 xl:row-start-2"
-                        style={{ animationDelay: '190ms' }}
+                        className="dash-rise min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-7 xl:col-start-6 xl:row-span-2 xl:row-start-2"
+                        style={{ animationDelay: '170ms' }}
+                    >
+                        <CalendarPanel events={filteredCalendarEvents} today={today} />
+                    </div>
+
+                    <div
+                        className={cn(
+                            'dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1',
+                            canManage ? 'xl:row-start-2' : 'xl:row-span-2 xl:row-start-2',
+                        )}
+                        style={{ animationDelay: '220ms' }}
                     >
                         <ReadinessPanel projects={readiness} />
                     </div>
 
-                    <div
-                        className="dash-rise h-full min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-6 xl:col-start-7 xl:row-span-2 xl:row-start-1"
-                        style={{ animationDelay: '250ms' }}
-                    >
-                        <CalendarPanel events={filteredCalendarEvents} today={today} />
-                    </div>
+                    {canManage && payment && (
+                        <div
+                            className="dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1 xl:row-start-3"
+                            style={{ animationDelay: '270ms' }}
+                        >
+                            <PaymentPanel payment={payment} />
+                        </div>
+                    )}
                 </div>
             </div>
         </DashboardLayout>

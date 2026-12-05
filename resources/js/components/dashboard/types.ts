@@ -1,10 +1,3 @@
-export type StatusBreakdown = {
-    status: string;
-    label: string;
-    count: number;
-    percent: number;
-};
-
 export type PaymentTrendPoint = {
     label: string;
     booked: number;
@@ -25,6 +18,7 @@ export type ReadinessProject = {
     title: string;
     short_title: string;
     event_date: string | null;
+    days_until: number;
     total: number;
     done: number;
     in_progress: number;
@@ -36,6 +30,7 @@ export type CalendarEvent = {
     id: string;
     title: string;
     client_name: string;
+    venue: string | null;
     event_date: string;
     status: string;
     status_label: string;
@@ -51,4 +46,16 @@ export type DashboardStats = {
     active_projects: number;
     upcoming_projects: number;
     contract_value: number;
+};
+
+export type DashboardActionKind = 'payment_overdue' | 'payment_pending' | 'rundown_low' | 'rundown_missing' | 'crew_missing';
+
+export type DashboardAction = {
+    kind: DashboardActionKind;
+    title: string;
+    project: string;
+    href: string;
+    amount?: number;
+    days?: number;
+    readiness?: number;
 };

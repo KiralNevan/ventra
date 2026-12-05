@@ -16,6 +16,14 @@ const monthFormatter = new Intl.DateTimeFormat('id-ID', {
     month: 'short',
 });
 
+const weekdayFormatter = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+});
+
+const yearFormatter = new Intl.DateTimeFormat('id-ID', {
+    year: 'numeric',
+});
+
 export function compactCurrency(value: number): string {
     return `Rp ${compactNumber.format(value)}`;
 }
@@ -50,6 +58,14 @@ export function formatDay(value: string | Date): string {
 
 export function formatMonth(value: string | Date): string {
     return monthFormatter.format(typeof value === 'string' ? parseDateOnly(value) : value).toUpperCase();
+}
+
+export function formatWeekday(value: string | Date): string {
+    return weekdayFormatter.format(typeof value === 'string' ? parseDateOnly(value) : value);
+}
+
+export function formatYear(value: string | Date): string {
+    return yearFormatter.format(typeof value === 'string' ? parseDateOnly(value) : value);
 }
 
 export function clamp(value: number, min: number, max: number): number {

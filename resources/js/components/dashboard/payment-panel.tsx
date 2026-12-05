@@ -1,8 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { compactCurrency } from './format';
 import { Panel, PanelHeading, PanelLegend } from './panel';
-import { Sparkline } from './sparkline';
 import { type PaymentSummary } from './types';
 
 export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
@@ -23,54 +21,90 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                         Atur termin
                     </Link>
                 </div>
-
-                <div className="mt-4 flex h-20 items-end gap-1" aria-hidden="true">
-                    {Array.from({ length: 24 }).map((_, index) => (
-                        <span key={index} className="flex-1 rounded-full bg-white/[0.045]" style={{ height: `${12 + ((index * 7) % 38)}%` }} />
-                    ))}
-                </div>
             </Panel>
         );
     }
 
+    const maxValue = Math.max(...payment.trend.map((point) => Math.max(point.booked, point.paid)), 1);
     const outstandingRate = Math.max(0, 100 - payment.collection_rate);
 
     return (
         <Panel>
             <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek" />
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <div className="flex items-start gap-1">
-                        <span className="font-display text-dash-accent text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
-                            {payment.collection_rate}%
-                        </span>
-                        <ArrowUpRight className="text-dash-accent/80 mt-1 size-4" strokeWidth={2.4} />
-                    </div>
-                    <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Dana masuk</p>
-                    <p className="text-dash-ink mt-0.5 text-xs font-medium">{compactCurrency(payment.collected_total)}</p>
+                    <p className="text-dash-muted text-[10px]">Diterima</p>
+                    <p className="font-display text-dash-accent mt-1 text-3xl leading-none font-bold tracking-[-0.04em] tabular-nums">
+                        {compactCurrency(payment.collected_total)}
+                    </p>
+                    <p className="text-dash-muted mt-1.5 text-[10px]">dari {compactCurrency(payment.billed_total)} ditagihkan</p>
                 </div>
 
-                <div>
-                    <div className="flex items-start gap-1">
-                        <span className="font-display text-dash-warn text-[2.1rem] leading-none font-bold tracking-[-0.04em] tabular-nums">
-                            {outstandingRate}%
-                        </span>
-                        <ArrowDownRight className="text-dash-warn/80 mt-1 size-4" strokeWidth={2.4} />
-                    </div>
-                    <p className="text-dash-muted mt-2 text-[10px] font-medium tracking-[0.12em] uppercase">Sisa tagihan</p>
-                    <p className="text-dash-ink mt-0.5 text-xs font-medium">{compactCurrency(payment.outstanding_total)}</p>
+                <div className="text-right">
+                    <p className="text-dash-muted text-[10px]">Sisa tagihan</p>
+                    <p className="text-dash-ink mt-1 text-sm font-semibold">{compactCurrency(payment.outstanding_total)}</p>
+                    <p className="text-dash-muted mt-0.5 text-[10px]">{outstandingRate}% dari total</p>
                 </div>
             </div>
 
-            <Sparkline trend={payment.trend} />
+            <div className="mt-5">
+                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                    <div className="bg-dash-accent h-full rounded-full" style={{ width: `${payment.collection_rate}%` }} />
+                </div>
+                <div className="text-dash-muted mt-1.5 flex justify-between text-[10px]">
+                    <span>{payment.collection_rate}% terkumpul</span>
+                    <span>{outstandingRate}% sisa</span>
+                </div>
+            </div>
+
+            <div className="mt-6">
+                <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-dash-muted text-[10px]">Enam bulan terakhir</p>
+                    <p className="text-dash-muted text-[9px]">nilai kontrak / diterima</p>
+                </div>
+
+                <div
+                    className="mt-3 flex h-32 items-end gap-2 border-b border-white/[0.06] pb-2"
+                    role="img"
+                    aria-label={`Arus pembayaran enam bulan: ${payment.trend.map((point) => `${point.label} ${compactCurrency(point.paid)} diterima`).join(', ')}`}
+                >
+                    {payment.trend.map((point) => {
+                        const bookedHeight = Math.max(2, (point.booked / maxValue) * 100);
+                        const paidHeight = Math.max(2, (point.paid / maxValue) * 100);
+
+                        return (
+                            <div key={point.label} className="flex h-full flex-1 flex-col justify-end gap-2">
+                                <div className="flex flex-1 items-end justify-center gap-1">
+                                    <span
+                                        className="w-2 rounded-t-sm bg-white/15"
+                                        style={{ height: `${bookedHeight}%` }}
+                                        title={`${point.label}: nilai kontrak ${compactCurrency(point.booked)}`}
+                                    />
+                                    <span
+                                        className="bg-dash-accent w-2 rounded-t-sm"
+                                        style={{ height: `${paidHeight}%` }}
+                                        title={`${point.label}: diterima ${compactCurrency(point.paid)}`}
+                                    />
+                                </div>
+                                <span className="text-dash-muted text-center text-[9px]">{point.label}</span>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {payment.pending_total > 0 && (
+                <p className="text-dash-muted mt-3 text-[10px]">
+                    <span className="text-dash-warn font-semibold">{compactCurrency(payment.pending_total)}</span> menunggu verifikasi
+                </p>
+            )}
 
             <PanelLegend
                 items={[
+                    { label: 'Nilai kontrak', className: 'bg-white/20' },
                     { label: 'Diterima', className: 'bg-dash-accent' },
-                    { label: 'Nilai kontrak', className: 'bg-dash-warn' },
                 ]}
-                trailing={payment.pending_total > 0 ? `${compactCurrency(payment.pending_total)} menunggu verifikasi` : undefined}
             />
         </Panel>
     );

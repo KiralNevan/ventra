@@ -89,15 +89,15 @@ export function AppRail() {
 
     return (
         <>
-            <aside className="sticky top-0 hidden h-svh w-[96px] shrink-0 py-3 pl-3 md:block">
+            <aside className="sticky top-0 z-40 hidden h-svh w-[96px] shrink-0 py-3 pl-3 md:block">
                 <div className="relative flex h-full flex-col items-center rounded-[30px] border border-white/[0.06] bg-[linear-gradient(180deg,#0d0e0f_0%,#101112_48%,#0b0c0d_100%)] py-4 shadow-[inset_0_2px_3px_rgba(255,255,255,0.035),inset_0_-28px_52px_-34px_rgba(0,0,0,0.95),inset_14px_0_36px_-26px_rgba(0,0,0,1),10px_22px_54px_-38px_rgba(0,0,0,0.95)] ring-1 ring-black/40 ring-inset">
                     <Link
                         href="/dashboard"
                         prefetch
                         aria-label="Ravlo dashboard"
-                        className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/[0.06] bg-[#dedbd1] text-[#0b0d0b] shadow-[inset_0_-2px_6px_rgba(0,0,0,0.18),0_6px_16px_-8px_rgba(0,0,0,0.8)] transition-colors hover:bg-[#eeeae1] focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#101112] focus-visible:outline-none"
+                        className="flex size-11 shrink-0 items-center justify-center text-[#dedbd1] transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#101112] focus-visible:outline-none"
                     >
-                        <AppLogoIcon className="size-6" />
+                        <AppLogoIcon className="size-9" />
                     </Link>
 
                     <div className="mt-auto flex w-full flex-col items-center gap-2.5 px-2.5 pb-0.5">

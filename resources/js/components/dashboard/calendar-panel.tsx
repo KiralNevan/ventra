@@ -76,7 +76,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
         <Panel className="p-0 md:p-0">
             <div className="flex flex-col gap-3 p-5 pb-4 md:flex-row md:items-start md:justify-between md:p-6 md:pb-4">
                 <div className="min-w-0">
-                    <h2 className="text-dash-muted text-[10px] font-semibold tracking-[0.26em] uppercase">Kalender acara</h2>
+                    <h2 className="text-dash-muted text-[11px] font-medium">Kalender acara</h2>
                     <p className="text-dash-muted mt-2 text-xs">Klik acara untuk membuka proyek.</p>
                 </div>
 

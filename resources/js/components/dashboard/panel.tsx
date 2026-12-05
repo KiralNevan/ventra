@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { MoreHorizontal } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export function Panel({ className, children, ...props }: React.ComponentProps<'section'>) {
     return (
@@ -24,16 +24,16 @@ export function PanelHeading({
     return (
         <div className="mb-5 flex items-start justify-between gap-3">
             <div className="min-w-0">
-                <h2 className="text-dash-muted text-[10px] font-semibold tracking-[0.26em] uppercase">{title}</h2>
+                <h2 className="text-dash-muted text-[11px] font-medium">{title}</h2>
                 {children}
             </div>
             {actionHref && (
                 <Link
                     href={actionHref}
-                    aria-label={actionLabel}
-                    className="text-dash-muted hover:border-dash-accent/40 hover:text-dash-accent focus-visible:ring-dash-accent/70 flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex shrink-0 items-center gap-1 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
-                    <MoreHorizontal className="size-4" />
+                    {actionLabel}
+                    <ArrowUpRight className="size-3" />
                 </Link>
             )}
         </div>
