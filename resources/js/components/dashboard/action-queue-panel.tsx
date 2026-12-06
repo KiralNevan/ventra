@@ -20,18 +20,31 @@ const iconByKind: Record<DashboardActionKind, LucideIcon> = {
     crew_missing: UsersRound,
 };
 
-function actionDetail(action: DashboardAction): string {
+function actionValue(action: DashboardAction): string {
     switch (action.kind) {
         case 'payment_overdue':
-            return `${compactCurrency(action.amount ?? 0)} · ${action.days ?? 0} hari`;
         case 'payment_pending':
-            return `${compactCurrency(action.amount ?? 0)} menunggu`;
+            return compactCurrency(action.amount ?? 0);
         case 'rundown_low':
-            return `${action.readiness ?? 0}% · H-${action.days ?? 0}`;
+            return `${action.readiness ?? 0}%`;
         case 'rundown_missing':
-            return `Belum ada sesi · H-${action.days ?? 0}`;
         case 'crew_missing':
+            return 'Belum ada';
+    }
+}
+
+function actionContext(action: DashboardAction): string {
+    switch (action.kind) {
+        case 'payment_overdue':
+            return `${action.days ?? 0} hari lewat`;
+        case 'payment_pending':
+            return 'menunggu';
+        case 'rundown_low':
             return `H-${action.days ?? 0}`;
+        case 'rundown_missing':
+            return `rundown · H-${action.days ?? 0}`;
+        case 'crew_missing':
+            return `kru · H-${action.days ?? 0}`;
     }
 }
 
@@ -70,17 +83,20 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                                 className="group flex items-start gap-3 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
                             >
                                 <span
-                                    className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border ${toneByKind[action.kind]}`}
+                                    className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border ${toneByKind[action.kind]}`}
                                 >
-                                    <Icon className="size-3.5" strokeWidth={1.8} />
+                                    <Icon className="size-4" strokeWidth={1.8} />
                                 </span>
 
                                 <span className="min-w-0 flex-1">
-                                    <span className="text-dash-ink block truncate text-xs font-semibold">{action.title}</span>
-                                    <span className="text-dash-muted mt-0.5 block truncate text-[11px]">{action.project}</span>
+                                    <span className="text-dash-ink block truncate text-[13px] font-semibold">{action.title}</span>
+                                    <span className="text-dash-muted mt-0.5 block truncate text-xs">{action.project}</span>
                                 </span>
 
-                                <span className="text-dash-muted shrink-0 pt-0.5 text-right text-[11px] tabular-nums">{actionDetail(action)}</span>
+                                <span className="shrink-0 text-right tabular-nums">
+                                    <span className="text-dash-ink block text-[13px] font-semibold">{actionValue(action)}</span>
+                                    <span className="text-dash-muted mt-0.5 block text-xs">{actionContext(action)}</span>
+                                </span>
                             </Link>
                         );
                     })}

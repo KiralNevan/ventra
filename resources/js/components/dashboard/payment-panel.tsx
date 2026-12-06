@@ -8,7 +8,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
         return (
             <Panel>
                 <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek">
-                    <p className="text-dash-muted mt-1 text-[11px]">Tagihan klien, penerimaan, dan sisa pembayaran.</p>
+                    <p className="text-dash-muted mt-1 text-xs">Tagihan klien, penerimaan, dan sisa pembayaran.</p>
                 </PanelHeading>
 
                 <div className="flex flex-1 flex-col justify-center py-4">
@@ -33,7 +33,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
     return (
         <Panel>
             <PanelHeading title="Pembayaran" actionHref={route('projects.index')} actionLabel="Buka proyek">
-                <p className="text-dash-muted mt-1 text-[11px]">Arus tagihan dan penerimaan enam bulan terakhir.</p>
+                <p className="text-dash-muted mt-1 text-xs">Arus tagihan dan penerimaan enam bulan terakhir.</p>
             </PanelHeading>
 
             <div className="flex flex-wrap items-end justify-between gap-3">

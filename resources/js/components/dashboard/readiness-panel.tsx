@@ -21,7 +21,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
     return (
         <Panel>
             <PanelHeading title="Kesiapan rundown" actionHref={route('projects.index')} actionLabel="Buka proyek">
-                <p className="text-dash-muted mt-1 text-[11px]">Progres sesi dan kru dari acara terdekat.</p>
+                <p className="text-dash-muted mt-1 text-xs">Progres sesi dan kru dari acara terdekat.</p>
             </PanelHeading>
 
             {projects.length === 0 ? (
@@ -60,10 +60,10 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                 >
                                     <div className="flex items-baseline justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-dash-ink truncate text-xs font-semibold" title={project.title}>
+                                            <p className="text-dash-ink truncate text-[13px] font-semibold" title={project.title}>
                                                 {project.title}
                                             </p>
-                                            <p className="text-dash-muted mt-0.5 text-[11px]">
+                                            <p className="text-dash-muted mt-0.5 text-xs">
                                                 {project.event_date ? formatShortDate(project.event_date) : 'Tanggal belum diisi'}
                                                 <span className="text-white/20"> / </span>
                                                 {dayLabel(project.days_until)}
@@ -86,7 +86,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                         </div>
                                     )}
 
-                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px]">
+                                    <div className="text-dash-muted mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]">
                                         {project.total === 0 ? (
                                             <span>Belum ada sesi rundown</span>
                                         ) : (
