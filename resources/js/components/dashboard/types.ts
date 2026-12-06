@@ -33,12 +33,16 @@ export type CalendarEvent = {
     title: string;
     client_name: string;
     venue: string | null;
+    description: string | null;
     event_date: string;
     status: string;
     status_label: string;
     days_until: number;
     readiness: number;
     rundown_total: number;
+    rundown_done: number;
+    rundown_live: number;
+    rundown_pending: number;
     crew_count: number;
     crew_initials: string[];
 };

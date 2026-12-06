@@ -40,11 +40,14 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
 
     const venue = event.venue?.trim();
     const countdown = countdownLabel(event.days_until);
+    const donePercent = event.rundown_total > 0 ? (event.rundown_done / event.rundown_total) * 100 : 0;
+    const livePercent = event.rundown_total > 0 ? (event.rundown_live / event.rundown_total) * 100 : 0;
+    const pendingPercent = event.rundown_total > 0 ? (event.rundown_pending / event.rundown_total) * 100 : 0;
 
     return (
         <Panel className="overflow-hidden p-0 md:p-0">
             <div className="grid flex-1 grid-cols-1 md:grid-cols-[176px_minmax(0,1fr)] lg:grid-cols-[200px_minmax(0,1fr)_236px]">
-                <div className="flex flex-col border-b border-white/[0.07] p-5 md:border-r md:border-b-0 lg:p-6">
+                <div className="flex flex-col p-5 lg:p-6">
                     <div className="flex items-start justify-between gap-3">
                         <p className="text-dash-muted text-xs font-medium">Berikutnya</p>
                         <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[11px] font-semibold">
@@ -86,6 +89,8 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                                 </>
                             )}
                         </p>
+
+                        {event.description && <p className="text-dash-muted mt-3 max-w-md text-xs leading-relaxed">{event.description}</p>}
                     </div>
 
                     <div className="text-dash-muted flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
@@ -98,7 +103,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                     </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-6 border-t border-white/[0.07] p-5 md:col-span-2 md:flex-row md:items-end md:gap-8 md:p-6 lg:col-span-1 lg:flex-col lg:items-stretch lg:border-t-0 lg:border-l">
+                <div className="flex flex-col justify-between gap-6 p-5 md:col-span-2 md:flex-row md:items-end md:gap-8 md:p-6 lg:col-span-1 lg:flex-col lg:items-stretch">
                     <div className="md:flex-1">
                         <p className="text-dash-muted text-xs font-medium">Kesiapan rundown</p>
                         <div className="mt-3 flex items-end gap-2">
@@ -107,14 +112,33 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                             </span>
                             <span className="text-dash-muted mb-1 text-xs">{event.rundown_total} sesi</span>
                         </div>
-                        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-                            <div className="bg-dash-accent h-full rounded-full transition-[width]" style={{ width: `${event.readiness}%` }} />
+
+                        {event.rundown_total === 0 ? (
+                            <div className="mt-4 h-1.5 rounded-full border border-dashed border-white/15" />
+                        ) : (
+                            <div className="mt-4 flex h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                                {event.rundown_done > 0 && <span className="bg-dash-accent h-full" style={{ width: `${donePercent}%` }} />}
+                                {event.rundown_live > 0 && <span className="bg-dash-warn h-full" style={{ width: `${livePercent}%` }} />}
+                                {event.rundown_pending > 0 && <span className="bg-dash-dim h-full" style={{ width: `${pendingPercent}%` }} />}
+                            </div>
+                        )}
+
+                        <div className="text-dash-muted mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]">
+                            {event.rundown_total === 0 ? (
+                                <span>Belum ada sesi rundown</span>
+                            ) : (
+                                <>
+                                    <span>{event.rundown_done} selesai</span>
+                                    <span>{event.rundown_live} berjalan</span>
+                                    <span>{event.rundown_pending} menunggu</span>
+                                </>
+                            )}
                         </div>
                     </div>
 
                     <Link
                         href={route('projects.show', { project: event.id })}
-                        className="text-dash-ink focus-visible:ring-dash-accent/70 group inline-flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4 text-[13px] font-semibold transition-colors hover:text-white focus-visible:ring-2 focus-visible:outline-none md:shrink-0 md:border-t-0 md:pt-0 lg:border-t lg:pt-4"
+                        className="text-dash-ink focus-visible:ring-dash-accent/70 group inline-flex items-center justify-between gap-3 text-[13px] font-semibold transition-colors hover:text-white focus-visible:ring-2 focus-visible:outline-none md:shrink-0 lg:pt-4"
                     >
                         Buka control room
                         <ArrowUpRight className="text-dash-muted group-hover:text-dash-accent size-4 transition-colors" />
