@@ -50,7 +50,7 @@ function actionContext(action: DashboardAction): string {
 
 export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
     return (
-        <Panel className="max-h-[320px] overflow-hidden xl:max-h-[248px]">
+        <Panel className="max-h-[320px] overflow-hidden">
             <div className="mb-5 flex items-start justify-between gap-3">
                 <div>
                     <h2 className="text-dash-muted text-xs font-medium">Perlu tindakan</h2>
