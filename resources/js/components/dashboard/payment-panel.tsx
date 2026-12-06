@@ -53,7 +53,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
             </div>
 
             <div className="mt-5">
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                <div className="bg-foreground/10 h-1.5 overflow-hidden rounded-full">
                     <div className="dash-segment bg-dash-accent h-full rounded-full" style={{ width: `${payment.collection_rate}%` }} />
                 </div>
                 <div className="text-dash-muted mt-1.5 flex justify-between text-[10px]">
@@ -69,7 +69,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                 </div>
 
                 <div
-                    className="mt-3 flex h-32 items-end gap-2 border-b border-white/[0.06] pb-2"
+                    className="border-dash-line mt-3 flex h-32 items-end gap-2 border-b pb-2"
                     role="img"
                     aria-label={`Arus pembayaran enam bulan: ${payment.trend.map((point) => `${point.label} ${compactCurrency(point.paid)} diterima`).join(', ')}`}
                 >
@@ -81,7 +81,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                             <div key={point.label} className="flex h-full flex-1 flex-col justify-end gap-2">
                                 <div className="flex flex-1 items-end justify-center gap-1">
                                     <span
-                                        className="dash-bar-grow w-2 rounded-t-sm bg-white/15"
+                                        className="dash-bar-grow bg-foreground/15 w-2 rounded-t-sm"
                                         style={{ height: `${bookedHeight}%`, animationDelay: `${index * 55}ms` }}
                                         title={`${point.label}: nilai kontrak ${compactCurrency(point.booked)}`}
                                     />
@@ -106,7 +106,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
             <PanelLegend
                 items={[
-                    { label: 'Nilai kontrak', className: 'bg-white/20' },
+                    { label: 'Nilai kontrak', className: 'bg-foreground/20' },
                     { label: 'Diterima', className: 'bg-dash-accent' },
                 ]}
             />

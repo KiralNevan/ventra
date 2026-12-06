@@ -13,7 +13,7 @@ function dateKey(date: Date): string {
 
 function eventDot(event: CalendarEvent): string {
     if (event.status === 'CANCELLED') {
-        return 'bg-white/25';
+        return 'bg-foreground/25';
     }
 
     if (event.status === 'DRAFT') {
@@ -80,7 +80,7 @@ export function WeekAgendaPanel({ events, today, onOpenCalendar }: { events: Cal
                             className={
                                 isToday
                                     ? 'border-dash-accent/25 bg-dash-accent/[0.045] hover:border-dash-accent/40 hover:bg-dash-accent/[0.065] rounded-2xl border p-3 transition-colors duration-200 motion-reduce:transition-none'
-                                    : 'rounded-2xl border border-white/[0.06] bg-white/[0.018] p-3 transition-colors duration-200 hover:border-white/[0.12] hover:bg-white/[0.035] motion-reduce:transition-none'
+                                    : 'border-dash-line bg-foreground/[0.03] hover:border-foreground/20 hover:bg-foreground/[0.04] rounded-2xl border p-3 transition-colors duration-200 motion-reduce:transition-none'
                             }
                         >
                             <p className="text-dash-muted text-[10px] font-medium">{formatWeekday(day)}</p>
@@ -96,7 +96,7 @@ export function WeekAgendaPanel({ events, today, onOpenCalendar }: { events: Cal
                                     <Link
                                         key={event.id}
                                         href={route('projects.show', { project: event.id })}
-                                        className="group flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.025] px-1.5 py-1 transition-[transform,background-color,border-color] duration-200 hover:translate-x-0.5 hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none motion-reduce:transform-none"
+                                        className="group border-dash-line bg-foreground/[0.03] hover:bg-foreground/[0.07] focus-visible:ring-dash-accent/70 flex items-center gap-1.5 rounded-md border px-1.5 py-1 transition-[transform,background-color,border-color] duration-200 hover:translate-x-0.5 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transform-none"
                                         title={`${event.title} · ${event.client_name}`}
                                     >
                                         <span

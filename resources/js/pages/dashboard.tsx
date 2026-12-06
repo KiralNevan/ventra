@@ -44,7 +44,7 @@ function FilterMenu({
             <DropdownMenuTrigger asChild>
                 <button
                     type="button"
-                    className="group text-dash-muted focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] pr-3 pl-4 text-xs font-medium transition-colors hover:border-white/20 hover:bg-white/[0.055] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="group text-dash-muted focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg border-dash-line bg-foreground/[0.04] hover:border-foreground/20 hover:bg-foreground/[0.06] inline-flex h-11 items-center gap-2 rounded-full border pr-3 pl-4 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                     <Icon size={14} weight="bold" className="opacity-70" />
                     <span>{label}</span>
@@ -54,13 +54,13 @@ function FilterMenu({
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 align="end"
-                className="text-dash-ink min-w-44 rounded-2xl border-white/10 bg-[#111811] p-1.5 shadow-2xl shadow-black/50"
+                className="dashboard-theme text-dash-ink border-dash-line bg-popover min-w-44 rounded-2xl p-1.5 shadow-2xl shadow-black/50"
             >
                 {options.map((option) => (
                     <DropdownMenuItem
                         key={option.value}
                         onSelect={() => onSelect(option.value)}
-                        className="text-dash-muted focus:text-dash-ink flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2 text-xs focus:bg-white/[0.07]"
+                        className="text-dash-muted focus:text-dash-ink focus:bg-foreground/10 flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2 text-xs"
                     >
                         {option.label}
                         {option.value === value && <Check size={14} weight="bold" className="text-dash-accent" />}
@@ -128,14 +128,14 @@ export default function Dashboard({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 xl:justify-end">
-                        <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-xs font-medium">
+                        <div className="text-dash-muted border-dash-line bg-foreground/[0.04] inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-medium">
                             <CalendarDots size={14} weight="bold" className="opacity-70" />
                             <span>Tanggal</span>
                             <span className="text-dash-ink font-semibold">{todayLabel}</span>
                         </div>
                         <FilterMenu label="Acara" value={activeStatus} icon={Stack} options={statusOptions} onSelect={setStatusFilter} />
 
-                        <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-xs font-medium">
+                        <div className="text-dash-muted border-dash-line bg-foreground/[0.04] inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-medium">
                             <User size={14} weight="bold" className="opacity-70" />
                             <span>Peran</span>
                             <span className="text-dash-ink font-semibold">{roleLabel}</span>
@@ -144,7 +144,7 @@ export default function Dashboard({
                         {canManage && (
                             <Link
                                 href={route('projects.create')}
-                                className="bg-dash-accent focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-bold text-[#0b0d0b] transition-colors hover:bg-[#bcc5b3] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                                className="bg-dash-accent focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg text-dash-bg hover:bg-dash-accent/90 inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                             >
                                 <Plus size={14} weight="bold" />
                                 Acara baru

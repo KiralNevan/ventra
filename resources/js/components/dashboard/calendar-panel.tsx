@@ -29,12 +29,12 @@ const statusKey = [
     {
         label: 'Draft',
         hint: 'Belum diaktifkan.',
-        tone: 'border-white/10 bg-dash-dim/50 text-dash-muted',
+        tone: 'border-dash-line bg-dash-dim/50 text-dash-muted',
     },
     {
         label: 'Batal',
         hint: 'Acara dibatalkan.',
-        tone: 'border-white/10 bg-white/[0.025] text-dash-muted line-through',
+        tone: 'border-dash-line bg-foreground/[0.03] text-dash-muted line-through',
     },
 ];
 
@@ -53,11 +53,11 @@ function startOfWeekMonday(date: Date): Date {
 
 function toneFor(event: CalendarEvent): string {
     if (event.status === 'CANCELLED') {
-        return 'border-white/10 bg-white/[0.025] text-dash-muted line-through';
+        return 'border-dash-line bg-foreground/[0.03] text-dash-muted line-through';
     }
 
     if (event.status === 'DRAFT') {
-        return 'border-white/10 bg-dash-dim/50 text-dash-muted';
+        return 'border-dash-line bg-dash-dim/50 text-dash-muted';
     }
 
     if (event.status === 'COMPLETED') {
@@ -113,7 +113,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                     <button
                         type="button"
                         onClick={() => moveMonth(-1)}
-                        className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
+                        className="text-dash-muted hover:text-dash-ink border-dash-line bg-foreground/[0.04] hover:border-foreground/20 flex size-8 items-center justify-center rounded-full border transition-colors"
                         aria-label="Bulan sebelumnya"
                     >
                         <CaretLeft size={16} weight="bold" />
@@ -122,7 +122,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                     <button
                         type="button"
                         onClick={() => moveMonth(1)}
-                        className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
+                        className="text-dash-muted hover:text-dash-ink border-dash-line bg-foreground/[0.04] hover:border-foreground/20 flex size-8 items-center justify-center rounded-full border transition-colors"
                         aria-label="Bulan berikutnya"
                     >
                         <CaretRight size={16} weight="bold" />
@@ -130,7 +130,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                     <button
                         type="button"
                         onClick={resetMonth}
-                        className="text-dash-muted hover:text-dash-ink ml-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium transition-colors hover:border-white/20"
+                        className="text-dash-muted hover:text-dash-ink border-dash-line bg-foreground/[0.04] hover:border-foreground/20 ml-1 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors"
                     >
                         Hari ini
                     </button>
@@ -139,7 +139,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
 
             <div className="space-y-2 px-5 pb-4 md:hidden">
                 {monthEvents.length === 0 ? (
-                    <p className="text-dash-muted rounded-xl border border-dashed border-white/10 px-4 py-8 text-center text-xs">
+                    <p className="text-dash-muted border-dash-line rounded-xl border border-dashed px-4 py-8 text-center text-xs">
                         Belum ada acara bulan ini.
                     </p>
                 ) : (
@@ -150,9 +150,9 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                             <Link
                                 key={event.id}
                                 href={route('projects.show', { project: event.id })}
-                                className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:bg-white/[0.04]"
+                                className="border-dash-line bg-foreground/[0.03] hover:bg-foreground/[0.05] flex items-start gap-3 rounded-xl border p-3 transition-colors"
                             >
-                                <div className="flex w-10 shrink-0 flex-col items-center rounded-lg border border-white/[0.06] bg-white/[0.03] py-1">
+                                <div className="border-dash-line bg-foreground/[0.04] flex w-10 shrink-0 flex-col items-center rounded-lg border py-1">
                                     <span className="font-display text-dash-ink text-base leading-none font-bold tabular-nums">
                                         {formatDay(event.event_date)}
                                     </span>
@@ -177,18 +177,18 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
 
             <div className="dash-scroll hidden flex-1 overflow-x-auto px-5 pb-4 md:block md:px-6">
                 <div key={monthKey} className="dash-tab-panel flex h-full min-w-[520px] flex-col">
-                    <div className="grid grid-cols-7 border-t border-l border-white/[0.055]">
+                    <div className="border-dash-line grid grid-cols-7 border-t border-l">
                         {weekdays.map((weekday) => (
                             <div
                                 key={weekday}
-                                className="text-dash-muted flex h-8 items-center border-r border-b border-white/[0.055] px-2 text-[10px] font-semibold tracking-[0.16em] uppercase"
+                                className="text-dash-muted border-dash-line flex h-8 items-center border-r border-b px-2 text-[10px] font-semibold tracking-[0.16em] uppercase"
                             >
                                 {weekday}
                             </div>
                         ))}
                     </div>
 
-                    <div className="grid flex-1 auto-rows-[minmax(88px,1fr)] grid-cols-7 border-l border-white/[0.055]">
+                    <div className="border-dash-line grid flex-1 auto-rows-[minmax(88px,1fr)] grid-cols-7 border-l">
                         {days.map((day) => {
                             const key = dateKey(day);
                             const dayEvents = (eventsByDate.get(key) ?? []).sort((first, second) => first.title.localeCompare(second.title));
@@ -199,8 +199,8 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                 <div
                                     key={key}
                                     className={cn(
-                                        'min-h-[88px] border-r border-b border-white/[0.055] p-2 transition-colors duration-200 hover:bg-white/[0.025] motion-reduce:transition-none',
-                                        !isCurrentMonth && 'bg-white/[0.015]',
+                                        'border-dash-line hover:bg-foreground/[0.03] min-h-[88px] border-r border-b p-2 transition-colors duration-200 motion-reduce:transition-none',
+                                        !isCurrentMonth && 'bg-foreground/[0.02]',
                                         isToday && 'bg-dash-soft/[0.035]',
                                     )}
                                 >
@@ -209,7 +209,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                             className={cn(
                                                 'flex size-6 items-center justify-center rounded-full text-[11px] tabular-nums',
                                                 isToday
-                                                    ? 'bg-dash-soft font-bold text-[#0b0d0b]'
+                                                    ? 'bg-dash-soft text-dash-bg font-bold'
                                                     : isCurrentMonth
                                                       ? 'text-dash-ink/80'
                                                       : 'text-dash-muted/50',
@@ -262,7 +262,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                     <DropdownMenuContent
                         align="end"
                         sideOffset={8}
-                        className="text-dash-ink w-72 rounded-2xl border-white/10 bg-[#17181a] p-2 shadow-2xl shadow-black/50"
+                        className="dashboard-theme text-dash-ink border-dash-line bg-popover w-72 rounded-2xl p-2 shadow-2xl shadow-black/50"
                     >
                         <DropdownMenuLabel className="px-2 pt-1 pb-2">
                             <span className="text-dash-ink block text-xs font-semibold">Arti warna kalender</span>
@@ -271,7 +271,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                             </span>
                         </DropdownMenuLabel>
 
-                        <DropdownMenuSeparator className="bg-white/[0.07]" />
+                        <DropdownMenuSeparator className="bg-foreground/10" />
 
                         <div className="space-y-1 p-1">
                             {statusKey.map((item) => (

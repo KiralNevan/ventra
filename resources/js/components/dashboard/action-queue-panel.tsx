@@ -80,7 +80,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                             <Link
                                 key={`${action.kind}-${action.project}-${index}`}
                                 href={action.href}
-                                className="group flex items-start gap-3 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                className="group focus-visible:ring-dash-accent/70 flex items-start gap-3 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none"
                             >
                                 <span
                                     className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border transition-[transform,color] duration-200 group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transform-none ${toneByKind[action.kind]}`}
@@ -89,7 +89,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                                 </span>
 
                                 <span className="min-w-0 flex-1">
-                                    <span className="text-dash-ink block truncate text-[13px] font-semibold transition-colors group-hover:text-white">
+                                    <span className="text-dash-ink group-hover:text-dash-ink block truncate text-[13px] font-semibold transition-colors">
                                         {action.title}
                                     </span>
                                     <span className="text-dash-muted mt-0.5 block truncate text-xs">{action.project}</span>

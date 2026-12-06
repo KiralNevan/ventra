@@ -16,7 +16,7 @@
             rel="stylesheet"
         />
         <link rel="manifest" href="/manifest.webmanifest">
-        <meta name="theme-color" content="#0e0f10">
+        <meta name="theme-color" content="#f2efe7">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
