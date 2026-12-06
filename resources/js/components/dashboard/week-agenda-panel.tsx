@@ -79,8 +79,8 @@ export function WeekAgendaPanel({ events, today, onOpenCalendar }: { events: Cal
                             key={key}
                             className={
                                 isToday
-                                    ? 'border-dash-accent/25 bg-dash-accent/[0.045] rounded-2xl border p-3'
-                                    : 'rounded-2xl border border-white/[0.06] bg-white/[0.018] p-3'
+                                    ? 'border-dash-accent/25 bg-dash-accent/[0.045] hover:border-dash-accent/40 hover:bg-dash-accent/[0.065] rounded-2xl border p-3 transition-colors duration-200 motion-reduce:transition-none'
+                                    : 'rounded-2xl border border-white/[0.06] bg-white/[0.018] p-3 transition-colors duration-200 hover:border-white/[0.12] hover:bg-white/[0.035] motion-reduce:transition-none'
                             }
                         >
                             <p className="text-dash-muted text-[10px] font-medium">{formatWeekday(day)}</p>
@@ -96,10 +96,12 @@ export function WeekAgendaPanel({ events, today, onOpenCalendar }: { events: Cal
                                     <Link
                                         key={event.id}
                                         href={route('projects.show', { project: event.id })}
-                                        className="group flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.025] px-1.5 py-1 transition-colors hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                        className="group flex items-center gap-1.5 rounded-md border border-white/[0.06] bg-white/[0.025] px-1.5 py-1 transition-[transform,background-color,border-color] duration-200 hover:translate-x-0.5 hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none motion-reduce:transform-none"
                                         title={`${event.title} · ${event.client_name}`}
                                     >
-                                        <span className={`size-1.5 shrink-0 rounded-full ${eventDot(event)}`} />
+                                        <span
+                                            className={`size-1.5 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-125 motion-reduce:transform-none ${eventDot(event)}`}
+                                        />
                                         <span className="text-dash-muted group-hover:text-dash-ink truncate text-[9px] font-medium transition-colors">
                                             {event.title}
                                         </span>

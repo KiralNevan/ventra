@@ -176,7 +176,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
             </div>
 
             <div className="dash-scroll hidden flex-1 overflow-x-auto px-5 pb-4 md:block md:px-6">
-                <div className="flex h-full min-w-[520px] flex-col">
+                <div key={monthKey} className="dash-tab-panel flex h-full min-w-[520px] flex-col">
                     <div className="grid grid-cols-7 border-t border-l border-white/[0.055]">
                         {weekdays.map((weekday) => (
                             <div
@@ -199,7 +199,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                 <div
                                     key={key}
                                     className={cn(
-                                        'min-h-[88px] border-r border-b border-white/[0.055] p-2',
+                                        'min-h-[88px] border-r border-b border-white/[0.055] p-2 transition-colors duration-200 hover:bg-white/[0.025] motion-reduce:transition-none',
                                         !isCurrentMonth && 'bg-white/[0.015]',
                                         isToday && 'bg-dash-soft/[0.035]',
                                     )}
@@ -230,7 +230,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                                 title={`${event.title} — ${event.client_name} · ${event.status_label} · ${event.readiness}% rundown siap`}
                                                 aria-label={`${event.title}, ${event.client_name}, ${event.status_label}, ${event.readiness}% rundown siap`}
                                                 className={cn(
-                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-2 py-1 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-2 py-1 text-[10px] font-medium transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transform-none',
                                                     toneFor(event),
                                                 )}
                                             >

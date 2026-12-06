@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { CountUp } from './count-up';
 import { formatShortDate } from './format';
 import { AvatarStack, Panel, PanelHeading, PanelLegend } from './panel';
 import { type ReadinessProject } from './types';
@@ -47,12 +48,12 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                     <div className="flex items-end justify-between gap-4">
                         <p className="text-dash-muted text-xs">Rata-rata dari {projects.length} acara terdekat</p>
                         <span className="font-display text-dash-soft text-2xl leading-none font-bold tracking-[-0.04em] tabular-nums">
-                            {averageReadiness}%
+                            <CountUp value={averageReadiness} suffix="%" />
                         </span>
                     </div>
 
                     <div key={expanded ? 'expanded' : 'collapsed'} className="dash-tab-panel mt-4 flex flex-1 flex-col gap-4">
-                        {visibleProjects.map((project) => {
+                        {visibleProjects.map((project, index) => {
                             const donePercent = project.total > 0 ? (project.done / project.total) * 100 : 0;
                             const livePercent = project.total > 0 ? (project.in_progress / project.total) * 100 : 0;
                             const pendingPercent = project.total > 0 ? (project.pending / project.total) * 100 : 0;
@@ -76,8 +77,8 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                                 {project.total} sesi
                                             </p>
                                         </div>
-                                        <span className="font-display text-dash-soft shrink-0 text-xl leading-none font-bold tracking-[-0.03em] tabular-nums">
-                                            {project.readiness}%
+                                        <span className="font-display text-dash-soft group-hover:text-dash-accent shrink-0 text-xl leading-none font-bold tracking-[-0.03em] tabular-nums transition-colors">
+                                            <CountUp value={project.readiness} suffix="%" />
                                         </span>
                                     </div>
 
@@ -85,9 +86,24 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                         <div className="mt-2 h-1.5 rounded-full border border-dashed border-white/15" />
                                     ) : (
                                         <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-                                            {project.done > 0 && <span className="bg-dash-accent h-full" style={{ width: `${donePercent}%` }} />}
-                                            {project.in_progress > 0 && <span className="bg-dash-warn h-full" style={{ width: `${livePercent}%` }} />}
-                                            {project.pending > 0 && <span className="bg-dash-dim h-full" style={{ width: `${pendingPercent}%` }} />}
+                                            {project.done > 0 && (
+                                                <span
+                                                    className="dash-segment bg-dash-accent h-full"
+                                                    style={{ width: `${donePercent}%`, animationDelay: `${index * 60}ms` }}
+                                                />
+                                            )}
+                                            {project.in_progress > 0 && (
+                                                <span
+                                                    className="dash-segment bg-dash-warn h-full"
+                                                    style={{ width: `${livePercent}%`, animationDelay: `${index * 60 + 80}ms` }}
+                                                />
+                                            )}
+                                            {project.pending > 0 && (
+                                                <span
+                                                    className="dash-segment bg-dash-dim h-full"
+                                                    style={{ width: `${pendingPercent}%`, animationDelay: `${index * 60 + 160}ms` }}
+                                                />
+                                            )}
                                         </div>
                                     )}
 

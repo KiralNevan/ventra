@@ -54,7 +54,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
 
             <div className="mt-5">
                 <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-                    <div className="bg-dash-accent h-full rounded-full" style={{ width: `${payment.collection_rate}%` }} />
+                    <div className="dash-segment bg-dash-accent h-full rounded-full" style={{ width: `${payment.collection_rate}%` }} />
                 </div>
                 <div className="text-dash-muted mt-1.5 flex justify-between text-[10px]">
                     <span>{payment.collection_rate}% terkumpul</span>
@@ -73,7 +73,7 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                     role="img"
                     aria-label={`Arus pembayaran enam bulan: ${payment.trend.map((point) => `${point.label} ${compactCurrency(point.paid)} diterima`).join(', ')}`}
                 >
-                    {payment.trend.map((point) => {
+                    {payment.trend.map((point, index) => {
                         const bookedHeight = Math.max(2, (point.booked / maxValue) * 100);
                         const paidHeight = Math.max(2, (point.paid / maxValue) * 100);
 
@@ -81,13 +81,13 @@ export function PaymentPanel({ payment }: { payment: PaymentSummary | null }) {
                             <div key={point.label} className="flex h-full flex-1 flex-col justify-end gap-2">
                                 <div className="flex flex-1 items-end justify-center gap-1">
                                     <span
-                                        className="w-2 rounded-t-sm bg-white/15"
-                                        style={{ height: `${bookedHeight}%` }}
+                                        className="dash-bar-grow w-2 rounded-t-sm bg-white/15"
+                                        style={{ height: `${bookedHeight}%`, animationDelay: `${index * 55}ms` }}
                                         title={`${point.label}: nilai kontrak ${compactCurrency(point.booked)}`}
                                     />
                                     <span
-                                        className="bg-dash-accent w-2 rounded-t-sm"
-                                        style={{ height: `${paidHeight}%` }}
+                                        className="dash-bar-grow bg-dash-accent w-2 rounded-t-sm"
+                                        style={{ height: `${paidHeight}%`, animationDelay: `${index * 55 + 70}ms` }}
                                         title={`${point.label}: diterima ${compactCurrency(point.paid)}`}
                                     />
                                 </div>

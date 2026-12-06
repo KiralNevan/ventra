@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import { CountUp } from './count-up';
 import { formatDay, formatMonth, formatWeekday, formatYear } from './format';
 import { AvatarStack, Panel } from './panel';
 import { type CalendarEvent } from './types';
@@ -97,7 +98,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                             <p className="text-dash-muted text-xs font-medium">Kesiapan rundown</p>
                             <div className="flex items-baseline gap-2">
                                 <span className="font-display text-dash-soft text-4xl leading-none font-bold tracking-[-0.04em] tabular-nums">
-                                    {event.readiness}%
+                                    <CountUp value={event.readiness} suffix="%" />
                                 </span>
                                 <span className="text-dash-muted text-xs">{event.rundown_total} sesi</span>
                             </div>
@@ -107,9 +108,18 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                             <div className="mt-3 h-1.5 rounded-full border border-dashed border-white/15" />
                         ) : (
                             <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-                                {event.rundown_done > 0 && <span className="bg-dash-accent h-full" style={{ width: `${donePercent}%` }} />}
-                                {event.rundown_live > 0 && <span className="bg-dash-warn h-full" style={{ width: `${livePercent}%` }} />}
-                                {event.rundown_pending > 0 && <span className="bg-dash-dim h-full" style={{ width: `${pendingPercent}%` }} />}
+                                {event.rundown_done > 0 && (
+                                    <span className="dash-segment bg-dash-accent h-full" style={{ width: `${donePercent}%` }} />
+                                )}
+                                {event.rundown_live > 0 && (
+                                    <span className="dash-segment bg-dash-warn h-full" style={{ width: `${livePercent}%`, animationDelay: '80ms' }} />
+                                )}
+                                {event.rundown_pending > 0 && (
+                                    <span
+                                        className="dash-segment bg-dash-dim h-full"
+                                        style={{ width: `${pendingPercent}%`, animationDelay: '160ms' }}
+                                    />
+                                )}
                             </div>
                         )}
 
@@ -140,7 +150,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                             className="text-dash-ink focus-visible:ring-dash-accent/70 group inline-flex items-center gap-3 text-[13px] font-semibold transition-colors hover:text-white focus-visible:ring-2 focus-visible:outline-none"
                         >
                             Buka control room
-                            <ArrowUpRight className="text-dash-muted group-hover:text-dash-accent size-4 transition-colors" />
+                            <ArrowUpRight className="text-dash-muted group-hover:text-dash-accent size-4 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
                         </Link>
                     </div>
                 </div>
