@@ -1,4 +1,7 @@
+import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
+import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { formatShortDate } from './format';
 import { AvatarStack, Panel, PanelHeading, PanelLegend } from './panel';
 import { type ReadinessProject } from './types';
@@ -12,6 +15,8 @@ function dayLabel(days: number): string {
 }
 
 export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
+    const [expanded, setExpanded] = useState(false);
+    const visibleProjects = expanded ? projects : projects.slice(0, 3);
     const totalSessions = projects.reduce((total, project) => total + project.total, 0);
     const totalDone = projects.reduce((total, project) => total + project.done, 0);
     const totalLive = projects.reduce((total, project) => total + project.in_progress, 0);
@@ -46,8 +51,8 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                         </span>
                     </div>
 
-                    <div className="mt-4 flex flex-1 flex-col gap-4">
-                        {projects.map((project) => {
+                    <div key={expanded ? 'expanded' : 'collapsed'} className="dash-tab-panel mt-4 flex flex-1 flex-col gap-4">
+                        {visibleProjects.map((project) => {
                             const donePercent = project.total > 0 ? (project.done / project.total) * 100 : 0;
                             const livePercent = project.total > 0 ? (project.in_progress / project.total) * 100 : 0;
                             const pendingPercent = project.total > 0 ? (project.pending / project.total) * 100 : 0;
@@ -112,6 +117,18 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                             );
                         })}
                     </div>
+
+                    {projects.length > 3 && (
+                        <button
+                            type="button"
+                            onClick={() => setExpanded((current) => !current)}
+                            aria-expanded={expanded}
+                            className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 mt-4 inline-flex w-fit items-center gap-1.5 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            {expanded ? 'Ringkas daftar' : `Lihat semua ${projects.length} acara`}
+                            <ChevronDown className={cn('size-3.5 transition-transform', expanded && 'rotate-180')} />
+                        </button>
+                    )}
 
                     <PanelLegend
                         items={[

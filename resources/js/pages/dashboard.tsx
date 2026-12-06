@@ -1,5 +1,6 @@
 import { ActionQueuePanel } from '@/components/dashboard/action-queue-panel';
 import { CalendarPanel } from '@/components/dashboard/calendar-panel';
+import { DashboardTabs, type DashboardView } from '@/components/dashboard/dashboard-tabs';
 import { NextEventPanel } from '@/components/dashboard/next-event-panel';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
@@ -11,9 +12,9 @@ import {
     type PaymentSummary,
     type ReadinessProject,
 } from '@/components/dashboard/types';
+import { WeekAgendaPanel } from '@/components/dashboard/week-agenda-panel';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import DashboardLayout from '@/layouts/dashboard-layout';
-import { cn } from '@/lib/utils';
 import { type Organization } from '@/types';
 import { Head, Link } from '@inertiajs/react';
 import { CalendarDays, Check, ChevronDown, Layers3, Plus, UserRound } from 'lucide-react';
@@ -94,6 +95,7 @@ export default function Dashboard({
     calendarEvents: CalendarEvent[];
 }) {
     const [statusFilter, setStatusFilter] = useState('ALL');
+    const [activeView, setActiveView] = useState<DashboardView>('jadwal');
 
     const activeStatus = statusOptions.find((option) => option.value === statusFilter)?.label ?? 'Semua status';
 
@@ -125,7 +127,7 @@ export default function Dashboard({
                             Control Room
                         </h1>
                         <p className="text-dash-muted mt-3 max-w-xl text-xs leading-relaxed sm:text-sm">
-                            Acara terdekat, kesiapan rundown, dan pembayaran dalam satu pandangan.
+                            Ringkasan acara terdekat dan hal yang perlu dibereskan hari ini.
                         </p>
                     </div>
 
@@ -167,32 +169,37 @@ export default function Dashboard({
                     <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-4 xl:col-start-9 xl:row-start-1" style={{ animationDelay: '120ms' }}>
                         <ActionQueuePanel actions={actions} />
                     </div>
+                </div>
+
+                <div className="dash-rise mt-5" style={{ animationDelay: '170ms' }}>
+                    <DashboardTabs view={activeView} onChange={setActiveView} showFinance={canManage && payment !== null} />
 
                     <div
-                        className="dash-rise min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-7 xl:col-start-6 xl:row-span-2 xl:row-start-2"
-                        style={{ animationDelay: '170ms' }}
+                        key={activeView}
+                        id={`dashboard-panel-${activeView}`}
+                        role="tabpanel"
+                        aria-labelledby={`dashboard-tab-${activeView}`}
+                        className="dash-tab-panel mt-4"
                     >
-                        <CalendarPanel events={filteredCalendarEvents} today={today} />
-                    </div>
-
-                    <div
-                        className={cn(
-                            'dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1',
-                            canManage ? 'xl:row-start-2' : 'xl:row-span-2 xl:row-start-2',
+                        {activeView === 'jadwal' && (
+                            <div className="grid gap-4 xl:grid-cols-12">
+                                <div className="min-w-0 xl:col-span-7">
+                                    <WeekAgendaPanel events={filteredCalendarEvents} today={today} onOpenCalendar={() => setActiveView('kalender')} />
+                                </div>
+                                <div className="min-w-0 xl:col-span-5">
+                                    <ReadinessPanel projects={readiness} />
+                                </div>
+                            </div>
                         )}
-                        style={{ animationDelay: '220ms' }}
-                    >
-                        <ReadinessPanel projects={readiness} />
-                    </div>
 
-                    {canManage && payment && (
-                        <div
-                            className="dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1 xl:row-start-3"
-                            style={{ animationDelay: '270ms' }}
-                        >
-                            <PaymentPanel payment={payment} />
-                        </div>
-                    )}
+                        {activeView === 'kalender' && <CalendarPanel events={filteredCalendarEvents} today={today} />}
+
+                        {activeView === 'keuangan' && canManage && payment !== null && (
+                            <div className="mx-auto w-full max-w-4xl">
+                                <PaymentPanel payment={payment} />
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </DashboardLayout>

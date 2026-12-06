@@ -258,12 +258,29 @@
     }
 }
 
+@keyframes dash-tab-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .dash-rise {
     animation: dash-rise 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
+.dash-tab-panel {
+    animation: dash-tab-in 0.26s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .dash-rise {
+    .dash-rise,
+    .dash-tab-panel {
         animation: none;
     }
 }
