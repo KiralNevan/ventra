@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, MapPin } from '@phosphor-icons/react';
 import { CountUp } from './count-up';
 import { formatDay, formatMonth, formatWeekday, formatYear } from './format';
 import { AvatarStack, Panel } from './panel';
@@ -85,7 +85,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                                 <>
                                     <span className="text-white/20">/</span>
                                     <span className="inline-flex items-center gap-1">
-                                        <MapPin className="size-3 shrink-0" />
+                                        <MapPin size={12} weight="bold" className="shrink-0" />
                                         {venue}
                                     </span>
                                 </>
@@ -150,7 +150,11 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                             className="text-dash-ink focus-visible:ring-dash-accent/70 group inline-flex items-center gap-3 text-[13px] font-semibold transition-colors hover:text-white focus-visible:ring-2 focus-visible:outline-none"
                         >
                             Buka control room
-                            <ArrowUpRight className="text-dash-muted group-hover:text-dash-accent size-4 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                            <ArrowUpRight
+                                size={16}
+                                weight="bold"
+                                className="text-dash-muted group-hover:text-dash-accent transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                            />
                         </Link>
                     </div>
                 </div>

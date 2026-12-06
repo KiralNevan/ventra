@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import { addDays, formatDay, formatMonth, formatWeekday, parseDateOnly } from './format';
 import { Panel } from './panel';
 import { type CalendarEvent } from './types';
@@ -64,7 +64,7 @@ export function WeekAgendaPanel({ events, today, onOpenCalendar }: { events: Cal
                     className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex shrink-0 items-center gap-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     Buka kalender
-                    <ArrowUpRight className="size-3" />
+                    <ArrowUpRight size={12} weight="bold" />
                 </button>
             </div>
 

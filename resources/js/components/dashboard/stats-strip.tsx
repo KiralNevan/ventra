@@ -1,4 +1,4 @@
-import { CalendarDays, Gauge, ListChecks, UsersRound } from 'lucide-react';
+import { CalendarDots, Gauge, ListChecks, UsersThree } from '@phosphor-icons/react';
 import { CountUp } from './count-up';
 import { type DashboardStats, type ReadinessProject } from './types';
 
@@ -10,11 +10,13 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
 
     const items = [
         {
-            label: 'Acara aktif',
+            label: 'Acara',
             value: stats.active_projects,
             suffix: '',
-            hint: `${stats.upcoming_projects} acara mendatang`,
-            icon: CalendarDays,
+            hint: 'aktif',
+            secondaryValue: stats.upcoming_projects,
+            secondaryLabel: 'mendatang',
+            icon: CalendarDots,
         },
         {
             label: 'Sesi rundown',
@@ -28,7 +30,7 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
             value: stats.crew_members,
             suffix: '',
             hint: 'di acara yang sedang aktif',
-            icon: UsersRound,
+            icon: UsersThree,
         },
         {
             label: 'Rata-rata siap',
@@ -49,17 +51,35 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
                     <div className="flex items-center justify-between gap-3">
                         <p className="text-dash-muted text-[11px] font-medium">{item.label}</p>
                         <item.icon
-                            className="text-dash-muted group-hover:text-dash-ink size-4 shrink-0 transition-[transform,color] duration-200 group-hover:scale-110 motion-reduce:transform-none"
-                            strokeWidth={1.7}
+                            size={18}
+                            weight="duotone"
+                            className="text-dash-muted group-hover:text-dash-ink shrink-0 transition-[transform,color] duration-200 group-hover:scale-110 motion-reduce:transform-none"
                         />
                     </div>
 
-                    <div>
-                        <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
-                            <CountUp value={item.value} suffix={item.suffix} />
-                        </p>
-                        <p className="text-dash-muted mt-1.5 text-[10px]">{item.hint}</p>
-                    </div>
+                    {item.secondaryValue !== undefined ? (
+                        <div className="grid grid-cols-2 gap-3">
+                            <div>
+                                <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
+                                    <CountUp value={item.value} suffix={item.suffix} />
+                                </p>
+                                <p className="text-dash-muted mt-1.5 text-[10px]">{item.hint}</p>
+                            </div>
+                            <div>
+                                <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
+                                    <CountUp value={item.secondaryValue} />
+                                </p>
+                                <p className="text-dash-muted mt-1.5 text-[10px]">{item.secondaryLabel}</p>
+                            </div>
+                        </div>
+                    ) : (
+                        <div>
+                            <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
+                                <CountUp value={item.value} suffix={item.suffix} />
+                            </p>
+                            <p className="text-dash-muted mt-1.5 text-[10px]">{item.hint}</p>
+                        </div>
+                    )}
                 </section>
             ))}
         </div>

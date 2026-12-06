@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { AlertTriangle, ArrowUpRight, CheckCircle2, ListChecks, ReceiptText, UsersRound, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, CheckCircle, ListChecks, Receipt, UsersThree, Warning, type Icon } from '@phosphor-icons/react';
 import { compactCurrency } from './format';
 import { Panel } from './panel';
 import { type DashboardAction, type DashboardActionKind } from './types';
@@ -12,12 +12,12 @@ const toneByKind: Record<DashboardActionKind, string> = {
     crew_missing: 'border-dash-accent/25 bg-dash-accent/10 text-dash-accent',
 };
 
-const iconByKind: Record<DashboardActionKind, LucideIcon> = {
-    payment_overdue: AlertTriangle,
-    payment_pending: ReceiptText,
+const iconByKind: Record<DashboardActionKind, Icon> = {
+    payment_overdue: Warning,
+    payment_pending: Receipt,
     rundown_low: ListChecks,
     rundown_missing: ListChecks,
-    crew_missing: UsersRound,
+    crew_missing: UsersThree,
 };
 
 function actionValue(action: DashboardAction): string {
@@ -65,7 +65,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
 
             {actions.length === 0 ? (
                 <div className="flex flex-1 flex-col justify-center py-5">
-                    <CheckCircle2 className="text-dash-accent size-5" strokeWidth={1.8} />
+                    <CheckCircle size={20} weight="duotone" className="text-dash-accent" />
                     <p className="text-dash-ink mt-3 text-sm font-medium">Tidak ada yang urgent</p>
                     <p className="text-dash-muted mt-1 max-w-xs text-xs leading-relaxed">
                         Semua acara terdekat masih terpantau. Tetap cek kalender untuk perubahan tanggal.
@@ -85,7 +85,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                                 <span
                                     className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border transition-[transform,color] duration-200 group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transform-none ${toneByKind[action.kind]}`}
                                 >
-                                    <Icon className="size-4" strokeWidth={1.8} />
+                                    <Icon size={16} weight="duotone" />
                                 </span>
 
                                 <span className="min-w-0 flex-1">
@@ -112,7 +112,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                     className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     Semua acara
-                    <ArrowUpRight className="size-3" />
+                    <ArrowUpRight size={12} weight="bold" />
                 </Link>
             </div>
         </Panel>

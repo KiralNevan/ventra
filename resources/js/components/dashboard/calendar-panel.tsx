@@ -1,7 +1,7 @@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, Palette } from 'lucide-react';
+import { CaretLeft, CaretRight, Palette } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
 import { addDays, formatDay, formatMonth, parseDateOnly } from './format';
 import { Panel } from './panel';
@@ -116,7 +116,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                         className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
                         aria-label="Bulan sebelumnya"
                     >
-                        <ChevronLeft className="size-4" />
+                        <CaretLeft size={16} weight="bold" />
                     </button>
                     <span className="text-dash-ink min-w-32 text-center text-xs font-semibold">{monthLabel}</span>
                     <button
@@ -125,7 +125,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                         className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
                         aria-label="Bulan berikutnya"
                     >
-                        <ChevronRight className="size-4" />
+                        <CaretRight size={16} weight="bold" />
                     </button>
                     <button
                         type="button"
@@ -254,7 +254,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                             type="button"
                             className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
-                            <Palette className="size-3.5" />
+                            <Palette size={14} weight="bold" />
                             Arti warna
                         </button>
                     </DropdownMenuTrigger>

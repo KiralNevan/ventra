@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { ChevronDown } from 'lucide-react';
+import { CaretDown } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { CountUp } from './count-up';
 import { formatShortDate } from './format';
@@ -142,7 +142,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                             className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 mt-4 inline-flex w-fit items-center gap-1.5 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
                             {expanded ? 'Ringkas daftar' : `Lihat semua ${projects.length} acara`}
-                            <ChevronDown className={cn('size-3.5 transition-transform', expanded && 'rotate-180')} />
+                            <CaretDown size={14} weight="bold" className={cn('transition-transform', expanded && 'rotate-180')} />
                         </button>
                     )}
 
