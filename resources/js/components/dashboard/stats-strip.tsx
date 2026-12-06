@@ -10,12 +10,10 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
 
     const items = [
         {
-            label: 'Acara',
+            label: 'Acara aktif',
             value: stats.active_projects,
             suffix: '',
-            hint: 'aktif',
-            secondaryValue: stats.upcoming_projects,
-            secondaryLabel: 'mendatang',
+            hint: `${stats.upcoming_projects} mendatang`,
             icon: CalendarDots,
         },
         {
@@ -57,29 +55,12 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
                         />
                     </div>
 
-                    {item.secondaryValue !== undefined ? (
-                        <div className="grid grid-cols-2 gap-3">
-                            <div>
-                                <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
-                                    <CountUp value={item.value} suffix={item.suffix} />
-                                </p>
-                                <p className="text-dash-muted mt-1.5 text-[10px]">{item.hint}</p>
-                            </div>
-                            <div>
-                                <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
-                                    <CountUp value={item.secondaryValue} />
-                                </p>
-                                <p className="text-dash-muted mt-1.5 text-[10px]">{item.secondaryLabel}</p>
-                            </div>
-                        </div>
-                    ) : (
-                        <div>
-                            <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
-                                <CountUp value={item.value} suffix={item.suffix} />
-                            </p>
-                            <p className="text-dash-muted mt-1.5 text-[10px]">{item.hint}</p>
-                        </div>
-                    )}
+                    <div>
+                        <p className="font-display text-dash-ink text-2xl leading-none font-bold tracking-[-0.03em] tabular-nums">
+                            <CountUp value={item.value} suffix={item.suffix} />
+                        </p>
+                        <p className="text-dash-muted mt-1.5 text-[10px]">{item.hint}</p>
+                    </div>
                 </section>
             ))}
         </div>
