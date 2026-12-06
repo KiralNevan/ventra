@@ -65,5 +65,32 @@ class SecuritySimulationTest extends TestCase
         $this->actingAs($showDirector)
             ->get(route('members.index'))
             ->assertForbidden();
+
+        $this->actingAs($showDirector)
+            ->get(route('crew.index'))
+            ->assertForbidden();
+    }
+
+    public function test_crew_and_members_are_standalone_pages(): void
+    {
+        [$owner] = $this->userWithOrganization();
+
+        $this->actingAs($owner)
+            ->get(route('crew.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('crew/index'));
+
+        $this->actingAs($owner)
+            ->get(route('members.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('members/index'));
+
+        $this->actingAs($owner)
+            ->get('/settings/crew')
+            ->assertRedirect('/crew');
+
+        $this->actingAs($owner)
+            ->get('/settings/members')
+            ->assertRedirect('/members');
     }
 }

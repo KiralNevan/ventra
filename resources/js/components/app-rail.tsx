@@ -3,18 +3,7 @@ import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import {
-    BarChart3,
-    Database,
-    FolderKanban,
-    LayoutGrid,
-    LogOut,
-    MessageCircle,
-    Settings,
-    ShieldCheck,
-    WalletCards,
-    type LucideIcon,
-} from 'lucide-react';
+import { BarChart3, Database, FolderKanban, HardHat, LayoutGrid, MessageCircle, Settings, ShieldCheck, Users, type LucideIcon } from 'lucide-react';
 
 type RailItem = {
     label: string;
@@ -22,15 +11,7 @@ type RailItem = {
     icon: LucideIcon;
 };
 
-const settingsPaths = [
-    '/settings',
-    '/settings/profile',
-    '/settings/password',
-    '/settings/appearance',
-    '/settings/two-factor',
-    '/settings/members',
-    '/settings/crew',
-];
+const settingsPaths = ['/settings', '/settings/profile', '/settings/password', '/settings/appearance', '/settings/two-factor', '/settings/billing'];
 
 function isCurrent(url: string, href: string): boolean {
     if (href === '/dashboard') {
@@ -74,7 +55,8 @@ export function AppRail() {
         { label: 'Proyek', href: '/projects', icon: FolderKanban },
         ...(canManage
             ? [
-                  { label: 'Tagihan', href: '/settings/billing', icon: WalletCards },
+                  { label: 'Kru', href: '/crew', icon: HardHat },
+                  { label: 'Anggota', href: '/members', icon: Users },
                   { label: 'WA Outbox', href: '/settings/whatsapp', icon: MessageCircle },
                   { label: 'Analitik', href: '/settings/analytics', icon: BarChart3 },
                   { label: 'Audit', href: '/settings/audit', icon: ShieldCheck },
@@ -140,19 +122,6 @@ export function AppRail() {
                                 <Settings className="size-4" strokeWidth={1.8} />
                                 <span className="pointer-events-none absolute left-full z-50 ml-3 hidden rounded-lg border border-white/10 bg-[#17181a] px-2.5 py-1.5 text-[10px] font-medium whitespace-nowrap text-[#ece9e1] shadow-xl group-hover:block group-focus-visible:block">
                                     {settingsItem.label}
-                                </span>
-                            </Link>
-
-                            <Link
-                                href={route('logout')}
-                                method="post"
-                                as="button"
-                                aria-label="Keluar"
-                                className="group relative flex size-10 items-center justify-center rounded-full border border-white/[0.05] bg-white/[0.035] text-[#9b9a94] transition-colors hover:bg-[#2a2320] hover:text-[#d7b1a6] focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#101112] focus-visible:outline-none"
-                            >
-                                <LogOut className="size-4" strokeWidth={1.8} />
-                                <span className="pointer-events-none absolute left-full z-50 ml-3 hidden rounded-lg border border-white/10 bg-[#17181a] px-2.5 py-1.5 text-[10px] font-medium whitespace-nowrap text-[#ece9e1] shadow-xl group-hover:block group-focus-visible:block">
-                                    Keluar
                                 </span>
                             </Link>
                         </div>

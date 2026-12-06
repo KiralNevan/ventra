@@ -142,10 +142,10 @@ export default function ProjectShow({
                             Kembali
                         </Link>
                     </Button>
-                    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <div className="flex flex-col gap-4">
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-semibold tracking-tight">{project.title}</h1>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h1>
                                 <Badge variant={statusVariant(project.status)}>{project.status_label}</Badge>
                             </div>
                             <p className="text-muted-foreground mt-1 text-sm">
@@ -153,7 +153,7 @@ export default function ProjectShow({
                                 {project.event_date ? dateFormatter.format(new Date(project.event_date)) : 'Tanggal belum diisi'}
                             </p>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                             <Button asChild variant="outline">
                                 <Link href={route('projects.rundown.control', { project: project.id })}>
                                     <ListOrdered className="size-4" />

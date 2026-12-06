@@ -203,8 +203,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('invitations/{token}/accept', [InvitationController::class, 'accept'])
         ->name('invitations.accept');
 
-    Route::get('settings/members', [OrganizationMemberController::class, 'index'])
+    Route::get('members', [OrganizationMemberController::class, 'index'])
         ->name('members.index');
+
+    Route::get('crew', [CrewMemberController::class, 'index'])
+        ->name('crew.index');
+
+    Route::redirect('settings/members', '/members');
+    Route::redirect('settings/crew', '/crew');
 
     Route::get('settings/audit', [AuditLogController::class, 'index'])
         ->name('audit.index');
@@ -248,19 +254,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('settings/whatsapp/{message}/retry', [WhatsAppOutboxController::class, 'retry'])
         ->name('whatsapp.retry');
 
-    Route::post('settings/members/invite', [OrganizationMemberController::class, 'store'])
+    Route::post('members/invite', [OrganizationMemberController::class, 'store'])
         ->name('members.invite');
 
-    Route::delete('settings/members/invitations/{invitation}', [OrganizationMemberController::class, 'destroy'])
+    Route::delete('members/invitations/{invitation}', [OrganizationMemberController::class, 'destroy'])
         ->name('members.invitations.destroy');
 
-    Route::get('settings/crew', [CrewMemberController::class, 'index'])
-        ->name('crew.index');
-
-    Route::post('settings/crew', [CrewMemberController::class, 'store'])
+    Route::post('crew', [CrewMemberController::class, 'store'])
         ->name('crew.store');
 
-    Route::delete('settings/crew/{crewMember}', [CrewMemberController::class, 'destroy'])
+    Route::delete('crew/{crewMember}', [CrewMemberController::class, 'destroy'])
         ->name('crew.destroy');
 });
 

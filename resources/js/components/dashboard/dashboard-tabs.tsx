@@ -32,12 +32,12 @@ export function DashboardTabs({
         <div
             role="tablist"
             aria-label="Tampilan dashboard"
-            className="relative grid w-full max-w-sm rounded-full border border-white/10 bg-white/[0.025] p-1"
+            className="border-dash-line bg-foreground/[0.03] relative grid w-full max-w-sm rounded-full border p-1"
             style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
         >
             <span
                 aria-hidden="true"
-                className="absolute inset-y-1 left-1 rounded-full bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-transform duration-200 ease-out motion-reduce:transition-none"
+                className="bg-foreground/10 absolute inset-y-1 left-1 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-transform duration-200 ease-out motion-reduce:transition-none"
                 style={{
                     width: `calc((100% - 0.5rem) / ${items.length})`,
                     transform: `translateX(${activeIndex * 100}%)`,
@@ -69,7 +69,7 @@ export function DashboardTabs({
                             }
                         }}
                         className={cn(
-                            'relative z-10 flex h-9 items-center justify-center rounded-full px-3 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none',
+                            'focus-visible:ring-dash-accent/70 relative z-10 flex h-9 items-center justify-center rounded-full px-3 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
                             active ? 'text-dash-ink' : 'text-dash-muted hover:text-dash-ink',
                         )}
                     >

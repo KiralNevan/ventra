@@ -38,7 +38,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                     </p>
                     <Link
                         href={route('projects.create')}
-                        className="bg-dash-accent mt-4 inline-flex w-fit items-center rounded-full px-4 py-2 text-xs font-semibold text-[#0b0d0b] transition-colors hover:bg-[#d8d3c6]"
+                        className="bg-dash-accent text-dash-bg hover:bg-dash-accent/90 mt-4 inline-flex w-fit items-center rounded-full px-4 py-2 text-xs font-semibold transition-colors"
                     >
                         Buat acara
                     </Link>
@@ -62,7 +62,7 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                 <Link
                                     key={project.id}
                                     href={route('projects.show', { project: project.id })}
-                                    className="group block transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
+                                    className="group focus-visible:ring-dash-accent/70 block transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none"
                                 >
                                     <div className="flex items-baseline justify-between gap-3">
                                         <div className="min-w-0">
@@ -71,9 +71,9 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                             </p>
                                             <p className="text-dash-muted mt-0.5 text-xs">
                                                 {project.event_date ? formatShortDate(project.event_date) : 'Tanggal belum diisi'}
-                                                <span className="text-white/20"> / </span>
+                                                <span className="text-dash-muted/40"> / </span>
                                                 {dayLabel(project.days_until)}
-                                                <span className="text-white/20"> / </span>
+                                                <span className="text-dash-muted/40"> / </span>
                                                 {project.total} sesi
                                             </p>
                                         </div>
@@ -83,9 +83,9 @@ export function ReadinessPanel({ projects }: { projects: ReadinessProject[] }) {
                                     </div>
 
                                     {project.total === 0 ? (
-                                        <div className="mt-2 h-1.5 rounded-full border border-dashed border-white/15" />
+                                        <div className="border-dash-line mt-2 h-1.5 rounded-full border border-dashed" />
                                     ) : (
-                                        <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                                        <div className="bg-foreground/10 mt-2 flex h-1.5 overflow-hidden rounded-full">
                                             {project.done > 0 && (
                                                 <span
                                                     className="dash-segment bg-dash-accent h-full"

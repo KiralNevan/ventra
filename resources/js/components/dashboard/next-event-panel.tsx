@@ -29,7 +29,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                 {canManage && (
                     <Link
                         href={route('projects.create')}
-                        className="bg-dash-accent mt-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#0b0d0b] transition-colors hover:bg-[#d8d3c6]"
+                        className="bg-dash-accent text-dash-bg hover:bg-dash-accent/90 mt-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors"
                     >
                         Buat acara
                         <ArrowUpRight className="size-3.5" />
@@ -48,7 +48,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
     return (
         <Panel className="overflow-hidden p-0 md:p-0">
             <div className="grid flex-1 grid-cols-1 md:grid-cols-[190px_minmax(0,1fr)] lg:grid-cols-[210px_minmax(0,1fr)]">
-                <div className="flex flex-col bg-white/[0.018] p-5 md:p-6">
+                <div className="bg-foreground/[0.03] flex flex-col p-5 md:p-6">
                     <p className="text-dash-muted text-xs font-medium">Berikutnya</p>
 
                     <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
@@ -83,7 +83,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                             <span>{event.client_name}</span>
                             {venue && (
                                 <>
-                                    <span className="text-white/20">/</span>
+                                    <span className="text-dash-muted/40">/</span>
                                     <span className="inline-flex items-center gap-1">
                                         <MapPin size={12} weight="bold" className="shrink-0" />
                                         {venue}
@@ -105,9 +105,9 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                         </div>
 
                         {event.rundown_total === 0 ? (
-                            <div className="mt-3 h-1.5 rounded-full border border-dashed border-white/15" />
+                            <div className="border-dash-line mt-3 h-1.5 rounded-full border border-dashed" />
                         ) : (
-                            <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                            <div className="bg-foreground/10 mt-3 flex h-1.5 overflow-hidden rounded-full">
                                 {event.rundown_done > 0 && (
                                     <span className="dash-segment bg-dash-accent h-full" style={{ width: `${donePercent}%` }} />
                                 )}
@@ -147,7 +147,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
 
                         <Link
                             href={route('projects.show', { project: event.id })}
-                            className="text-dash-ink focus-visible:ring-dash-accent/70 group inline-flex items-center gap-3 text-[13px] font-semibold transition-colors hover:text-white focus-visible:ring-2 focus-visible:outline-none"
+                            className="text-dash-ink focus-visible:ring-dash-accent/70 group hover:text-dash-ink inline-flex items-center gap-3 text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
                             Buka control room
                             <ArrowUpRight

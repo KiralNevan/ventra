@@ -34,7 +34,7 @@ final class CrewMemberController extends Controller
             ])
             ->all();
 
-        return Inertia::render('settings/crew', [
+        return Inertia::render('crew/index', [
             'organization' => $organization->only(['id', 'name']),
             'members' => $members,
         ]);

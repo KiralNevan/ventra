@@ -47,7 +47,7 @@ final class OrganizationMemberController extends Controller
             ])
             ->all();
 
-        return Inertia::render('settings/members', [
+        return Inertia::render('members/index', [
             'organization' => $organization->only(['id', 'name', 'slug']),
             'members' => $members,
             'invitations' => $invitations,

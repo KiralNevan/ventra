@@ -44,7 +44,7 @@ export function DashboardStatsStrip({ stats, readiness }: { stats: DashboardStat
             {items.map((item) => (
                 <section
                     key={item.label}
-                    className="dash-panel group flex min-w-0 flex-col justify-between gap-4 p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-white/[0.14] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6"
+                    className="dash-panel group hover:border-foreground/20 flex min-w-0 flex-col justify-between gap-4 p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6"
                 >
                     <div className="flex items-center justify-between gap-3">
                         <p className="text-dash-muted text-[11px] font-medium">{item.label}</p>
