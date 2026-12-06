@@ -12,16 +12,6 @@ const sidebarNavItems: NavItem[] = [
         icon: null,
     },
     {
-        title: 'Anggota',
-        url: '/settings/members',
-        icon: null,
-    },
-    {
-        title: 'Kru',
-        url: '/settings/crew',
-        icon: null,
-    },
-    {
         title: 'Password',
         url: '/settings/password',
         icon: null,

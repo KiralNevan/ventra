@@ -7,11 +7,13 @@ import {
     BarChart3,
     Database,
     FolderKanban,
+    HardHat,
     LayoutGrid,
     LogOut,
     MessageCircle,
     Settings,
     ShieldCheck,
+    Users,
     WalletCards,
     type LucideIcon,
 } from 'lucide-react';
@@ -22,15 +24,7 @@ type RailItem = {
     icon: LucideIcon;
 };
 
-const settingsPaths = [
-    '/settings',
-    '/settings/profile',
-    '/settings/password',
-    '/settings/appearance',
-    '/settings/two-factor',
-    '/settings/members',
-    '/settings/crew',
-];
+const settingsPaths = ['/settings', '/settings/profile', '/settings/password', '/settings/appearance', '/settings/two-factor'];
 
 function isCurrent(url: string, href: string): boolean {
     if (href === '/dashboard') {
@@ -74,6 +68,8 @@ export function AppRail() {
         { label: 'Proyek', href: '/projects', icon: FolderKanban },
         ...(canManage
             ? [
+                  { label: 'Kru', href: '/crew', icon: HardHat },
+                  { label: 'Anggota', href: '/members', icon: Users },
                   { label: 'Tagihan', href: '/settings/billing', icon: WalletCards },
                   { label: 'WA Outbox', href: '/settings/whatsapp', icon: MessageCircle },
                   { label: 'Analitik', href: '/settings/analytics', icon: BarChart3 },
