@@ -218,6 +218,127 @@
         radial-gradient(760px 420px at 100% 0%, rgba(183, 163, 142, 0.07), transparent 70%), #0e0f10;
 }
 
+.app-shell {
+    --radius: 1.25rem;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
+
+.app-shell h1,
+.app-shell h2,
+.app-shell h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+}
+
+.app-shell .dash-card {
+    border-color: rgba(236, 233, 225, 0.09);
+    background: radial-gradient(120% 110% at 0% 0%, rgba(201, 196, 184, 0.045), transparent 46%), #17181a;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035),
+        0 24px 60px -42px rgba(0, 0, 0, 0.95);
+}
+
+.app-shell input,
+.app-shell textarea {
+    border-color: rgba(236, 233, 225, 0.12);
+    background-color: rgba(255, 255, 255, 0.035);
+}
+
+.app-shell input[type='file']::file-selector-button {
+    margin-right: 0.75rem;
+    cursor: pointer;
+    border: 1px solid rgba(236, 233, 225, 0.12);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 0.35rem 0.7rem;
+    color: #ece9e1;
+    font: inherit;
+}
+
+.app-shell .dash-card {
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* Keep existing semantic alerts readable inside the warm dark app shell. */
+.app-shell .bg-emerald-50 {
+    background-color: rgba(174, 184, 164, 0.1);
+}
+
+.app-shell .border-emerald-200 {
+    border-color: rgba(174, 184, 164, 0.24);
+}
+
+.app-shell .text-emerald-800,
+.app-shell .text-emerald-900 {
+    color: #cfd6c8;
+}
+
+.app-shell .text-emerald-700,
+.app-shell .text-green-600 {
+    color: #aeb8a4;
+}
+
+.app-shell .bg-amber-50 {
+    background-color: rgba(183, 163, 142, 0.1);
+}
+
+.app-shell .border-amber-200,
+.app-shell .border-amber-300 {
+    border-color: rgba(183, 163, 142, 0.26);
+}
+
+.app-shell .text-amber-700,
+.app-shell .text-amber-800,
+.app-shell .text-amber-900 {
+    color: #d6c5b3;
+}
+
+.app-shell .bg-red-50 {
+    background-color: rgba(168, 117, 106, 0.12);
+}
+
+.app-shell .border-red-100,
+.app-shell .border-red-200 {
+    border-color: rgba(168, 117, 106, 0.24);
+}
+
+.app-shell .text-red-600,
+.app-shell .text-red-800 {
+    color: #d8b2a9;
+}
+
+.app-shell .bg-sky-50 {
+    background-color: rgba(201, 196, 184, 0.08);
+}
+
+.app-shell .border-sky-200 {
+    border-color: rgba(201, 196, 184, 0.18);
+}
+
+.app-shell .text-sky-800 {
+    color: #d6d2c8;
+}
+
 .dash-panel {
     position: relative;
     border: 1px solid rgba(236, 233, 225, 0.09);
