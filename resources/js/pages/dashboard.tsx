@@ -1,5 +1,6 @@
 import { ActionQueuePanel } from '@/components/dashboard/action-queue-panel';
 import { CalendarPanel } from '@/components/dashboard/calendar-panel';
+import { DashboardTabs, type DashboardView } from '@/components/dashboard/dashboard-tabs';
 import { NextEventPanel } from '@/components/dashboard/next-event-panel';
 import { PaymentPanel } from '@/components/dashboard/payment-panel';
 import { ReadinessPanel } from '@/components/dashboard/readiness-panel';
@@ -11,12 +12,12 @@ import {
     type PaymentSummary,
     type ReadinessProject,
 } from '@/components/dashboard/types';
+import { WeekAgendaPanel } from '@/components/dashboard/week-agenda-panel';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import DashboardLayout from '@/layouts/dashboard-layout';
-import { cn } from '@/lib/utils';
 import { type Organization } from '@/types';
 import { Head, Link } from '@inertiajs/react';
-import { CalendarDays, Check, ChevronDown, Layers3, Plus, UserRound } from 'lucide-react';
+import { CalendarDots, CaretDown, Check, Plus, Stack, User, type Icon } from '@phosphor-icons/react';
 import { useState } from 'react';
 
 const statusOptions = [
@@ -34,7 +35,7 @@ function FilterMenu({
 }: {
     label: string;
     value: string;
-    icon: typeof CalendarDays;
+    icon: Icon;
     options: Array<{ value: string; label: string }>;
     onSelect: (value: string) => void;
 }) {
@@ -45,10 +46,10 @@ function FilterMenu({
                     type="button"
                     className="group text-dash-muted focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] pr-3 pl-4 text-xs font-medium transition-colors hover:border-white/20 hover:bg-white/[0.055] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                    <Icon className="size-3.5 opacity-70" />
+                    <Icon size={14} weight="bold" className="opacity-70" />
                     <span>{label}</span>
                     <span className="text-dash-ink font-semibold">{value}</span>
-                    <ChevronDown className="size-3.5 opacity-60 transition-transform group-data-[state=open]:rotate-180" />
+                    <CaretDown size={14} weight="bold" className="opacity-60 transition-transform group-data-[state=open]:rotate-180" />
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -62,7 +63,7 @@ function FilterMenu({
                         className="text-dash-muted focus:text-dash-ink flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2 text-xs focus:bg-white/[0.07]"
                     >
                         {option.label}
-                        {option.value === value && <Check className="text-dash-accent size-3.5" />}
+                        {option.value === value && <Check size={14} weight="bold" className="text-dash-accent" />}
                     </DropdownMenuItem>
                 ))}
             </DropdownMenuContent>
@@ -94,6 +95,7 @@ export default function Dashboard({
     calendarEvents: CalendarEvent[];
 }) {
     const [statusFilter, setStatusFilter] = useState('ALL');
+    const [activeView, setActiveView] = useState<DashboardView>('jadwal');
 
     const activeStatus = statusOptions.find((option) => option.value === statusFilter)?.label ?? 'Semua status';
 
@@ -115,30 +117,26 @@ export default function Dashboard({
                             <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[9px] font-semibold tracking-[0.14em]">
                                 {organization.plan_tier}
                             </span>
-                            <span className="text-white/20">/</span>
-                            <span>{stats.active_projects} aktif</span>
-                            <span className="text-white/20">/</span>
-                            <span>{stats.upcoming_projects} mendatang</span>
                         </div>
 
-                        <h1 className="font-display text-dash-ink mt-3 text-[2.9rem] leading-[0.88] font-extrabold tracking-[-0.04em] uppercase sm:text-6xl xl:text-[4.6rem]">
+                        <h1 className="font-display text-dash-ink mt-3 text-[2.25rem] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase sm:text-6xl xl:text-[4.6rem]">
                             Control Room
                         </h1>
                         <p className="text-dash-muted mt-3 max-w-xl text-xs leading-relaxed sm:text-sm">
-                            Acara terdekat, kesiapan rundown, dan pembayaran dalam satu pandangan.
+                            Ringkasan acara terdekat dan hal yang perlu dibereskan hari ini.
                         </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 xl:justify-end">
                         <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-xs font-medium">
-                            <CalendarDays className="size-3.5 opacity-70" />
+                            <CalendarDots size={14} weight="bold" className="opacity-70" />
                             <span>Tanggal</span>
                             <span className="text-dash-ink font-semibold">{todayLabel}</span>
                         </div>
-                        <FilterMenu label="Acara" value={activeStatus} icon={Layers3} options={statusOptions} onSelect={setStatusFilter} />
+                        <FilterMenu label="Acara" value={activeStatus} icon={Stack} options={statusOptions} onSelect={setStatusFilter} />
 
                         <div className="text-dash-muted inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-4 text-xs font-medium">
-                            <UserRound className="size-3.5 opacity-70" />
+                            <User size={14} weight="bold" className="opacity-70" />
                             <span>Peran</span>
                             <span className="text-dash-ink font-semibold">{roleLabel}</span>
                         </div>
@@ -148,7 +146,7 @@ export default function Dashboard({
                                 href={route('projects.create')}
                                 className="bg-dash-accent focus-visible:ring-dash-accent/70 focus-visible:ring-offset-dash-bg inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-bold text-[#0b0d0b] transition-colors hover:bg-[#bcc5b3] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                             >
-                                <Plus className="size-3.5" strokeWidth={2.6} />
+                                <Plus size={14} weight="bold" />
                                 Acara baru
                             </Link>
                         )}
@@ -167,32 +165,37 @@ export default function Dashboard({
                     <div className="dash-rise min-w-0 sm:col-span-2 xl:col-span-4 xl:col-start-9 xl:row-start-1" style={{ animationDelay: '120ms' }}>
                         <ActionQueuePanel actions={actions} />
                     </div>
+                </div>
+
+                <div className="dash-rise mt-5" style={{ animationDelay: '170ms' }}>
+                    <DashboardTabs view={activeView} onChange={setActiveView} showFinance={canManage && payment !== null} />
 
                     <div
-                        className="dash-rise min-h-[540px] min-w-0 sm:col-span-2 xl:col-span-7 xl:col-start-6 xl:row-span-2 xl:row-start-2"
-                        style={{ animationDelay: '170ms' }}
+                        key={activeView}
+                        id={`dashboard-panel-${activeView}`}
+                        role="tabpanel"
+                        aria-labelledby={`dashboard-tab-${activeView}`}
+                        className="dash-tab-panel mt-4"
                     >
-                        <CalendarPanel events={filteredCalendarEvents} today={today} />
-                    </div>
-
-                    <div
-                        className={cn(
-                            'dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1',
-                            canManage ? 'xl:row-start-2' : 'xl:row-span-2 xl:row-start-2',
+                        {activeView === 'jadwal' && (
+                            <div className="grid gap-4 xl:grid-cols-12">
+                                <div className="min-w-0 xl:col-span-7">
+                                    <WeekAgendaPanel events={filteredCalendarEvents} today={today} onOpenCalendar={() => setActiveView('kalender')} />
+                                </div>
+                                <div className="min-w-0 xl:col-span-5">
+                                    <ReadinessPanel projects={readiness} />
+                                </div>
+                            </div>
                         )}
-                        style={{ animationDelay: '220ms' }}
-                    >
-                        <ReadinessPanel projects={readiness} />
-                    </div>
 
-                    {canManage && payment && (
-                        <div
-                            className="dash-rise min-w-0 sm:col-span-2 xl:col-span-5 xl:col-start-1 xl:row-start-3"
-                            style={{ animationDelay: '270ms' }}
-                        >
-                            <PaymentPanel payment={payment} />
-                        </div>
-                    )}
+                        {activeView === 'kalender' && <CalendarPanel events={filteredCalendarEvents} today={today} />}
+
+                        {activeView === 'keuangan' && canManage && payment !== null && (
+                            <div className="mx-auto w-full max-w-4xl">
+                                <PaymentPanel payment={payment} />
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </DashboardLayout>

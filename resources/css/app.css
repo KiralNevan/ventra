@@ -9,7 +9,7 @@
 @theme {
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Nunito', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 
     --color-dash-bg: #0e0f10;
     --color-dash-panel: #17181a;
@@ -258,12 +258,53 @@
     }
 }
 
+@keyframes dash-tab-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .dash-rise {
     animation: dash-rise 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
+.dash-tab-panel {
+    animation: dash-tab-in 0.26s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes dash-segment {
+    from {
+        width: 0;
+        opacity: 0.35;
+    }
+}
+
+.dash-segment {
+    animation: dash-segment 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes dash-bar-grow {
+    from {
+        height: 0;
+        opacity: 0.35;
+    }
+}
+
+.dash-bar-grow {
+    animation: dash-bar-grow 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .dash-rise {
+    .dash-rise,
+    .dash-tab-panel,
+    .dash-segment,
+    .dash-bar-grow {
         animation: none;
     }
 }

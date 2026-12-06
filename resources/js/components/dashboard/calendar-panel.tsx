@@ -1,7 +1,7 @@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, Palette } from 'lucide-react';
+import { CaretLeft, CaretRight, Palette } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
 import { addDays, formatDay, formatMonth, parseDateOnly } from './format';
 import { Panel } from './panel';
@@ -116,7 +116,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                         className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
                         aria-label="Bulan sebelumnya"
                     >
-                        <ChevronLeft className="size-4" />
+                        <CaretLeft size={16} weight="bold" />
                     </button>
                     <span className="text-dash-ink min-w-32 text-center text-xs font-semibold">{monthLabel}</span>
                     <button
@@ -125,7 +125,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                         className="text-dash-muted hover:text-dash-ink flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
                         aria-label="Bulan berikutnya"
                     >
-                        <ChevronRight className="size-4" />
+                        <CaretRight size={16} weight="bold" />
                     </button>
                     <button
                         type="button"
@@ -176,7 +176,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
             </div>
 
             <div className="dash-scroll hidden flex-1 overflow-x-auto px-5 pb-4 md:block md:px-6">
-                <div className="flex h-full min-w-[520px] flex-col">
+                <div key={monthKey} className="dash-tab-panel flex h-full min-w-[520px] flex-col">
                     <div className="grid grid-cols-7 border-t border-l border-white/[0.055]">
                         {weekdays.map((weekday) => (
                             <div
@@ -199,7 +199,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                 <div
                                     key={key}
                                     className={cn(
-                                        'min-h-[88px] border-r border-b border-white/[0.055] p-2',
+                                        'min-h-[88px] border-r border-b border-white/[0.055] p-2 transition-colors duration-200 hover:bg-white/[0.025] motion-reduce:transition-none',
                                         !isCurrentMonth && 'bg-white/[0.015]',
                                         isToday && 'bg-dash-soft/[0.035]',
                                     )}
@@ -230,7 +230,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                                                 title={`${event.title} — ${event.client_name} · ${event.status_label} · ${event.readiness}% rundown siap`}
                                                 aria-label={`${event.title}, ${event.client_name}, ${event.status_label}, ${event.readiness}% rundown siap`}
                                                 className={cn(
-                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-2 py-1 text-[10px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                                                    'focus-visible:ring-dash-accent/70 block truncate rounded-md border px-2 py-1 text-[10px] font-medium transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transform-none',
                                                     toneFor(event),
                                                 )}
                                             >
@@ -254,7 +254,7 @@ export function CalendarPanel({ events, today }: { events: CalendarEvent[]; toda
                             type="button"
                             className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
-                            <Palette className="size-3.5" />
+                            <Palette size={14} weight="bold" />
                             Arti warna
                         </button>
                     </DropdownMenuTrigger>

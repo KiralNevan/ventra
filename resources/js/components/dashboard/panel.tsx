@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from '@phosphor-icons/react';
 
 export function Panel({ className, children, ...props }: React.ComponentProps<'section'>) {
     return (
@@ -33,7 +33,7 @@ export function PanelHeading({
                     className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex shrink-0 items-center gap-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     {actionLabel}
-                    <ArrowUpRight className="size-3" />
+                    <ArrowUpRight size={12} weight="bold" />
                 </Link>
             )}
         </div>

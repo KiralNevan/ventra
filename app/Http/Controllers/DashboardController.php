@@ -279,18 +279,23 @@ final class DashboardController extends Controller
     {
         $total = $project->rundownItems->count();
         $done = $project->rundownItems->where('item_status', 'DONE')->count();
+        $inProgress = $project->rundownItems->where('item_status', 'IN_PROGRESS')->count();
 
         return [
             'id' => $project->id,
             'title' => $project->title,
             'client_name' => $project->client_name,
             'venue' => $project->venue,
+            'description' => $project->description !== null ? Str::limit($project->description, 140) : null,
             'event_date' => $project->event_date?->toDateString(),
             'status' => $project->status->value,
             'status_label' => $project->status->label(),
             'days_until' => $project->event_date !== null ? (int) $today->diffInDays($project->event_date, false) : 0,
             'readiness' => $total > 0 ? (int) round($done / $total * 100) : 0,
             'rundown_total' => $total,
+            'rundown_done' => $done,
+            'rundown_live' => $inProgress,
+            'rundown_pending' => max(0, $total - $done - $inProgress),
             'crew_count' => $project->crewAssignments->count(),
             'crew_initials' => $project->crewAssignments
                 ->take(3)

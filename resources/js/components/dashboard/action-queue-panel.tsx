@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { AlertTriangle, ArrowUpRight, CheckCircle2, ListChecks, ReceiptText, UsersRound, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, CheckCircle, ListChecks, Receipt, UsersThree, Warning, type Icon } from '@phosphor-icons/react';
 import { compactCurrency } from './format';
 import { Panel } from './panel';
 import { type DashboardAction, type DashboardActionKind } from './types';
@@ -12,32 +12,45 @@ const toneByKind: Record<DashboardActionKind, string> = {
     crew_missing: 'border-dash-accent/25 bg-dash-accent/10 text-dash-accent',
 };
 
-const iconByKind: Record<DashboardActionKind, LucideIcon> = {
-    payment_overdue: AlertTriangle,
-    payment_pending: ReceiptText,
+const iconByKind: Record<DashboardActionKind, Icon> = {
+    payment_overdue: Warning,
+    payment_pending: Receipt,
     rundown_low: ListChecks,
     rundown_missing: ListChecks,
-    crew_missing: UsersRound,
+    crew_missing: UsersThree,
 };
 
-function actionDetail(action: DashboardAction): string {
+function actionValue(action: DashboardAction): string {
     switch (action.kind) {
         case 'payment_overdue':
-            return `${compactCurrency(action.amount ?? 0)} · ${action.days ?? 0} hari`;
         case 'payment_pending':
-            return `${compactCurrency(action.amount ?? 0)} menunggu`;
+            return compactCurrency(action.amount ?? 0);
         case 'rundown_low':
-            return `${action.readiness ?? 0}% · H-${action.days ?? 0}`;
+            return `${action.readiness ?? 0}%`;
         case 'rundown_missing':
-            return `Belum ada sesi · H-${action.days ?? 0}`;
         case 'crew_missing':
+            return 'Belum ada';
+    }
+}
+
+function actionContext(action: DashboardAction): string {
+    switch (action.kind) {
+        case 'payment_overdue':
+            return `${action.days ?? 0} hari lewat`;
+        case 'payment_pending':
+            return 'menunggu';
+        case 'rundown_low':
             return `H-${action.days ?? 0}`;
+        case 'rundown_missing':
+            return `rundown · H-${action.days ?? 0}`;
+        case 'crew_missing':
+            return `kru · H-${action.days ?? 0}`;
     }
 }
 
 export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
     return (
-        <Panel>
+        <Panel className="max-h-[320px] overflow-hidden">
             <div className="mb-5 flex items-start justify-between gap-3">
                 <div>
                     <h2 className="text-dash-muted text-xs font-medium">Perlu tindakan</h2>
@@ -52,14 +65,14 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
 
             {actions.length === 0 ? (
                 <div className="flex flex-1 flex-col justify-center py-5">
-                    <CheckCircle2 className="text-dash-accent size-5" strokeWidth={1.8} />
+                    <CheckCircle size={20} weight="duotone" className="text-dash-accent" />
                     <p className="text-dash-ink mt-3 text-sm font-medium">Tidak ada yang urgent</p>
                     <p className="text-dash-muted mt-1 max-w-xs text-xs leading-relaxed">
                         Semua acara terdekat masih terpantau. Tetap cek kalender untuk perubahan tanggal.
                     </p>
                 </div>
             ) : (
-                <div className="flex flex-1 flex-col gap-4">
+                <div className="dash-scroll -mr-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1">
                     {actions.map((action, index) => {
                         const Icon = iconByKind[action.kind];
 
@@ -70,17 +83,22 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                                 className="group flex items-start gap-3 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:outline-none"
                             >
                                 <span
-                                    className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border ${toneByKind[action.kind]}`}
+                                    className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border transition-[transform,color] duration-200 group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transform-none ${toneByKind[action.kind]}`}
                                 >
-                                    <Icon className="size-3.5" strokeWidth={1.8} />
+                                    <Icon size={16} weight="duotone" />
                                 </span>
 
                                 <span className="min-w-0 flex-1">
-                                    <span className="text-dash-ink block truncate text-xs font-semibold">{action.title}</span>
-                                    <span className="text-dash-muted mt-0.5 block truncate text-[11px]">{action.project}</span>
+                                    <span className="text-dash-ink block truncate text-[13px] font-semibold transition-colors group-hover:text-white">
+                                        {action.title}
+                                    </span>
+                                    <span className="text-dash-muted mt-0.5 block truncate text-xs">{action.project}</span>
                                 </span>
 
-                                <span className="text-dash-muted shrink-0 pt-0.5 text-right text-[11px] tabular-nums">{actionDetail(action)}</span>
+                                <span className="shrink-0 text-right tabular-nums">
+                                    <span className="text-dash-ink block text-[13px] font-semibold">{actionValue(action)}</span>
+                                    <span className="text-dash-muted mt-0.5 block text-xs">{actionContext(action)}</span>
+                                </span>
                             </Link>
                         );
                     })}
@@ -94,7 +112,7 @@ export function ActionQueuePanel({ actions }: { actions: DashboardAction[] }) {
                     className="text-dash-muted hover:text-dash-ink focus-visible:ring-dash-accent/70 inline-flex items-center gap-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                     Semua acara
-                    <ArrowUpRight className="size-3" />
+                    <ArrowUpRight size={12} weight="bold" />
                 </Link>
             </div>
         </Panel>
