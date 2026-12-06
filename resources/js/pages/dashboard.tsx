@@ -121,7 +121,7 @@ export default function Dashboard({
                             <span>{stats.upcoming_projects} mendatang</span>
                         </div>
 
-                        <h1 className="font-display text-dash-ink mt-3 text-[2.9rem] leading-[0.88] font-extrabold tracking-[-0.04em] uppercase sm:text-6xl xl:text-[4.6rem]">
+                        <h1 className="font-display text-dash-ink mt-3 text-[2.25rem] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase sm:text-6xl xl:text-[4.6rem]">
                             Control Room
                         </h1>
                         <p className="text-dash-muted mt-3 max-w-xl text-xs leading-relaxed sm:text-sm">

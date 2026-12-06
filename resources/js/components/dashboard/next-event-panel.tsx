@@ -44,7 +44,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
     return (
         <Panel className="overflow-hidden p-0 md:p-0">
             <div className="grid flex-1 grid-cols-1 md:grid-cols-[176px_minmax(0,1fr)] lg:grid-cols-[200px_minmax(0,1fr)_236px]">
-                <div className="flex flex-col justify-between border-b border-white/[0.07] p-5 md:border-r md:border-b-0 lg:p-6">
+                <div className="flex flex-col border-b border-white/[0.07] p-5 md:border-r md:border-b-0 lg:p-6">
                     <div className="flex items-start justify-between gap-3">
                         <p className="text-dash-muted text-xs font-medium">Berikutnya</p>
                         <span className="border-dash-accent/20 bg-dash-accent/10 text-dash-accent rounded-full border px-2 py-0.5 text-[11px] font-semibold">
@@ -52,7 +52,7 @@ export function NextEventPanel({ event, canManage }: { event: CalendarEvent | nu
                         </span>
                     </div>
 
-                    <div className="mt-8 lg:mt-10">
+                    <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
                         <span className="font-display text-dash-soft block text-[4.8rem] leading-[0.78] font-extrabold tracking-[-0.06em] tabular-nums">
                             {formatDay(event.event_date)}
                         </span>
