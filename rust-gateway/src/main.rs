@@ -81,7 +81,8 @@ async fn main() -> anyhow::Result<()> {
         )
         .init();
 
-    let secret = env::var("REALTIME_SECRET").unwrap_or_else(|_| "dev-realtime-secret".to_string());
+    let secret = env::var("REALTIME_SECRET")
+        .expect("REALTIME_SECRET wajib di-set; jangan memakai secret default");
     let bind = env::var("REALTIME_BIND").unwrap_or_else(|_| "0.0.0.0:8081".to_string());
     let redis_url = env::var("REDIS_URL").ok().filter(|value| !value.trim().is_empty());
     let cors_origin = env::var("REALTIME_CORS_ORIGIN")

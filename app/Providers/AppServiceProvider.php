@@ -29,6 +29,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production')) {
+            if (config('app.debug')) {
+                throw new \RuntimeException('APP_DEBUG harus false di production.');
+            }
+
+            if (! config('session.secure')) {
+                throw new \RuntimeException('SESSION_SECURE_COOKIE harus true di production.');
+            }
+        }
+
         Event::listen(PaymentSucceeded::class, ApplyChangeRequestPayment::class);
         Event::listen(PaymentSucceeded::class, ActivateBillingPlan::class);
 

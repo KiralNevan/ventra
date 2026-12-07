@@ -31,11 +31,13 @@ final class BillingController extends Controller
             ->where('organization_id', $organization->id)
             ->with('payments')
             ->latest()
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         $projects = EventProject::query()
             ->whereIn('status', ['DRAFT', 'ACTIVE'])
             ->orderBy('event_date')
+            ->take(100)
             ->get(['id', 'title', 'status', 'event_date'])
             ->map(fn (EventProject $project): array => [
                 'id' => $project->id,
@@ -46,7 +48,7 @@ final class BillingController extends Controller
             ->values();
 
         $projectTitles = EventProject::query()
-            ->whereIn('id', $invoices->pluck('project_id')->filter()->unique()->values())
+            ->whereIn('id', $invoices->getCollection()->pluck('project_id')->filter()->unique()->values())
             ->pluck('title', 'id');
 
         return Inertia::render('settings/billing', [
@@ -63,7 +65,7 @@ final class BillingController extends Controller
                 ])
                 ->values()
                 ->all(),
-            'invoices' => $invoices->map(fn (BillingInvoice $invoice): array => [
+            'invoices' => $invoices->through(fn (BillingInvoice $invoice): array => [
                 'id' => $invoice->id,
                 'number' => $invoice->number,
                 'type' => $invoice->type,
@@ -78,7 +80,7 @@ final class BillingController extends Controller
                 'can_mark_paid' => $invoice->status === BillingInvoiceStatus::OPEN,
                 'payment_url' => $this->latestPaymentUrl($invoice),
                 'payment_instructions' => $this->latestPaymentInstructions($invoice),
-            ])->values(),
+            ]),
             'projects' => $projects,
             'selected_project_id' => $request->string('project')->toString(),
             'manual_instructions' => (string) config('plans.manual_instructions'),
@@ -155,6 +157,12 @@ final class BillingController extends Controller
         return to_route('billing.index')
             ->with('success', 'Invoice '.$invoice->number.' dibuat.')
             ->with('billing_instructions', $this->latestPaymentInstructions($invoice));
+    }
+
+    public function finish(): RedirectResponse
+    {
+        return to_route('billing.index')
+            ->with('success', 'Pembayaran selesai. Status invoice diperbarui setelah notifikasi Midtrans diterima.');
     }
 
     public function markPaid(Request $request, BillingInvoice $invoice, PaymentService $payments): RedirectResponse

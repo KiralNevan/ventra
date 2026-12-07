@@ -51,15 +51,28 @@ final class BriefService
         }
 
         DB::transaction(function () use ($brief, $content, $userId): void {
-            $brief->forceFill([
+            // Kunci baris brief agar dua update paralel tidak memakai nomor
+            // versi yang sama dan melanggar unique (brief_id, version).
+            $locked = BriefDocument::query()
+                ->whereKey($brief->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($locked->isLocked()) {
+                throw ValidationException::withMessages([
+                    'content' => 'Brief sudah dikunci. Gunakan change request untuk perubahan.',
+                ]);
+            }
+
+            $locked->forceFill([
                 'content' => $content,
                 'updated_by' => $userId,
             ])->save();
 
-            $brief->increment('version');
+            $locked->increment('version');
 
-            $brief->versions()->create([
-                'version' => $brief->version,
+            $locked->versions()->create([
+                'version' => $locked->version,
                 'content' => $content,
                 'created_by' => $userId,
             ]);
@@ -77,17 +90,26 @@ final class BriefService
         }
 
         DB::transaction(function () use ($brief, $userId): void {
-            $brief->forceFill([
+            $locked = BriefDocument::query()
+                ->whereKey($brief->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($locked->isLocked()) {
+                return;
+            }
+
+            $locked->forceFill([
                 'status' => BriefStatus::LOCKED,
                 'locked_at' => now(),
                 'updated_by' => $userId,
             ])->save();
 
-            $brief->increment('version');
+            $locked->increment('version');
 
-            $brief->versions()->create([
-                'version' => $brief->version,
-                'content' => $brief->content,
+            $locked->versions()->create([
+                'version' => $locked->version,
+                'content' => $locked->content,
                 'locked_at' => now(),
                 'created_by' => $userId,
             ]);
@@ -143,6 +165,12 @@ final class BriefService
     {
         if ($changeRequest->status === ChangeRequestStatus::APPLIED) {
             return $changeRequest;
+        }
+
+        if ($changeRequest->status === ChangeRequestStatus::REJECTED) {
+            throw ValidationException::withMessages([
+                'status' => 'Change request sudah ditolak dan tidak bisa disetujui lagi.',
+            ]);
         }
 
         DB::transaction(function () use ($changeRequest, $party): void {

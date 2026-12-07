@@ -120,9 +120,15 @@ final class ClientPortalController extends Controller
         return to_route('portal.show', ['token' => $token]);
     }
 
-    public function lockBrief(string $token, MagicLinkService $links, BriefService $briefs): RedirectResponse
-    {
+    public function lockBrief(
+        Request $request,
+        string $token,
+        MagicLinkService $links,
+        BriefService $briefs,
+    ): RedirectResponse {
         $project = $this->findProject($token, $links);
+        $this->ensureUnlocked($request, $project);
+
         $briefs->lock($project);
 
         return back()->with('success', 'Brief berhasil dikunci.');
@@ -135,6 +141,7 @@ final class ClientPortalController extends Controller
         BriefService $briefs,
     ): RedirectResponse {
         $project = $this->findProject($token, $links);
+        $this->ensureUnlocked($request, $project);
 
         $data = $request->validate([
             'description' => ['required', 'string', 'max:5000'],
@@ -151,12 +158,14 @@ final class ClientPortalController extends Controller
     }
 
     public function approveChangeRequest(
+        Request $request,
         string $token,
         ChangeRequest $changeRequest,
         MagicLinkService $links,
         BriefService $briefs,
     ): RedirectResponse {
         $project = $this->findProject($token, $links);
+        $this->ensureUnlocked($request, $project);
 
         abort_unless($changeRequest->project_id === $project->id, 404);
 
@@ -171,6 +180,7 @@ final class ClientPortalController extends Controller
         MagicLinkService $links,
     ): RedirectResponse {
         $project = $this->findProject($token, $links);
+        $this->ensureUnlocked($request, $project);
 
         $project->forceFill([
             'contract_accepted_at' => $project->contract_accepted_at ?? now(),
@@ -188,6 +198,7 @@ final class ClientPortalController extends Controller
         PaymentTermService $terms,
     ): RedirectResponse {
         $project = $this->findProject($token, $links);
+        $this->ensureUnlocked($request, $project);
 
         abort_unless($term->project_id === $project->id, 404);
 
@@ -198,6 +209,23 @@ final class ClientPortalController extends Controller
         $terms->attachProof($term, $request->file('file'));
 
         return back()->with('success', 'Bukti transfer diunggah. Menunggu verifikasi EO.');
+    }
+
+    /**
+     * Portal yang memakai PIN hanya boleh mengubah data setelah sesi
+     * di-unlock. Tanpa guard ini, PIN hanya menyembunyikan tampilan.
+     */
+    private function ensureUnlocked(Request $request, EventProject $project): void
+    {
+        if (! $project->hasPortalPin()) {
+            return;
+        }
+
+        abort_unless(
+            $request->session()->get($this->sessionKey($project)) === true,
+            403,
+            'Portal terkunci. Masukkan PIN terlebih dahulu.',
+        );
     }
 
     private function findProject(string $token, MagicLinkService $links): EventProject

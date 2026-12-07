@@ -80,6 +80,21 @@ class PaymentFlowTest extends TestCase
         Queue::assertPushed(SendPaymentReceipt::class, 1);
     }
 
+    public function test_expired_pending_transaction_is_replaced_instead_of_duplicated(): void
+    {
+        $invoice = $this->invoice();
+        $service = app(PaymentService::class);
+
+        $first = $service->createPayment($invoice, GatewayName::MANUAL);
+        $first->forceFill(['expires_at' => now()->subMinute()])->save();
+
+        $second = $service->createPayment($invoice, GatewayName::MANUAL);
+
+        $this->assertNotSame($first->id, $second->id);
+        $this->assertSame(PaymentStatus::EXPIRED, $first->fresh()->status);
+        $this->assertSame(PaymentStatus::PENDING, $second->status);
+    }
+
     public function test_midtrans_settlement_is_idempotent(): void
     {
         config()->set('payments.midtrans.server_key', 'SB-Mid-server-test');

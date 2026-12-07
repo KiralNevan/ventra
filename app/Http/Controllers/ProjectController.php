@@ -12,6 +12,7 @@ use App\Models\CrewMember;
 use App\Models\EventProject;
 use App\Models\ExpenseItem;
 use App\Models\File;
+use App\Models\Organization;
 use App\Models\PaymentTerm;
 use App\Models\RundownItem;
 use App\Services\CurrentOrganization;
@@ -22,6 +23,7 @@ use App\Services\ProjectFileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -274,7 +276,25 @@ final class ProjectController extends Controller
         if ($nextStatus === ProjectStatus::ACTIVE && $project->status !== ProjectStatus::ACTIVE) {
             $plans = app(PlanService::class);
 
-            if (! $plans->canActivateProject($organization, $project)) {
+            // Baca kuota dan tulis status di dalam satu transaksi dengan lock
+            // pada baris organisasi, agar dua aktivasi paralel tidak sama-sama
+            // lolos pengecekan kuota.
+            $activated = DB::transaction(function () use ($organization, $project, $plans): bool {
+                Organization::query()
+                    ->whereKey($organization->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if (! $plans->canActivateProject($organization->refresh(), $project)) {
+                    return false;
+                }
+
+                $project->forceFill(['status' => ProjectStatus::ACTIVE])->save();
+
+                return true;
+            });
+
+            if (! $activated) {
                 return back()
                     ->with('error', 'Kuota proyek aktif paket Starter sudah habis. Aktifkan acara ini dengan Pay-Per-Event atau upgrade ke Pro.')
                     ->with('upgrade_url', route('billing.index', ['project' => $project->id]));

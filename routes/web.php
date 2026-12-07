@@ -237,9 +237,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('billing.index');
 
     Route::post('settings/billing/checkout', [BillingController::class, 'checkout'])
+        ->middleware('throttle:10,1')
         ->name('billing.checkout');
 
+    Route::get('payments/finish', [BillingController::class, 'finish'])
+        ->name('payments.finish');
+
     Route::post('settings/billing/invoices/{invoice}/mark-paid', [BillingController::class, 'markPaid'])
+        ->middleware('throttle:10,1')
         ->name('billing.invoices.mark-paid');
 
     Route::get('settings/billing/invoices/{invoice}/pdf', [BillingController::class, 'pdf'])
@@ -249,9 +254,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('whatsapp.index');
 
     Route::post('settings/whatsapp', [WhatsAppOutboxController::class, 'store'])
+        ->middleware('throttle:20,1')
         ->name('whatsapp.store');
 
     Route::post('settings/whatsapp/{message}/retry', [WhatsAppOutboxController::class, 'retry'])
+        ->middleware('throttle:20,1')
         ->name('whatsapp.retry');
 
     Route::post('members/invite', [OrganizationMemberController::class, 'store'])
