@@ -38,7 +38,7 @@ export default function Welcome() {
             <a
                 href="#landing-info"
                 className={cn(
-                    'dashboard-theme border-dash-line text-dash-ink hover:bg-dash-panel-2 dark:bg-dash-panel fixed right-5 bottom-5 z-50 hidden items-center gap-2 rounded-full border bg-white px-4 py-2 text-xs font-medium shadow-xl backdrop-blur transition-opacity md:inline-flex',
+                    'dashboard-theme landing-info border-dash-line text-dash-ink hover:bg-dash-panel-2 dark:bg-dash-panel fixed right-5 bottom-5 z-50 hidden items-center gap-2 rounded-[9px] border bg-white px-4 py-2 text-xs font-medium shadow-xl backdrop-blur transition-opacity md:inline-flex',
                     !showInfoLink && 'pointer-events-none opacity-0',
                 )}
             >
@@ -46,7 +46,7 @@ export default function Welcome() {
                 <ArrowDown className="size-3.5" />
             </a>
 
-            <div className="dashboard-theme app-shell text-dash-ink dark:bg-dash-bg min-h-screen bg-[#fbfbfa] md:hidden">
+            <div className="dashboard-theme app-shell landing-info text-dash-ink dark:bg-dash-bg min-h-screen bg-[#fbfbfa] md:hidden">
                 <header className="border-dash-line border-b">
                     <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
                         <Link href="/" className="flex items-center">
@@ -76,7 +76,7 @@ export default function Welcome() {
                     <section className="mx-auto max-w-6xl px-4 py-14">
                         <div className="max-w-3xl">
                             <p className="text-dash-muted mb-3 text-sm font-medium tracking-wide uppercase">Event & Crew Operating System</p>
-                            <h1 className="text-dash-ink text-4xl font-semibold tracking-tight">Rundown acara yang tidak pernah kacau.</h1>
+                            <h1 className="li-serif text-dash-ink text-4xl leading-[0.98]">Rundown acara yang tidak pernah kacau.</h1>
                             <p className="text-dash-muted mt-5 max-w-2xl text-lg">
                                 Ravlo menyatukan brief, termin, kru, dan live rundown untuk EO/WO Indonesia. Satu klik geser jadwal, semua vendor
                                 langsung tahu.

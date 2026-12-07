@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button';
 import { Link } from '@inertiajs/react';
 import { ArrowRight, CalendarClock, Check, CheckCircle2, ChevronDown, LockKeyhole, MessageCircle, QrCode, Users, Wallet } from 'lucide-react';
 
@@ -115,6 +114,11 @@ const plans = [
     },
 ];
 
+const primaryCta =
+    'bg-dash-accent text-dash-bg hover:bg-dash-accent/90 inline-flex h-[52px] items-center gap-2 rounded-[9px] px-6 text-sm font-medium transition-colors';
+const secondaryCta =
+    'border-dash-line text-dash-ink hover:bg-dash-panel-2 inline-flex h-[52px] items-center rounded-[9px] border px-6 text-sm font-medium transition-colors';
+
 export function LandingInfo({
     ctaHref,
     ctaLabel,
@@ -127,57 +131,61 @@ export function LandingInfo({
     secondaryLabel: string;
 }) {
     return (
-        <div id="landing-info" className="text-dash-ink">
-            <section id="cara-kerja" className="border-dash-line border-t">
-                <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-                    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-                        <div>
-                            <p className="text-dash-muted text-xs font-medium">Cara kerja</p>
-                            <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em] md:text-4xl">
-                                Dari brief sampai Hari-H, satu alur.
-                            </h2>
-                            <p className="text-dash-muted mt-4 max-w-md text-sm leading-relaxed">
-                                Ravlo bukan cuma rundown. Brief, kru, portal klien, pembayaran, dan laporan disimpan di proyek yang sama.
-                            </p>
-                            <Button asChild className="bg-dash-accent text-dash-bg hover:bg-dash-accent/90 mt-6">
-                                <Link href={ctaHref}>
-                                    {ctaLabel}
-                                    <ArrowRight className="size-4" />
-                                </Link>
-                            </Button>
-                        </div>
+        <div id="landing-info" className="landing-info text-dash-ink">
+            <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400..500&display=swap');
+.landing-info{font-family:Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.landing-info .li-serif{font-family:Newsreader,'Times New Roman',serif;font-variation-settings:'opsz' 72;font-weight:450;letter-spacing:-.045em}
+.landing-info .li-mono{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.02em}`}</style>
 
-                        <div className="grid gap-3 sm:grid-cols-3">
-                            {steps.map((step) => (
-                                <div key={step.number} className="border-dash-line dark:bg-dash-panel rounded-[26px] border bg-white p-5">
-                                    <span className="font-display text-dash-accent text-2xl font-bold">{step.number}</span>
-                                    <h3 className="mt-4 text-sm font-semibold">{step.title}</h3>
+            <section className="border-dash-line border-t">
+                <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+                    <div>
+                        <p className="li-mono text-dash-muted">Cara kerja</p>
+                        <h2 className="li-serif mt-5 max-w-xl text-4xl leading-[0.98] md:text-6xl">
+                            Dari brief sampai <span className="whitespace-nowrap">Hari-H</span>, satu alur.
+                        </h2>
+                        <p className="text-dash-muted mt-6 max-w-md text-sm leading-relaxed">
+                            Ravlo bukan cuma rundown. Brief, kru, portal klien, pembayaran, dan laporan disimpan di proyek yang sama.
+                        </p>
+                        <Link href={ctaHref} className={`${primaryCta} mt-8`}>
+                            {ctaLabel}
+                            <ArrowRight className="size-4" />
+                        </Link>
+                    </div>
+
+                    <div className="divide-dash-line divide-y">
+                        {steps.map((step) => (
+                            <div key={step.number} className="grid grid-cols-[54px_minmax(0,1fr)] gap-4 py-6 first:pt-0 last:pb-0">
+                                <span className="li-serif text-dash-accent text-3xl leading-none">{step.number}</span>
+                                <div>
+                                    <h3 className="text-sm font-medium">{step.title}</h3>
                                     <p className="text-dash-muted mt-2 text-xs leading-relaxed">{step.body}</p>
                                 </div>
-                            ))}
-                        </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
 
             <section id="fitur" className="border-dash-line border-t">
-                <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+                <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="max-w-2xl">
-                        <p className="text-dash-muted text-xs font-medium">Fitur</p>
-                        <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em] md:text-4xl">Yang benar-benar dipakai di lapangan.</h2>
-                        <p className="text-dash-muted mt-4 text-sm leading-relaxed">
+                        <p className="li-mono text-dash-muted">Fitur</p>
+                        <h2 className="li-serif mt-5 text-4xl leading-[0.98] md:text-6xl">Yang benar-benar dipakai di lapangan.</h2>
+                        <p className="text-dash-muted mt-6 text-sm leading-relaxed">
                             Dibuat untuk EO/WO Indonesia: banyak vendor, banyak perubahan, dan keputusan cepat.
                         </p>
                     </div>
 
-                    <div className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                        {features.map((feature) => (
-                            <div key={feature.title} className="border-dash-line dark:bg-dash-panel rounded-[26px] border bg-white p-5">
-                                <div className="bg-dash-accent/10 text-dash-accent flex size-10 items-center justify-center rounded-xl">
-                                    <feature.icon className="size-5" />
+                    <div className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+                        {features.map((feature, index) => (
+                            <div key={feature.title} className="border-dash-line border-t pt-5">
+                                <div className="flex items-center justify-between gap-3">
+                                    <feature.icon className="text-dash-accent size-4" strokeWidth={1.5} />
+                                    <span className="li-mono text-dash-muted">0{index + 1}</span>
                                 </div>
-                                <h3 className="mt-4 text-sm font-semibold">{feature.title}</h3>
-                                <p className="text-dash-muted mt-2 text-xs leading-relaxed">{feature.body}</p>
+                                <h3 className="mt-8 text-lg font-medium tracking-[-0.02em]">{feature.title}</h3>
+                                <p className="text-dash-muted mt-2 max-w-xs text-xs leading-relaxed">{feature.body}</p>
                             </div>
                         ))}
                     </div>
@@ -185,18 +193,16 @@ export function LandingInfo({
             </section>
 
             <section id="untuk-siapa" className="border-dash-line border-t">
-                <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+                <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="max-w-2xl">
-                        <p className="text-dash-muted text-xs font-medium">Dibuat untuk</p>
-                        <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em] md:text-4xl">
-                            Satu sistem untuk tim acara yang bergerak cepat.
-                        </h2>
+                        <p className="li-mono text-dash-muted">Dibuat untuk</p>
+                        <h2 className="li-serif mt-5 text-4xl leading-[0.98] md:text-6xl">Satu sistem untuk tim acara yang bergerak cepat.</h2>
                     </div>
-                    <div className="mt-10 grid gap-3 md:grid-cols-3">
+                    <div className="mt-14 grid gap-8 md:grid-cols-3">
                         {audiences.map((audience) => (
-                            <div key={audience.title} className="border-dash-line dark:bg-dash-panel rounded-[26px] border bg-white p-5">
-                                <h3 className="text-sm font-semibold">{audience.title}</h3>
-                                <p className="text-dash-muted mt-2 text-xs leading-relaxed">{audience.body}</p>
+                            <div key={audience.title} className="border-dash-line border-t pt-5">
+                                <h3 className="li-serif text-2xl">{audience.title}</h3>
+                                <p className="text-dash-muted mt-3 text-xs leading-relaxed">{audience.body}</p>
                             </div>
                         ))}
                     </div>
@@ -204,72 +210,61 @@ export function LandingInfo({
             </section>
 
             <section id="harga" className="border-dash-line border-t">
-                <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-                    <div className="mx-auto max-w-2xl text-center">
-                        <p className="text-dash-muted text-xs font-medium">Harga</p>
-                        <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em] md:text-4xl">Mulai gratis, bayar saat ramai.</h2>
-                        <p className="text-dash-muted mt-4 text-sm leading-relaxed">
-                            Paket bulanan tersedia Rp199rb. Pro tahunan Rp1,99jt, lebih hemat dua bulan.
-                        </p>
-                    </div>
-
-                    <div className="mt-10 grid gap-3 md:grid-cols-3">
-                        {plans.map((plan) => (
-                            <div
-                                key={plan.name}
-                                className={
-                                    plan.featured
-                                        ? 'border-dash-accent/60 bg-dash-accent/[0.05] rounded-[26px] border p-5 md:p-6'
-                                        : 'border-dash-line dark:bg-dash-panel rounded-[26px] border bg-white p-5 md:p-6'
-                                }
-                            >
-                                <div className="flex items-start justify-between gap-3">
-                                    <h3 className="text-sm font-semibold">{plan.name}</h3>
-                                    {plan.featured && (
-                                        <span className="bg-dash-accent text-dash-bg rounded-full px-2 py-0.5 text-[9px] font-semibold">
-                                            Fleksibel
-                                        </span>
-                                    )}
-                                </div>
-                                <p className="font-display mt-5 text-4xl font-bold tracking-[-0.04em]">{plan.price}</p>
-                                <p className="text-dash-muted mt-1 text-xs">{plan.note}</p>
-                                <ul className="text-dash-muted mt-5 space-y-2 text-xs">
-                                    {plan.points.map((point) => (
-                                        <li key={point} className="flex items-start gap-2">
-                                            <Check className="text-dash-accent mt-0.5 size-3.5 shrink-0" />
-                                            {point}
-                                        </li>
-                                    ))}
-                                </ul>
+                <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
+                    <div className="grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+                        <div>
+                            <p className="li-mono text-dash-muted">Harga</p>
+                            <h2 className="li-serif mt-5 text-4xl leading-[0.98] md:text-6xl">Mulai gratis, bayar saat ramai.</h2>
+                            <p className="text-dash-muted mt-6 max-w-sm text-sm leading-relaxed">
+                                Paket bulanan Rp199rb. Pro tahunan Rp1,99jt, lebih hemat dua bulan.
+                            </p>
+                            <div className="mt-8 flex flex-wrap gap-3">
+                                <Link href={ctaHref} className={primaryCta}>
+                                    {ctaLabel}
+                                    <ArrowRight className="size-4" />
+                                </Link>
+                                <Link href={secondaryHref} className={secondaryCta}>
+                                    {secondaryLabel}
+                                </Link>
                             </div>
-                        ))}
-                    </div>
+                        </div>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                        <Button asChild className="bg-dash-accent text-dash-bg hover:bg-dash-accent/90">
-                            <Link href={ctaHref}>
-                                {ctaLabel}
-                                <ArrowRight className="size-4" />
-                            </Link>
-                        </Button>
-                        <Button asChild variant="outline">
-                            <Link href={secondaryHref}>{secondaryLabel}</Link>
-                        </Button>
+                        <div className="grid gap-8 md:grid-cols-3">
+                            {plans.map((plan) => (
+                                <div
+                                    key={plan.name}
+                                    className={plan.featured ? 'border-dash-accent border-t-2 pt-5' : 'border-dash-line border-t pt-5'}
+                                >
+                                    <div className="flex min-h-5 items-center justify-between gap-2">
+                                        <h3 className="li-mono text-dash-muted">{plan.name}</h3>
+                                        {plan.featured && <span className="li-mono text-dash-accent">Fleksibel</span>}
+                                    </div>
+                                    <p className="li-serif mt-7 text-4xl leading-none">{plan.price}</p>
+                                    <p className="text-dash-muted mt-2 text-xs">{plan.note}</p>
+                                    <ul className="text-dash-muted mt-6 space-y-2 text-xs">
+                                        {plan.points.map((point) => (
+                                            <li key={point} className="flex items-start gap-2">
+                                                <Check className="text-dash-accent mt-0.5 size-3.5 shrink-0" />
+                                                {point}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section id="faq" className="border-dash-line border-t">
-                <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-                    <div className="text-center">
-                        <p className="text-dash-muted text-xs font-medium">FAQ</p>
-                        <h2 className="font-display mt-3 text-3xl font-bold tracking-[-0.04em] md:text-4xl">Pertanyaan yang sering muncul.</h2>
-                    </div>
+                <div className="mx-auto max-w-3xl px-4 py-20 md:py-28">
+                    <p className="li-mono text-dash-muted">FAQ</p>
+                    <h2 className="li-serif mt-5 text-4xl leading-[0.98] md:text-6xl">Pertanyaan yang sering muncul.</h2>
 
-                    <div className="divide-dash-line mt-10 divide-y">
+                    <div className="divide-dash-line border-dash-line mt-12 divide-y border-t">
                         {faqs.map((faq) => (
                             <details key={faq.question} className="group py-5">
-                                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                                <summary className="li-serif flex cursor-pointer list-none items-center justify-between gap-4 text-xl [&::-webkit-details-marker]:hidden">
                                     {faq.question}
                                     <ChevronDown className="text-dash-muted size-4 shrink-0 transition-transform group-open:rotate-180" />
                                 </summary>
@@ -281,24 +276,20 @@ export function LandingInfo({
             </section>
 
             <section className="border-dash-line border-t">
-                <div className="mx-auto max-w-6xl px-4 py-16 text-center md:py-20">
-                    <div className="bg-dash-accent/10 text-dash-accent mx-auto flex size-12 items-center justify-center rounded-2xl">
-                        <CheckCircle2 className="size-6" />
-                    </div>
-                    <h2 className="font-display mt-5 text-3xl font-bold tracking-[-0.04em] md:text-4xl">Acara berikutnya lebih tenang.</h2>
-                    <p className="text-dash-muted mx-auto mt-4 max-w-xl text-sm leading-relaxed">
+                <div className="mx-auto max-w-6xl px-4 py-20 text-center md:py-28">
+                    <CheckCircle2 className="text-dash-accent mx-auto size-5" strokeWidth={1.5} />
+                    <h2 className="li-serif mx-auto mt-6 max-w-2xl text-4xl leading-[0.98] md:text-6xl">Acara berikutnya lebih tenang.</h2>
+                    <p className="text-dash-muted mx-auto mt-5 max-w-md text-sm leading-relaxed">
                         Mulai dengan satu proyek gratis. Import rundown, bagikan portal klien, dan jalankan Hari-H tanpa grup WhatsApp yang kacau.
                     </p>
-                    <div className="mt-7 flex flex-wrap justify-center gap-3">
-                        <Button asChild size="lg" className="bg-dash-accent text-dash-bg hover:bg-dash-accent/90">
-                            <Link href={ctaHref}>
-                                {ctaLabel}
-                                <ArrowRight className="size-4" />
-                            </Link>
-                        </Button>
-                        <Button asChild size="lg" variant="outline">
-                            <Link href={secondaryHref}>{secondaryLabel}</Link>
-                        </Button>
+                    <div className="mt-8 flex flex-wrap justify-center gap-3">
+                        <Link href={ctaHref} className={primaryCta}>
+                            {ctaLabel}
+                            <ArrowRight className="size-4" />
+                        </Link>
+                        <Link href={secondaryHref} className={secondaryCta}>
+                            {secondaryLabel}
+                        </Link>
                     </div>
                 </div>
             </section>
