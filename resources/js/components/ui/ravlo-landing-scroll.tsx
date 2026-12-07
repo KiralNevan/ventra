@@ -34,7 +34,7 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@40
 .rvl .logo .lockup{height:30px;width:auto;display:block}
 .dark .rvl .logo .lockup{filter:invert(1)}
 .rvl .pill{position:absolute;left:50%;transform:translateX(-50%);top:26px;height:56px;padding:4px;display:flex;gap:5px;background:var(--rvl-panel);border:1px solid var(--rvl-line);border-radius:13px;box-shadow:0 1px 2px var(--rvl-shadow)}
-.rvl .pb{width:auto;min-width:46px;height:48px;border:0;border-radius:10px;display:grid;place-items:center;font-family:inherit;font-size:13px;color:var(--rvl-muted);background:transparent;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;padding:0 15px}
+.rvl .pb{width:auto;min-width:46px;height:48px;border:0;border-radius:10px;display:grid;place-items:center;font-family:inherit;font-size:13px;color:var(--rvl-muted);background:transparent;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;padding:0 15px;text-decoration:none}
 .rvl .pb:hover{background:var(--rvl-panel-2);color:var(--rvl-ink)}
 .rvl .pb.on{background:var(--rvl-accent);color:var(--rvl-on-accent);font-size:13px}
 .rvl .wl{position:absolute;left:1243px;top:30px;width:125px;height:48px;border-radius:7px;background:var(--rvl-panel);border:1px solid var(--rvl-line);display:grid;place-items:center;font-size:12.5px;color:var(--rvl-ink);box-shadow:0 1px 2px var(--rvl-shadow);cursor:pointer;text-decoration:none}
@@ -169,7 +169,7 @@ const MARKUP = `<svg width="0" height="0" style="position:absolute" aria-hidden=
       <div class="foreground"></div>
     </div>
 
-    <nav class="nav" id="nav"><a class="logo" id="logo" href="/"><img class="lockup" src="/brand/ravlo-lockup-black.png" alt="Ravlo"></a><div class="pill"><button type="button" class="pb on" id="pb0">Rundown</button><button type="button" class="pb" id="pb1">Brief</button><button type="button" class="pb" id="pb2">Portal</button></div><a class="wl" id="wl" href="/register">Masuk</a></nav>
+    <nav class="nav" id="nav"><a class="logo" id="logo" href="/"><img class="lockup" src="/brand/ravlo-lockup-black.png" alt="Ravlo"></a><div class="pill"><button type="button" class="pb on" id="pb0">Rundown</button><button type="button" class="pb" id="pb1">Brief</button><button type="button" class="pb" id="pb2">Portal</button><a class="pb" href="#fitur">Fitur</a><a class="pb" href="#harga">Harga</a><a class="pb" href="#faq">FAQ</a></div><a class="wl" id="wl" href="/register">Masuk</a></nav>
 
     <div class="badge" id="badge">Dibuat untuk EO/WO Indonesia <span class="mk">R</span><span class="mono">rundown · brief · termin</span></div>
     <h1 class="h1 serif" id="h1"><span>Rundown acara</span><span>yang tidak pernah kacau.</span><span>Satu klik, semua sinkron.</span></h1>
@@ -278,6 +278,7 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         wire = $('wire'),
         ai = $('ai'),
         wl = $('wl') as HTMLAnchorElement,
+        navLinks = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.pill a.pb')),
         pb0 = $('pb0'),
         pb1 = $('pb1'),
         pb2 = $('pb2'),
@@ -449,6 +450,20 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
     pb2.onclick = function () {
         go(1);
     };
+    function jumpToSection(event: Event): void {
+        const link = event.currentTarget as HTMLAnchorElement;
+        const id = (link.getAttribute('href') || '').replace('#', '');
+        const target = document.getElementById(id);
+
+        if (!target) {
+            return;
+        }
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + id);
+    }
+    navLinks.forEach((link) => link.addEventListener('click', jumpToSection));
     raf = requestAnimationFrame(tick);
     return function () {
         cancelAnimationFrame(raf);
@@ -456,6 +471,7 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         window.removeEventListener('resize', wake);
         tab0.onclick = tab1.onclick = tab2.onclick = null;
         pb0.onclick = pb1.onclick = pb2.onclick = null;
+        navLinks.forEach((link) => link.removeEventListener('click', jumpToSection));
     };
 }
 
