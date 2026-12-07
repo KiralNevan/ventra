@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRight, CalendarClock, Check, CheckCircle2, ChevronDown, LockKeyhole, MessageCircle, QrCode, Users, Wallet } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 const steps = [
     {
@@ -122,6 +122,14 @@ const primaryCta =
     'bg-dash-accent text-dash-bg hover:bg-dash-accent/90 group inline-flex h-[52px] items-center gap-2 rounded-[9px] px-6 text-sm font-medium transition-colors';
 const secondaryCta =
     'border-dash-line text-dash-ink hover:bg-dash-panel-2 inline-flex h-[52px] items-center rounded-[9px] border px-6 text-sm font-medium transition-colors';
+
+const infoNav = [
+    { id: 'cara-kerja', label: 'Cara kerja' },
+    { id: 'fitur', label: 'Fitur' },
+    { id: 'untuk-siapa', label: 'Untuk siapa' },
+    { id: 'harga', label: 'Harga' },
+    { id: 'faq', label: 'FAQ' },
+];
 
 const revealStyle = (index = 0) => ({ transitionDelay: `${index * 65}ms` });
 
@@ -260,6 +268,7 @@ export function LandingInfo({
     secondaryLabel: string;
 }) {
     const rootRef = useRef<HTMLDivElement>(null);
+    const [activeSection, setActiveSection] = useState('cara-kerja');
 
     useEffect(() => {
         const root = rootRef.current;
@@ -293,6 +302,39 @@ export function LandingInfo({
         return () => observer.disconnect();
     }, []);
 
+    useEffect(() => {
+        const sections = infoNav.map((item) => document.getElementById(item.id)).filter((section): section is HTMLElement => section !== null);
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+                if (visible) {
+                    setActiveSection(visible.target.id);
+                }
+            },
+            { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.15, 0.5] },
+        );
+
+        sections.forEach((section) => observer.observe(section));
+
+        return () => observer.disconnect();
+    }, []);
+
+    const jumpTo = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+        const section = document.getElementById(id);
+
+        if (!section) {
+            return;
+        }
+
+        event.preventDefault();
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', `#${id}`);
+    };
+
     return (
         <div ref={rootRef} id="landing-info" className="landing-info text-dash-ink">
             <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400..500&display=swap');
@@ -307,7 +349,26 @@ export function LandingInfo({
 @keyframes li-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.landing-info [data-reveal]{opacity:1;transform:none;transition:none}.landing-info .landing-meter{transform:none;transition:none}.landing-info .landing-float{animation:none}}`}</style>
 
-            <section className="border-dash-line relative overflow-hidden border-t">
+            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3">
+                <div className="border-dash-line dark:bg-dash-bg/85 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-0.5 overflow-x-auto rounded-[12px] border bg-[#fbfbfa]/85 p-1 shadow-[0_1px_2px_rgba(27,28,25,0.1)] backdrop-blur-md">
+                    {infoNav.map((item) => (
+                        <a
+                            key={item.id}
+                            href={`#${item.id}`}
+                            onClick={(event) => jumpTo(event, item.id)}
+                            className={`shrink-0 rounded-[9px] px-3 py-2 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                                activeSection === item.id
+                                    ? 'bg-dash-accent text-dash-bg'
+                                    : 'text-dash-muted hover:bg-dash-panel-2 hover:text-dash-ink'
+                            }`}
+                        >
+                            {item.label}
+                        </a>
+                    ))}
+                </div>
+            </nav>
+
+            <section id="cara-kerja" className="border-dash-line relative scroll-mt-28 overflow-hidden border-t">
                 <div
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-[url('/landing/venue-backdrop.svg')] bg-[length:1100px_auto] bg-[position:right_top] bg-no-repeat opacity-[0.22] dark:bg-[url('/landing/venue-backdrop-dark.svg')] dark:opacity-[0.14]"
@@ -343,7 +404,7 @@ export function LandingInfo({
                 </div>
             </section>
 
-            <section id="fitur" className="border-dash-line border-t">
+            <section id="fitur" className="border-dash-line scroll-mt-28 border-t">
                 <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div data-reveal className="max-w-2xl">
                         <p className="li-mono text-dash-muted">Fitur</p>
@@ -376,7 +437,7 @@ export function LandingInfo({
                 </div>
             </section>
 
-            <section id="untuk-siapa" className="border-dash-line border-t">
+            <section id="untuk-siapa" className="border-dash-line scroll-mt-28 border-t">
                 <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div data-reveal className="max-w-2xl">
                         <p className="li-mono text-dash-muted">Dibuat untuk</p>
@@ -394,7 +455,7 @@ export function LandingInfo({
                 </div>
             </section>
 
-            <section id="harga" className="border-dash-line border-t">
+            <section id="harga" className="border-dash-line scroll-mt-28 border-t">
                 <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
                         <div data-reveal>
@@ -447,7 +508,7 @@ export function LandingInfo({
                 </div>
             </section>
 
-            <section id="faq" className="border-dash-line border-t">
+            <section id="faq" className="border-dash-line scroll-mt-28 border-t">
                 <div className="mx-auto max-w-3xl px-4 py-20 md:py-28">
                     <div data-reveal>
                         <p className="li-mono text-dash-muted">FAQ</p>
