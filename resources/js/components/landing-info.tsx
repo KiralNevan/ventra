@@ -350,7 +350,7 @@ export function LandingInfo({
 @keyframes li-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.landing-info [data-reveal]{opacity:1;transform:none;transition:none}.landing-info .landing-meter{transform:none;transition:none}.landing-info .landing-float{animation:none}}`}</style>
 
-            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3 md:hidden">
+            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3 lg:hidden">
                 <div className="border-dash-line dark:bg-dash-bg/85 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-0.5 overflow-x-auto rounded-[12px] border bg-[#fbfbfa]/85 p-1 shadow-[0_1px_2px_rgba(27,28,25,0.1)] backdrop-blur-md">
                     {landingSections.map((item) => (
                         <a

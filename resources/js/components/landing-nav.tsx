@@ -2,9 +2,43 @@ import { landingSections, type LandingSectionId } from '@/components/landing-sec
 import { Link } from '@inertiajs/react';
 import { useEffect, useState, type MouseEvent } from 'react';
 
+const storySteps = [
+    { id: 'rundown', label: 'Rundown', progress: 0.33 },
+    { id: 'brief', label: 'Brief', progress: 0.82 },
+    { id: 'portal', label: 'Portal', progress: 1 },
+] as const;
+
+type StoryStep = (typeof storySteps)[number]['id'];
+
+const itemClass =
+    'grid h-[42px] shrink-0 place-items-center rounded-[10px] px-3 text-[12px] whitespace-nowrap transition-colors xl:h-12 xl:px-4 xl:text-[13px]';
+const idleClass = 'text-dash-muted hover:bg-dash-panel-2 hover:text-dash-ink';
+const activeClass = 'bg-dash-accent text-dash-bg';
+
 export function LandingNav({ primaryHref, primaryLabel }: { primaryHref: string; primaryLabel: string }) {
-    const [active, setActive] = useState<LandingSectionId>('cara-kerja');
+    const [activeSection, setActiveSection] = useState<LandingSectionId>('cara-kerja');
+    const [storyStep, setStoryStep] = useState<StoryStep>('rundown');
     const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const scroller = document.querySelector<HTMLElement>('.rvl');
+
+        if (!scroller) {
+            return;
+        }
+
+        const updateStoryStep = () => {
+            const max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+            const progress = scroller.scrollTop / max;
+
+            setStoryStep(progress < 0.74 ? 'rundown' : progress < 0.9 ? 'brief' : 'portal');
+        };
+
+        updateStoryStep();
+        scroller.addEventListener('scroll', updateStoryStep, { passive: true });
+
+        return () => scroller.removeEventListener('scroll', updateStoryStep);
+    }, []);
 
     useEffect(() => {
         const onScroll = () => {
@@ -20,7 +54,7 @@ export function LandingNav({ primaryHref, primaryLabel }: { primaryHref: string;
                 }
             }
 
-            setActive(current);
+            setActiveSection(current);
         };
 
         onScroll();
@@ -33,7 +67,7 @@ export function LandingNav({ primaryHref, primaryLabel }: { primaryHref: string;
         };
     }, []);
 
-    const jumpTo = (event: MouseEvent<HTMLAnchorElement>, id: LandingSectionId) => {
+    const jumpToSection = (event: MouseEvent<HTMLAnchorElement>, id: LandingSectionId) => {
         const target = document.getElementById(id);
 
         if (!target) {
@@ -41,13 +75,26 @@ export function LandingNav({ primaryHref, primaryLabel }: { primaryHref: string;
         }
 
         event.preventDefault();
-        setActive(id);
+        setActiveSection(id);
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         window.history.replaceState(null, '', `#${id}`);
     };
 
+    const jumpToStory = (event: MouseEvent<HTMLButtonElement>, step: (typeof storySteps)[number]) => {
+        event.preventDefault();
+        setStoryStep(step.id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        const scroller = document.querySelector<HTMLElement>('.rvl');
+
+        if (scroller) {
+            const max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+            scroller.scrollTo({ top: step.progress * max, behavior: 'smooth' });
+        }
+    };
+
     return (
-        <nav aria-label="Navigasi utama" className="dashboard-theme fixed inset-x-0 top-0 z-50 hidden md:block">
+        <nav aria-label="Navigasi utama" className="dashboard-theme fixed inset-x-0 top-0 z-50 hidden lg:block">
             <div
                 className={`transition-colors duration-300 ${
                     scrolled
@@ -55,24 +102,34 @@ export function LandingNav({ primaryHref, primaryLabel }: { primaryHref: string;
                         : 'border-b border-transparent bg-transparent'
                 }`}
             >
-                <div className="relative mx-auto flex h-[88px] max-w-[1440px] items-center justify-between px-6 md:px-8 lg:h-[108px] lg:px-11 xl:pr-[72px]">
+                <div className="relative mx-auto flex h-[96px] max-w-[1440px] items-center justify-between px-8 lg:px-11 xl:h-[108px] xl:pr-[72px]">
                     <Link href="/" className="flex items-center" aria-label="Ravlo">
-                        <img src="/brand/ravlo-lockup-black.png" alt="Ravlo" className="h-6 w-auto lg:h-[30px] dark:hidden" />
-                        <img src="/brand/ravlo-lockup-white.png" alt="Ravlo" className="hidden h-6 w-auto lg:h-[30px] dark:block" />
+                        <img src="/brand/ravlo-lockup-black.png" alt="Ravlo" className="h-[26px] w-auto xl:h-[30px] dark:hidden" />
+                        <img src="/brand/ravlo-lockup-white.png" alt="Ravlo" className="hidden h-[26px] w-auto xl:h-[30px] dark:block" />
                     </Link>
 
-                    <div className="border-dash-line bg-dash-panel absolute top-1/2 left-1/2 flex h-[48px] -translate-x-1/2 -translate-y-1/2 items-center gap-[4px] rounded-[13px] border p-1 shadow-[0_1px_2px_rgba(27,28,25,0.1)] lg:h-[56px] lg:gap-[5px]">
+                    <div className="border-dash-line bg-dash-panel absolute top-1/2 left-1/2 flex h-[50px] -translate-x-1/2 -translate-y-1/2 items-center gap-[3px] rounded-[13px] border p-1 shadow-[0_1px_2px_rgba(27,28,25,0.1)] xl:h-[56px] xl:gap-[5px]">
+                        {storySteps.map((step) => (
+                            <button
+                                key={step.id}
+                                type="button"
+                                onClick={(event) => jumpToStory(event, step)}
+                                aria-pressed={!scrolled && storyStep === step.id}
+                                className={`${itemClass} ${!scrolled && storyStep === step.id ? activeClass : idleClass}`}
+                            >
+                                {step.label}
+                            </button>
+                        ))}
+
+                        <span aria-hidden className="bg-dash-line mx-1 h-5 w-px shrink-0 xl:h-6" />
+
                         {landingSections.map((section) => (
                             <a
                                 key={section.id}
                                 href={`#${section.id}`}
-                                onClick={(event) => jumpTo(event, section.id)}
-                                aria-current={active === section.id ? 'location' : undefined}
-                                className={`grid h-10 shrink-0 place-items-center rounded-[10px] px-3 text-[12px] whitespace-nowrap transition-colors lg:h-12 lg:px-4 lg:text-[13px] ${
-                                    active === section.id
-                                        ? 'bg-dash-accent text-dash-bg'
-                                        : 'text-dash-muted hover:bg-dash-panel-2 hover:text-dash-ink'
-                                }`}
+                                onClick={(event) => jumpToSection(event, section.id)}
+                                aria-current={scrolled && activeSection === section.id ? 'location' : undefined}
+                                className={`${itemClass} ${scrolled && activeSection === section.id ? activeClass : idleClass}`}
                             >
                                 {section.label}
                             </a>
@@ -81,7 +138,7 @@ export function LandingNav({ primaryHref, primaryLabel }: { primaryHref: string;
 
                     <Link
                         href={primaryHref}
-                        className="border-dash-line bg-dash-panel text-dash-ink hover:bg-dash-panel-2 grid h-11 min-w-[100px] place-items-center rounded-[7px] border px-4 text-xs shadow-[0_1px_2px_rgba(27,28,25,0.1)] transition-colors lg:h-12 lg:min-w-[125px] lg:text-[12.5px]"
+                        className="border-dash-line bg-dash-panel text-dash-ink hover:bg-dash-panel-2 grid h-11 min-w-[104px] place-items-center rounded-[7px] border px-4 text-xs shadow-[0_1px_2px_rgba(27,28,25,0.1)] transition-colors xl:h-12 xl:min-w-[125px] xl:text-[12.5px]"
                     >
                         {primaryLabel}
                     </Link>

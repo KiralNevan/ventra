@@ -18,16 +18,16 @@ export default function Welcome() {
         <>
             <Head title="Ravlo — Event & Crew Operating System" />
 
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
                 <LandingNav primaryHref={primaryHref} primaryLabel={primaryLabel} />
                 <RavloLandingScroll registerHref={ctaHref} ctaLabel={ctaLabel} />
             </div>
 
-            <div className="dashboard-theme app-shell dark:bg-dash-bg hidden bg-[#fbfbfa] md:block">
+            <div className="dashboard-theme app-shell dark:bg-dash-bg hidden bg-[#fbfbfa] lg:block">
                 <LandingInfo ctaHref={ctaHref} ctaLabel={ctaLabel} secondaryHref={primaryHref} secondaryLabel={primaryLabel} />
             </div>
 
-            <div className="dashboard-theme app-shell landing-info text-dash-ink dark:bg-dash-bg min-h-screen bg-[#fbfbfa] md:hidden">
+            <div className="dashboard-theme app-shell landing-info text-dash-ink dark:bg-dash-bg min-h-screen bg-[#fbfbfa] lg:hidden">
                 <header className="border-dash-line border-b">
                     <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
                         <Link href="/" className="flex items-center">
