@@ -181,9 +181,11 @@ const MARKUP = `<svg width="0" height="0" style="position:absolute" aria-hidden=
   <section class="panel" id="panel">
     <div class="tabs" id="tabs">
       <div class="tab" id="tab0" style="left:33px"><b>Live Rundown</b><small>Auto-shift &amp; undo</small></div>
-      <div class="tab off" id="tab1" style="left:270px"><b>Brief &amp; Termin</b><small>Kunci H-3 &amp; change request</small></div>
-      <div class="bar" id="bar0" style="left:0;width:240px"><i></i></div>
-      <div class="bar" id="bar1" style="left:240px;width:240px"><i></i></div>
+      <div class="tab off" id="tab1" style="left:253px"><b>Brief &amp; Termin</b><small>Kunci H-3 &amp; change request</small></div>
+      <div class="tab off" id="tab2" style="left:473px"><b>Portal Klien</b><small>Tanpa login, cukup PIN</small></div>
+      <div class="bar" id="bar0" style="left:0;width:232px"><i></i></div>
+      <div class="bar" id="bar1" style="left:232px;width:232px"><i></i></div>
+      <div class="bar" id="bar2" style="left:464px;width:232px"><i></i></div>
     </div>
     <div class="copy" id="copyA">
       <h3 class="serif">Live Rundown</h3>
@@ -194,6 +196,11 @@ const MARKUP = `<svg width="0" height="0" style="position:absolute" aria-hidden=
       <h3 class="serif">Brief &amp; Termin</h3>
       <p>Kunci brief H-3, catat change request<br>berbayar, dan pantau termin klien.<br>Portal klien tanpa login, cukup PIN.</p>
       <a id="ctaB" href="/register">Mulai gratis</a>
+    </div>
+    <div class="copy" id="copyC" style="opacity:0">
+      <h3 class="serif">Portal Klien</h3>
+      <p>Satu link untuk brief, rundown, dan<br>termin. Klien membuka tanpa akun,<br>cukup PIN 4 digit.</p>
+      <a id="ctaC" href="/register">Coba portal klien</a>
     </div>
   </section>
 
@@ -251,10 +258,13 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         tabs = $('tabs'),
         tab0 = $('tab0'),
         tab1 = $('tab1'),
+        tab2 = $('tab2'),
         bar0 = $('bar0').firstElementChild as HTMLElement,
         bar1 = $('bar1').firstElementChild as HTMLElement,
+        bar2 = $('bar2').firstElementChild as HTMLElement,
         copyA = $('copyA'),
         copyB = $('copyB'),
+        copyC = $('copyC'),
         pic = $('pic'),
         visual = $('visual'),
         visualFg = $('visualFg'),
@@ -272,13 +282,15 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         pb1 = $('pb1'),
         pb2 = $('pb2'),
         ctaA = $('ctaA') as HTMLAnchorElement,
-        ctaB = $('ctaB') as HTMLAnchorElement;
+        ctaB = $('ctaB') as HTMLAnchorElement,
+        ctaC = $('ctaC') as HTMLAnchorElement;
     wl.href = opts.primaryHref;
     wl.textContent = opts.primaryLabel;
     cta.href = opts.registerHref;
     cta.textContent = opts.ctaLabel;
     ctaA.href = opts.registerHref;
     ctaB.href = opts.registerHref;
+    ctaC.href = opts.registerHref;
     function cl(x: number): number {
         return x < 0 ? 0 : x > 1 ? 1 : x;
     }
@@ -345,14 +357,19 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         /* ---- scroll 3: the portal message, the sync, the reply ---- */
         const sw = eio(p(s, SPLIT - 0.035, SPLIT + 0.035));
         const ak = eo(p(s, 0.38, 0.44));
+        const portalK = eo(p(s, 0.88, 0.94));
         copyA.style.opacity = (ak * (1 - sw)).toFixed(3);
         copyA.style.transform = 'translateY(' + ((1 - ak) * 10 - sw * 14).toFixed(1) + 'px)';
         copyA.style.filter = 'blur(' + ((1 - ak) * 6 + sw * 8).toFixed(2) + 'px)';
-        copyB.style.opacity = sw.toFixed(3);
+        copyB.style.opacity = (sw * (1 - portalK)).toFixed(3);
         copyB.style.transform = 'translateY(' + ((1 - sw) * 14).toFixed(1) + 'px)';
-        copyB.style.filter = 'blur(' + ((1 - sw) * 8).toFixed(2) + 'px)';
+        copyB.style.filter = 'blur(' + ((1 - sw) * 8 + portalK * 8).toFixed(2) + 'px)';
+        copyC.style.opacity = portalK.toFixed(3);
+        copyC.style.transform = 'translateY(' + ((1 - portalK) * 14).toFixed(1) + 'px)';
+        copyC.style.filter = 'blur(' + ((1 - portalK) * 8).toFixed(2) + 'px)';
         tab0.classList.toggle('off', sw > 0.5);
-        tab1.classList.toggle('off', sw <= 0.5);
+        tab1.classList.toggle('off', sw <= 0.5 || portalK > 0.5);
+        tab2.classList.toggle('off', portalK <= 0.5);
         const gk = eo(p(s, 0.4, 0.47)),
             go = 1 - sw;
         glass.style.opacity = (gk * go).toFixed(3);
@@ -380,9 +397,9 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         ai.style.opacity = mk.toFixed(3);
         ai.style.transform = 'translateY(' + ((1 - mk) * 10).toFixed(1) + 'px)';
         ai.style.filter = 'blur(' + ((1 - mk) * 6).toFixed(2) + 'px)';
-        bar0.style.width = (p(s, 0.4, SPLIT) * 100).toFixed(2) + '%';
-        bar0.style.background = sw > 0.5 ? 'var(--olive)' : 'var(--olive-d)';
-        bar1.style.width = (p(s, SPLIT, 1) * 100).toFixed(2) + '%';
+        bar0.style.width = (sw <= 0.5 ? p(s, 0.4, SPLIT) * 100 : 0).toFixed(2) + '%';
+        bar1.style.width = (sw > 0.5 && portalK <= 0.5 ? p(s, SPLIT, 1) * 100 : 0).toFixed(2) + '%';
+        bar2.style.width = (portalK > 0.5 ? p(s, 0.9, 1) * 100 : 0).toFixed(2) + '%';
         const rz = 'scale(' + (1 + 0.04 * p(s, 0.4, 1)).toFixed(4) + ')';
         visual.style.transform = rz;
         visualFg.style.transform = rz;
@@ -418,6 +435,9 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         go(0.66);
     };
     tab1.onclick = function () {
+        go(0.82);
+    };
+    tab2.onclick = function () {
         go(1);
     };
     pb0.onclick = function () {
@@ -434,7 +454,7 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         cancelAnimationFrame(raf);
         D.removeEventListener('scroll', wake);
         window.removeEventListener('resize', wake);
-        tab0.onclick = tab1.onclick = null;
+        tab0.onclick = tab1.onclick = tab2.onclick = null;
         pb0.onclick = pb1.onclick = pb2.onclick = null;
     };
 }
