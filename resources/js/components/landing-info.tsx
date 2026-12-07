@@ -343,6 +343,7 @@ export function LandingInfo({
 .landing-info .li-serif{font-family:Newsreader,'Times New Roman',serif;font-variation-settings:'opsz' 72;font-weight:450;letter-spacing:-.045em}
 .landing-info .li-mono{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.02em}
 .landing-info [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .75s cubic-bezier(.2,.75,.25,1),transform .75s cubic-bezier(.2,.75,.25,1)}
+.landing-info [data-reveal].landing-reveal-fade{transform:none}
 .landing-info [data-reveal].is-revealed{opacity:1;transform:none}
 .landing-info .landing-meter{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.75,.25,1) .18s}
 .landing-info [data-reveal].is-revealed .landing-meter{transform:scaleX(1)}
@@ -376,7 +377,7 @@ export function LandingInfo({
                 />
                 <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20">
-                        <div data-reveal>
+                        <div data-reveal className="landing-reveal-fade">
                             <p className="li-mono text-dash-muted">Cara kerja</p>
                             <h2 className="li-serif mt-5 max-w-xl text-4xl leading-[0.98] md:text-6xl">
                                 Dari brief sampai <span className="whitespace-nowrap">Hari-H</span>, satu alur.
@@ -459,13 +460,13 @@ export function LandingInfo({
             <section id="harga" className="border-dash-line scroll-mt-28 border-t">
                 <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
-                        <div data-reveal>
+                        <div data-reveal className="landing-reveal-fade">
                             <p className="li-mono text-dash-muted">Harga</p>
                             <h2 className="li-serif mt-5 text-4xl leading-[0.98] md:text-6xl">Mulai gratis, bayar saat ramai.</h2>
                             <p className="text-dash-muted mt-6 max-w-sm text-sm leading-relaxed">
                                 Paket bulanan Rp199rb. Pro tahunan Rp1,99jt, lebih hemat dua bulan.
                             </p>
-                            <div className="mt-8 flex flex-wrap gap-3">
+                            <div className="relative z-10 mt-8 flex flex-wrap gap-3">
                                 <Link href={ctaHref} className={primaryCta}>
                                     {ctaLabel}
                                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -535,13 +536,13 @@ export function LandingInfo({
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-[url('/landing/venue-foreground.svg')] bg-[length:1200px_auto] bg-[position:center_bottom] bg-no-repeat opacity-[0.22] dark:bg-[url('/landing/venue-foreground-dark.svg')] dark:opacity-[0.12]"
                 />
-                <div data-reveal className="relative mx-auto max-w-6xl px-4 py-20 text-center md:py-28">
+                <div data-reveal className="landing-reveal-fade relative mx-auto max-w-6xl px-4 py-20 text-center md:py-28">
                     <CheckCircle2 className="text-dash-accent mx-auto size-5" strokeWidth={1.5} />
                     <h2 className="li-serif mx-auto mt-6 max-w-2xl text-4xl leading-[0.98] md:text-6xl">Acara berikutnya lebih tenang.</h2>
                     <p className="text-dash-muted mx-auto mt-5 max-w-md text-sm leading-relaxed">
                         Mulai dengan satu proyek gratis. Import rundown, bagikan portal klien, dan jalankan Hari-H tanpa grup WhatsApp yang kacau.
                     </p>
-                    <div className="mt-8 flex flex-wrap justify-center gap-3">
+                    <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-3">
                         <Link href={ctaHref} className={primaryCta}>
                             {ctaLabel}
                             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
