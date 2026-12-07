@@ -10,8 +10,6 @@ import { useLayoutEffect, useRef } from 'react';
 export interface RavloLandingScrollProps {
     className?: string;
     registerHref?: string;
-    primaryHref?: string;
-    primaryLabel?: string;
     ctaLabel?: string;
 }
 
@@ -29,15 +27,6 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@40
 .rvl svg.i{width:1em;height:1em;fill:currentColor;display:block}
 .rvl .serif{font-family:Newsreader,'Times New Roman',serif;font-variation-settings:'opsz' 72;font-weight:450;letter-spacing:-.05em}
 .rvl .backdrop{position:absolute;left:-2px;top:0;width:1412px;height:1001px;background:url(/landing/venue-backdrop.svg) no-repeat 0 0/1412px 1001px;pointer-events:none}
-.rvl .nav{position:absolute;inset:0 0 auto 0;height:110px;z-index:5}
-.rvl .logo{position:absolute;left:44px;top:39px;display:flex;align-items:center;gap:10px;color:var(--rvl-ink);text-decoration:none}
-.rvl .logo .lockup{height:30px;width:auto;display:block}
-.dark .rvl .logo .lockup{filter:invert(1)}
-.rvl .pill{position:absolute;left:50%;transform:translateX(-50%);top:26px;height:56px;padding:4px;display:flex;gap:5px;background:var(--rvl-panel);border:1px solid var(--rvl-line);border-radius:13px;box-shadow:0 1px 2px var(--rvl-shadow)}
-.rvl .pb{width:auto;min-width:46px;height:48px;border:0;border-radius:10px;display:grid;place-items:center;font-family:inherit;font-size:13px;color:var(--rvl-muted);background:transparent;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;padding:0 15px;text-decoration:none}
-.rvl .pb:hover{background:var(--rvl-panel-2);color:var(--rvl-ink)}
-.rvl .pb.on{background:var(--rvl-accent);color:var(--rvl-on-accent);font-size:13px}
-.rvl .wl{position:absolute;left:1243px;top:30px;width:125px;height:48px;border-radius:7px;background:var(--rvl-panel);border:1px solid var(--rvl-line);display:grid;place-items:center;font-size:12.5px;color:var(--rvl-ink);box-shadow:0 1px 2px var(--rvl-shadow);cursor:pointer;text-decoration:none}
 .rvl .msg{position:absolute;background:var(--rvl-panel-2);border:1px solid var(--rvl-line);border-radius:9px;padding:9px 11px}
 .rvl .msg .t{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600}
 .rvl .msg .t span{font-weight:400;color:var(--rvl-muted);font-size:8px}
@@ -169,8 +158,6 @@ const MARKUP = `<svg width="0" height="0" style="position:absolute" aria-hidden=
       <div class="foreground"></div>
     </div>
 
-    <nav class="nav" id="nav"><a class="logo" id="logo" href="/"><img class="lockup" src="/brand/ravlo-lockup-black.png" alt="Ravlo"></a><div class="pill"><button type="button" class="pb on" id="pb0">Rundown</button><button type="button" class="pb" id="pb1">Brief</button><button type="button" class="pb" id="pb2">Portal</button><a class="pb" href="#fitur">Fitur</a><a class="pb" href="#harga">Harga</a><a class="pb" href="#faq">FAQ</a></div><a class="wl" id="wl" href="/register">Masuk</a></nav>
-
     <div class="badge" id="badge">Dibuat untuk EO/WO Indonesia <span class="mk">R</span><span class="mono">rundown · brief · termin</span></div>
     <h1 class="h1 serif" id="h1"><span>Rundown acara</span><span>yang tidak pernah kacau.</span><span>Satu klik, semua sinkron.</span></h1>
     <a class="cta" id="cta" href="/register">Mulai gratis</a>
@@ -231,8 +218,6 @@ const MARKUP = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 
 type RunOptions = {
     registerHref: string;
-    primaryHref: string;
-    primaryLabel: string;
     ctaLabel: string;
 };
 
@@ -242,8 +227,6 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         all = (q: string): HTMLElement[] => Array.from(root.querySelectorAll<HTMLElement>(q));
     const hero = $('hero'),
         scene = $('scene'),
-        nav = $('nav'),
-        logo = $('logo'),
         badge = $('badge'),
         h1s = Array.from($('h1').children) as HTMLElement[],
         cta = $('cta') as HTMLAnchorElement,
@@ -277,16 +260,9 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         ints = all('.int'),
         wire = $('wire'),
         ai = $('ai'),
-        wl = $('wl') as HTMLAnchorElement,
-        navLinks = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.pill a.pb')),
-        pb0 = $('pb0'),
-        pb1 = $('pb1'),
-        pb2 = $('pb2'),
         ctaA = $('ctaA') as HTMLAnchorElement,
         ctaB = $('ctaB') as HTMLAnchorElement,
         ctaC = $('ctaC') as HTMLAnchorElement;
-    wl.href = opts.primaryHref;
-    wl.textContent = opts.primaryLabel;
     cta.href = opts.registerHref;
     cta.textContent = opts.ctaLabel;
     ctaA.href = opts.registerHref;
@@ -319,12 +295,10 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         SPLIT = 0.74;
     // t: seconds since load (plays once); s: scroll progress 0..1 through the whole story
     function render(t: number, s: number) {
-        /* ---- load: the backdrop opens, nav, badge, headline line by line, CTA, the card rises behind the stage ---- */
+        /* ---- load: the backdrop opens, badge, headline line by line, CTA, the card rises behind the stage ---- */
         const grow = eo(p(t, 0.1, 0.9)),
             collapse = eio(p(s, 0.2, 0.32));
         hero.style.height = (1000 * grow - 636 * collapse).toFixed(1) + 'px';
-        nav.style.opacity = eo(p(t, 0.72, 1)).toFixed(3);
-        logo.style.transform = 'scale(' + (0.86 + 0.14 * eo(p(t, 0.72, 1.15))).toFixed(3) + ')';
         /* ---- scroll 1: the copy lifts away, the card climbs out of the stage while the portal message appears ---- */
         const out = 1 - eio(p(s, 0.015, 0.1)),
             lift = -110 * eio(p(s, 0, 0.12));
@@ -404,9 +378,6 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
         const rz = 'scale(' + (1 + 0.04 * p(s, 0.4, 1)).toFixed(4) + ')';
         visual.style.transform = rz;
         visualFg.style.transform = rz;
-        pb0.classList.toggle('on', s < 0.74);
-        pb1.classList.toggle('on', s >= 0.74 && s < 0.9);
-        pb2.classList.toggle('on', s >= 0.9);
     }
     const t0 = performance.now();
     let sT = 0,
@@ -441,45 +412,18 @@ function run(root: HTMLElement, scroller: HTMLElement, opts: RunOptions): () => 
     tab2.onclick = function () {
         go(1);
     };
-    pb0.onclick = function () {
-        go(0.33);
-    };
-    pb1.onclick = function () {
-        go(0.82);
-    };
-    pb2.onclick = function () {
-        go(1);
-    };
-    function jumpToSection(event: Event): void {
-        const link = event.currentTarget as HTMLAnchorElement;
-        const id = (link.getAttribute('href') || '').replace('#', '');
-        const target = document.getElementById(id);
-
-        if (!target) {
-            return;
-        }
-
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', '#' + id);
-    }
-    navLinks.forEach((link) => link.addEventListener('click', jumpToSection));
     raf = requestAnimationFrame(tick);
     return function () {
         cancelAnimationFrame(raf);
         D.removeEventListener('scroll', wake);
         window.removeEventListener('resize', wake);
         tab0.onclick = tab1.onclick = tab2.onclick = null;
-        pb0.onclick = pb1.onclick = pb2.onclick = null;
-        navLinks.forEach((link) => link.removeEventListener('click', jumpToSection));
     };
 }
 
 export function RavloLandingScroll({
     className = '',
     registerHref = '/register',
-    primaryHref = '/login',
-    primaryLabel = 'Masuk',
     ctaLabel = 'Mulai gratis',
 }: RavloLandingScrollProps) {
     const box = useRef<HTMLDivElement>(null);
@@ -499,12 +443,12 @@ export function RavloLandingScroll({
         const ro = new ResizeObserver(fit);
         ro.observe(el);
         fit();
-        const stop = run(el, el, { registerHref, primaryHref, primaryLabel, ctaLabel });
+        const stop = run(el, el, { registerHref, ctaLabel });
         return () => {
             stop();
             ro.disconnect();
         };
-    }, [registerHref, primaryHref, primaryLabel, ctaLabel]);
+    }, [registerHref, ctaLabel]);
 
     return (
         <div ref={box} className={`rvl dashboard-theme ${className}`}>

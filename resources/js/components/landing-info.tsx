@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRight, CalendarClock, Check, CheckCircle2, ChevronDown, LockKeyhole, MessageCircle, QrCode, Users, Wallet } from 'lucide-react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { landingSections } from './landing-sections';
 
 const steps = [
     {
@@ -122,14 +123,6 @@ const primaryCta =
     'bg-dash-accent text-dash-bg hover:bg-dash-accent/90 group inline-flex h-[52px] items-center gap-2 rounded-[9px] px-6 text-sm font-medium transition-colors';
 const secondaryCta =
     'border-dash-line text-dash-ink hover:bg-dash-panel-2 inline-flex h-[52px] items-center rounded-[9px] border px-6 text-sm font-medium transition-colors';
-
-const infoNav = [
-    { id: 'cara-kerja', label: 'Cara kerja' },
-    { id: 'fitur', label: 'Fitur' },
-    { id: 'untuk-siapa', label: 'Untuk siapa' },
-    { id: 'harga', label: 'Harga' },
-    { id: 'faq', label: 'FAQ' },
-];
 
 const revealStyle = (index = 0) => ({ transitionDelay: `${index * 65}ms` });
 
@@ -303,7 +296,15 @@ export function LandingInfo({
     }, []);
 
     useEffect(() => {
-        const sections = infoNav.map((item) => document.getElementById(item.id)).filter((section): section is HTMLElement => section !== null);
+        const root = rootRef.current;
+
+        if (!root) {
+            return;
+        }
+
+        const sections = landingSections
+            .map((item) => root.querySelector<HTMLElement>(`#${item.id}`))
+            .filter((section): section is HTMLElement => section !== null);
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -324,7 +325,7 @@ export function LandingInfo({
     }, []);
 
     const jumpTo = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-        const section = document.getElementById(id);
+        const section = rootRef.current?.querySelector<HTMLElement>(`#${id}`);
 
         if (!section) {
             return;
@@ -349,9 +350,9 @@ export function LandingInfo({
 @keyframes li-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.landing-info [data-reveal]{opacity:1;transform:none;transition:none}.landing-info .landing-meter{transform:none;transition:none}.landing-info .landing-float{animation:none}}`}</style>
 
-            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3">
+            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3 md:hidden">
                 <div className="border-dash-line dark:bg-dash-bg/85 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-0.5 overflow-x-auto rounded-[12px] border bg-[#fbfbfa]/85 p-1 shadow-[0_1px_2px_rgba(27,28,25,0.1)] backdrop-blur-md">
-                    {infoNav.map((item) => (
+                    {landingSections.map((item) => (
                         <a
                             key={item.id}
                             href={`#${item.id}`}
