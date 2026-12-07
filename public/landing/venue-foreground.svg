@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1412" height="401" viewBox="0 0 1412 401" fill="none">
+  <defs>
+    <linearGradient id="stage" x1="706" y1="150" x2="706" y2="401" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ECEDE8"/>
+      <stop offset="1" stop-color="#D9DCD4"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 236C180 186 340 178 520 196C700 214 842 210 1000 184C1160 158 1288 174 1412 208V401H0V236Z" fill="url(#stage)"/>
+  <path d="M0 236C180 186 340 178 520 196C700 214 842 210 1000 184C1160 158 1288 174 1412 208" stroke="#AEB7A5" stroke-opacity=".55" stroke-width="2"/>
+  <g stroke="#B7C0B1" stroke-opacity=".4" stroke-width="2" fill="none">
+    <path d="M120 244c10 40 4 90-10 157"/>
+    <path d="M300 212c8 48 2 105-12 189"/>
+    <path d="M480 200c6 50 2 112-8 201"/>
+    <path d="M660 210c2 52 0 116-4 191"/>
+    <path d="M840 208c-2 52 2 112 10 193"/>
+    <path d="M1020 192c-6 50-4 108 4 209"/>
+    <path d="M1200 186c-8 48-8 104 0 215"/>
+    <path d="M1360 210c-10 44-12 96-6 191"/>
+  </g>
+  <g fill="#B7A38E" opacity=".5">
+    <circle cx="352" cy="282" r="2.5"/>
+    <circle cx="720" cy="300" r="2"/>
+    <circle cx="1084" cy="268" r="2.5"/>
+  </g>
+</svg>
