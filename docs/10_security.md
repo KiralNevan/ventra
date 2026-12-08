@@ -80,6 +80,8 @@ Temuan yang sudah diperbaiki:
 - [x] Billing/quota dengan aktivasi Pro/PPE dan invoice PDF.
 - [x] WA outbox idempotency key, retry 3x, scheduler H-7/H-1/H-3.
 - [x] QR rundown memakai slug stabil (bukan token rahasia) dan open tracking dengan hash IP.
+- [x] QR rundown berlaku sampai H+7 acara; slug kedaluwarsa ditolak dan dirotasi saat dibuka kembali.
+- [x] Magic link dipindah ke tabel `magic_links`; link lama tetap valid sampai expiry, sedangkan rotasi mencabut semua link lama.
 - [x] Realtime token HMAC short-lived, CORS origin terbatas, Rust gateway + polling fallback.
 - [x] PWA manifest/service worker + IndexedDB snapshot.
 - [x] Export CSV dengan proteksi formula injection dan command retensi `data:prune`.

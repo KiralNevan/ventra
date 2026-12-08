@@ -185,6 +185,11 @@ export default function ProjectShow({
                                 </>
                             )}
                         </div>
+                        {canManage && project.rundown_qr_expires_at && (
+                            <p className="text-muted-foreground mt-2 text-xs">
+                                QR rundown berlaku sampai {dateFormatter.format(new Date(project.rundown_qr_expires_at))}.
+                            </p>
+                        )}
                     </div>
                 </div>
 

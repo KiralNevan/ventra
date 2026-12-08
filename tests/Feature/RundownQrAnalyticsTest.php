@@ -40,6 +40,27 @@ class RundownQrAnalyticsTest extends TestCase
         $this->assertSame($slug, $project->fresh()->rundown_qr_slug);
     }
 
+    public function test_expired_qr_slug_is_rejected_and_rotated(): void
+    {
+        [$owner, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($owner, $organization, [
+            'status' => ProjectStatus::ACTIVE,
+            'event_date' => now()->addDays(10)->toDateString(),
+        ]);
+
+        $slug = app(MagicLinkService::class)->ensureRundownQrSlug($project);
+        $project->forceFill(['rundown_qr_expires_at' => now()->subMinute()])->save();
+
+        $this->get(route('rundown.qr.show', ['slug' => $slug]))->assertNotFound();
+        $this->getJson(route('rundown.qr.snapshot', ['slug' => $slug]))->assertNotFound();
+
+        $newSlug = app(MagicLinkService::class)->ensureRundownQrSlug($project->fresh());
+
+        $this->assertNotSame($slug, $newSlug);
+        $this->get(route('rundown.qr.show', ['slug' => $newSlug]))->assertOk();
+        $this->assertNotNull($project->fresh()->rundown_qr_expires_at);
+    }
+
     public function test_public_qr_rundown_tracks_open_and_snapshot_does_not(): void
     {
         [$owner, $organization] = $this->userWithOrganization();

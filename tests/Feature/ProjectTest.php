@@ -202,7 +202,7 @@ class ProjectTest extends TestCase
         $this->get(route('portal.show', ['token' => 'invalid-token']))->assertNotFound();
 
         $plain = app(MagicLinkService::class)->issue($project, MagicLinkService::CLIENT);
-        $project->forceFill(['token_expires_at' => now()->subMinute()])->save();
+        $project->magicLinks()->update(['expires_at' => now()->subMinute()]);
 
         $this->get(route('portal.show', ['token' => $plain]))->assertNotFound();
     }
