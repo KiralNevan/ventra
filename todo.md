@@ -557,6 +557,7 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Realtime | 100 koneksi SSE, snapshot 100/100 dalam 33ms | Uji beban gateway dev-mode |
 | 5 Des 2026 | Rundown | Manual CRUD, reorder, undo shift, editor di halaman proyek | 127 test total |
 | 8 Des 2026 | Legal & i18n | Halaman Syarat/Privasi, consent register + WhatsApp, lokalisasi validasi/auth | 138 test; lulus PostgreSQL |
+| 8 Des 2026 | Branding | White-label logo Pro di workspace, portal klien, dan rundown | 142 test; gate paket Pro |
 
 ---
 
@@ -589,7 +590,7 @@ Task yang sengaja ditunda sampai setelah 5 EO / 10 acara:
 - [x] Product analytics internal (X-11)
 - [ ] OpenAPI/Scramble (P0-12)
 - [ ] Xendit XenPlatform + split payout
-- [ ] White-label logo/domain
+- [x] White-label logo organisasi (domain kustom menyusul)
 - [ ] GPS check-in
 - [ ] E-signature
 - [ ] Vendor account/directory

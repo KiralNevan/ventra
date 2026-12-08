@@ -67,6 +67,11 @@ final class PlanService
         ];
     }
 
+    public function whiteLabelEnabled(Organization $organization): bool
+    {
+        return (bool) ($this->plan($organization)['white_label'] ?? false);
+    }
+
     public function activeProjectCount(Organization $organization): int
     {
         return EventProject::query()

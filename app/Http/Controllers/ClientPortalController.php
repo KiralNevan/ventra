@@ -12,6 +12,7 @@ use App\Models\EventProject;
 use App\Models\PaymentTerm;
 use App\Services\BriefService;
 use App\Services\MagicLinkService;
+use App\Services\OrganizationBranding;
 use App\Services\PaymentTermService;
 use App\Services\ProjectFileService;
 use Illuminate\Http\RedirectResponse;
@@ -38,9 +39,13 @@ final class ClientPortalController extends Controller
         $files = app(ProjectFileService::class);
         $brief = $project->brief()->first();
         $contract = $project->files()->where('category', 'contract')->latest()->first();
+        $organization = $project->organization;
 
         return Inertia::render('portal/show', [
             'token' => $token,
+            'organization' => $organization !== null
+                ? app(OrganizationBranding::class)->for($organization)
+                : null,
             'project' => $this->publicSummary($project),
             'brief' => $brief === null ? null : [
                 'content' => $brief->content,

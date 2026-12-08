@@ -17,6 +17,7 @@ use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LegalController;
+use App\Http\Controllers\OrganizationBrandingController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaymentTermController;
 use App\Http\Controllers\ProjectController;
@@ -38,6 +39,10 @@ Route::get('/', function () {
 
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
+
+Route::get('/branding/{organization}/logo', [OrganizationBrandingController::class, 'show'])
+    ->middleware('throttle:120,1')
+    ->name('branding.logo');
 
 Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])
     ->middleware('guest')
@@ -250,6 +255,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('payments/finish', [BillingController::class, 'finish'])
         ->name('payments.finish');
+
+    Route::get('settings/organization', [OrganizationBrandingController::class, 'edit'])
+        ->name('organization.edit');
+
+    Route::post('settings/organization/logo', [OrganizationBrandingController::class, 'update'])
+        ->middleware('throttle:10,1')
+        ->name('organization.logo.update');
+
+    Route::delete('settings/organization/logo', [OrganizationBrandingController::class, 'destroy'])
+        ->middleware('throttle:10,1')
+        ->name('organization.logo.destroy');
 
     Route::post('settings/billing/invoices/{invoice}/mark-paid', [BillingController::class, 'markPaid'])
         ->middleware('throttle:10,1')

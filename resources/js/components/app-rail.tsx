@@ -11,7 +11,15 @@ type RailItem = {
     icon: LucideIcon;
 };
 
-const settingsPaths = ['/settings', '/settings/profile', '/settings/password', '/settings/appearance', '/settings/two-factor', '/settings/billing'];
+const settingsPaths = [
+    '/settings',
+    '/settings/profile',
+    '/settings/password',
+    '/settings/appearance',
+    '/settings/two-factor',
+    '/settings/billing',
+    '/settings/organization',
+];
 
 function isCurrent(url: string, href: string): boolean {
     if (href === '/dashboard') {
@@ -46,6 +54,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
 export function AppRail() {
     const page = usePage<SharedData>();
     const { auth } = page.props;
+    const organization = auth.currentOrganization;
     const getInitials = useInitials();
     const url = page.url.split('?')[0];
     const canManage = auth.role === 'owner' || auth.role === 'admin';
@@ -76,10 +85,14 @@ export function AppRail() {
                     <Link
                         href="/dashboard"
                         prefetch
-                        aria-label="Ravlo dashboard"
-                        className="flex size-11 shrink-0 items-center justify-center text-[#dedbd1] transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#101112] focus-visible:outline-none"
+                        aria-label={`${organization?.name ?? 'Ravlo'} dashboard`}
+                        className="flex size-11 shrink-0 items-center justify-center overflow-hidden text-[#dedbd1] transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-[#dedbd1]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#101112] focus-visible:outline-none"
                     >
-                        <AppLogoIcon className="size-9" />
+                        {organization?.logo_url ? (
+                            <img src={organization.logo_url} alt={organization.name} className="max-h-9 max-w-9 rounded-lg object-contain" />
+                        ) : (
+                            <AppLogoIcon className="size-9" />
+                        )}
                     </Link>
 
                     <div className="mt-auto flex w-full flex-col items-center gap-2.5 px-2.5 pb-0.5">
