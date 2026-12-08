@@ -92,6 +92,7 @@ export interface ProjectDetail extends ProjectSummary {
     version: number;
     has_portal_pin: boolean;
     token_expires_at: string | null;
+    rundown_qr_expires_at: string | null;
     created_at: string | null;
 }
 

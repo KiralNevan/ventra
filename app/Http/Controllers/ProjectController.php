@@ -331,6 +331,7 @@ final class ProjectController extends Controller
     {
         Gate::authorize('update', $project);
 
+        $links->revokeAll($project);
         $tokens = $links->issueBoth($project);
         $links->rotateRundownQrSlug($project);
 
@@ -370,6 +371,7 @@ final class ProjectController extends Controller
             'version' => $project->version,
             'has_portal_pin' => $project->hasPortalPin(),
             'token_expires_at' => $project->token_expires_at?->toIso8601String(),
+            'rundown_qr_expires_at' => $project->rundown_qr_expires_at?->toIso8601String(),
             'created_at' => $project->created_at?->toIso8601String(),
         ];
     }

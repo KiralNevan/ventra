@@ -36,6 +36,7 @@ class EventProject extends Model
         'client_token_hash',
         'rundown_token_hash',
         'rundown_qr_slug',
+        'rundown_qr_expires_at',
         'token_expires_at',
         'portal_pin_hash',
         'contract_accepted_at',
@@ -57,6 +58,7 @@ class EventProject extends Model
             'contract_value' => 'integer',
             'status' => ProjectStatus::class,
             'version' => 'integer',
+            'rundown_qr_expires_at' => 'datetime',
             'token_expires_at' => 'datetime',
             'contract_accepted_at' => 'datetime',
             'whatsapp_consent_at' => 'datetime',
@@ -77,6 +79,11 @@ class EventProject extends Model
     public function files(): MorphMany
     {
         return $this->morphMany(File::class, 'attachable');
+    }
+
+    public function magicLinks(): HasMany
+    {
+        return $this->hasMany(MagicLink::class, 'project_id');
     }
 
     public function rundownItems(): HasMany

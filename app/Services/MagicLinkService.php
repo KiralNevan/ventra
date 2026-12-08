@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\EventProject;
+use App\Models\MagicLink;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -27,26 +28,49 @@ final class MagicLinkService
 
     public function issue(EventProject $project, string $type, int $days = 30): string
     {
+        $this->assertType($type);
+
         $plain = Str::random(64);
-        $column = $this->column($type);
+        $expiresAt = now()->addDays($days);
+
+        $project->magicLinks()->create([
+            'type' => $type,
+            'token_hash' => hash('sha256', $plain),
+            'expires_at' => $expiresAt,
+        ]);
+
+        // Kolom lama dipertahankan sebagai snapshot link terbaru untuk
+        // tampilan halaman proyek. Validasi token memakai tabel magic_links
+        // sehingga link lama tetap berlaku sampai kedaluwarsa.
+        $column = $type === self::CLIENT ? 'client_token_hash' : 'rundown_token_hash';
 
         $project->forceFill([
             $column => hash('sha256', $plain),
-            'token_expires_at' => now()->addDays($days),
+            'token_expires_at' => $expiresAt,
         ])->save();
 
         return $plain;
     }
 
+    public function revokeAll(EventProject $project): void
+    {
+        $project->magicLinks()
+            ->whereNull('revoked_at')
+            ->update(['revoked_at' => now()]);
+    }
+
     public function findProject(string $plain, string $type): ?EventProject
     {
-        $column = $this->column($type);
+        $this->assertType($type);
 
-        return EventProject::query()
-            ->withoutGlobalScope('organization')
-            ->where($column, hash('sha256', $plain))
-            ->where('token_expires_at', '>', now())
-            ->first();
+        return MagicLink::query()
+            ->with('project')
+            ->where('type', $type)
+            ->where('token_hash', hash('sha256', $plain))
+            ->whereNull('revoked_at')
+            ->where('expires_at', '>', now())
+            ->first()
+            ?->project;
     }
 
     public function clientUrl(string $plain): string
@@ -61,7 +85,9 @@ final class MagicLinkService
 
     public function ensureRundownQrSlug(EventProject $project): string
     {
-        if (filled($project->rundown_qr_slug)) {
+        if (filled($project->rundown_qr_slug)
+            && $project->rundown_qr_expires_at !== null
+            && $project->rundown_qr_expires_at->isFuture()) {
             return (string) $project->rundown_qr_slug;
         }
 
@@ -77,7 +103,16 @@ final class MagicLinkService
             ->where('rundown_qr_slug', $slug)
             ->exists());
 
-        $project->forceFill(['rundown_qr_slug' => $slug])->save();
+        $expiresAt = $project->event_date->copy()->addDays(7)->endOfDay();
+
+        if ($expiresAt->isPast()) {
+            $expiresAt = now()->addDay();
+        }
+
+        $project->forceFill([
+            'rundown_qr_slug' => $slug,
+            'rundown_qr_expires_at' => $expiresAt,
+        ])->save();
 
         return $slug;
     }
@@ -87,6 +122,7 @@ final class MagicLinkService
         return EventProject::query()
             ->withoutGlobalScope('organization')
             ->where('rundown_qr_slug', $slug)
+            ->where('rundown_qr_expires_at', '>', now())
             ->first();
     }
 
@@ -100,12 +136,10 @@ final class MagicLinkService
         return route('rundown.qr.snapshot', ['slug' => $slug]);
     }
 
-    private function column(string $type): string
+    private function assertType(string $type): void
     {
-        return match ($type) {
-            self::CLIENT => 'client_token_hash',
-            self::RUNDOWN => 'rundown_token_hash',
-            default => throw new InvalidArgumentException("Token type {$type} tidak dikenal."),
-        };
+        if (! in_array($type, [self::CLIENT, self::RUNDOWN], true)) {
+            throw new InvalidArgumentException("Token type {$type} tidak dikenal.");
+        }
     }
 }
