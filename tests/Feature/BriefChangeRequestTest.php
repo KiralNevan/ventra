@@ -11,6 +11,7 @@ use App\Enums\PaymentTermStatus;
 use App\Models\PaymentTerm;
 use App\Services\BriefService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Validation\ValidationException;
 use Tests\Concerns\CreatesVentraData;
 use Tests\TestCase;
 
@@ -82,6 +83,29 @@ class BriefChangeRequestTest extends TestCase
         $term = PaymentTerm::query()->findOrFail($changeRequest->payment_term_id);
         $this->assertSame(3_500_000, $term->amount);
         $this->assertSame(PaymentTermStatus::UNPAID, $term->payment_status);
+    }
+
+    public function test_rejected_change_request_cannot_be_approved_again(): void
+    {
+        [$user, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($user, $organization);
+
+        $briefs = app(BriefService::class);
+        $briefs->ensure($project, $user->id);
+
+        $changeRequest = $briefs->createChangeRequest(
+            $project,
+            ChangeRequestRequester::EO,
+            'Tambah lighting',
+            1_000_000,
+            $user->id,
+        );
+
+        $briefs->reject($changeRequest);
+
+        $this->expectException(ValidationException::class);
+
+        $briefs->approve($changeRequest->refresh(), ChangeRequestRequester::CLIENT);
     }
 
     public function test_zero_fee_change_request_is_applied_immediately(): void

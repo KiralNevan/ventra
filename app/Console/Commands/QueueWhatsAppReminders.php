@@ -31,7 +31,16 @@ final class QueueWhatsAppReminders extends Command
         $today = Carbon::now('Asia/Jakarta')->startOfDay();
         $queued = 0;
 
-        Organization::query()->each(function (Organization $organization) use ($outbox, $today, &$queued): void {
+        // Prefetch sekali agar tidak ada query di dalam loop per termin.
+        $queuedKeys = WhatsAppMessage::query()
+            ->withoutGlobalScope('organization')
+            ->where('idempotency_key', 'like', 'wa:%')
+            ->where('created_at', '>=', now()->subDays(60))
+            ->pluck('idempotency_key')
+            ->filter()
+            ->flip();
+
+        Organization::query()->each(function (Organization $organization) use ($outbox, $today, $queuedKeys, &$queued): void {
             $projects = EventProject::query()
                 ->withoutGlobalScope('organization')
                 ->where('organization_id', $organization->id)
@@ -63,9 +72,11 @@ final class QueueWhatsAppReminders extends Command
 
                     $key = "wa:event-reminder:h{$reminderDay}:{$project->id}:{$project->event_date->toDateString()}";
 
-                    if ($this->alreadyQueued($key)) {
+                    if ($queuedKeys->has($key)) {
                         continue;
                     }
+
+                    $queuedKeys->put($key, true);
 
                     $outbox->queue(
                         $organization,
@@ -98,9 +109,11 @@ final class QueueWhatsAppReminders extends Command
 
                     $key = "wa:payment-reminder:{$term->id}:{$term->due_date->toDateString()}";
 
-                    if ($this->alreadyQueued($key)) {
+                    if ($queuedKeys->has($key)) {
                         continue;
                     }
+
+                    $queuedKeys->put($key, true);
 
                     $outbox->queue(
                         $organization,
@@ -129,13 +142,5 @@ final class QueueWhatsAppReminders extends Command
         $this->info("Queued {$queued} WhatsApp reminder(s).");
 
         return self::SUCCESS;
-    }
-
-    private function alreadyQueued(string $key): bool
-    {
-        return WhatsAppMessage::query()
-            ->withoutGlobalScope('organization')
-            ->where('idempotency_key', $key)
-            ->exists();
     }
 }

@@ -16,8 +16,14 @@ final class RealtimeTokenService
             'exp' => now()->addMinutes((int) config('realtime.rust.token_ttl', 15))->timestamp,
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
+        $secret = (string) config('realtime.rust.secret');
+
+        if ($secret === '') {
+            throw new \RuntimeException('REALTIME_SECRET belum dikonfigurasi.');
+        }
+
         $encodedPayload = $this->base64UrlEncode((string) $payload);
-        $signature = hash_hmac('sha256', $encodedPayload, (string) config('realtime.rust.secret', 'dev-realtime-secret'), true);
+        $signature = hash_hmac('sha256', $encodedPayload, $secret, true);
 
         return $encodedPayload.'.'.$this->base64UrlEncode($signature);
     }

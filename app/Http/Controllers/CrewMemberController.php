@@ -24,15 +24,15 @@ final class CrewMemberController extends Controller
 
         $members = CrewMember::query()
             ->orderBy('full_name')
-            ->get()
-            ->map(fn (CrewMember $member): array => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn (CrewMember $member): array => [
                 'id' => $member->id,
                 'full_name' => $member->full_name,
                 'phone' => $member->phone,
                 'skill_role' => $member->skill_role,
                 'default_fee' => $member->default_fee,
-            ])
-            ->all();
+            ]);
 
         return Inertia::render('crew/index', [
             'organization' => $organization->only(['id', 'name']),

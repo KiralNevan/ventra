@@ -22,16 +22,16 @@ final class OrganizationMemberController extends Controller
 
         $members = $organization->memberships()
             ->with('user')
-            ->get()
-            ->map(fn ($membership): array => [
+            ->paginate(50)
+            ->withQueryString()
+            ->through(fn ($membership): array => [
                 'id' => $membership->id,
                 'name' => $membership->user?->name,
                 'email' => $membership->user?->email,
                 'role' => $membership->role->value,
                 'role_label' => $membership->role->label(),
                 'joined_at' => $membership->created_at?->toIso8601String(),
-            ])
-            ->all();
+            ]);
 
         $invitations = $organization->invitations()
             ->whereNull('accepted_at')

@@ -30,7 +30,8 @@ class BillingTest extends TestCase
                 ->component('settings/billing')
                 ->where('usage.plan.tier', 'STARTER')
                 ->has('plans', 3)
-                ->has('invoices', 0));
+                ->has('invoices.data', 0)
+                ->where('invoices.total', 0));
     }
 
     public function test_show_director_cannot_view_billing_page(): void
@@ -92,6 +93,25 @@ class BillingTest extends TestCase
         $response->assertOk();
         $this->assertStringContainsString('application/pdf', (string) $response->headers->get('content-type'));
         $this->assertStringStartsWith('%PDF', (string) $response->getContent());
+    }
+
+    public function test_checkout_is_rate_limited(): void
+    {
+        config([
+            'payments.midtrans.server_key' => null,
+            'payments.default' => 'manual',
+        ]);
+
+        [$owner] = $this->userWithOrganization();
+
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $this->actingAs($owner)
+                ->post(route('billing.checkout'), ['plan' => 'PRO_MONTHLY']);
+        }
+
+        $this->actingAs($owner)
+            ->post(route('billing.checkout'), ['plan' => 'PRO_MONTHLY'])
+            ->assertStatus(429);
     }
 
     public function test_starter_quota_blocks_second_active_project(): void

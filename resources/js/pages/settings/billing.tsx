@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem, type SharedData } from '@/types';
+import { type BreadcrumbItem, type Paginated, type SharedData } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Check, CreditCard, Download, FileText, Sparkles } from 'lucide-react';
 import { useState } from 'react';
@@ -96,7 +96,7 @@ export default function BillingIndex({
 }: {
     usage: Usage;
     plans: PlanOption[];
-    invoices: Invoice[];
+    invoices: Paginated<Invoice>;
     projects: ProjectOption[];
     selected_project_id: string;
     manual_instructions: string;
@@ -259,7 +259,7 @@ export default function BillingIndex({
                         <CardDescription>Unduh invoice PDF atau tandai pembayaran manual sebagai lunas.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        {invoices.length === 0 ? (
+                        {invoices.data.length === 0 ? (
                             <p className="text-muted-foreground py-8 text-center text-sm">Belum ada invoice.</p>
                         ) : (
                             <div className="overflow-x-auto">
@@ -276,7 +276,7 @@ export default function BillingIndex({
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {invoices.map((invoice) => (
+                                        {invoices.data.map((invoice) => (
                                             <tr key={invoice.id} className="border-b last:border-0">
                                                 <td className="py-3 pr-3 font-medium">{invoice.number}</td>
                                                 <td className="py-3 pr-3">{invoice.type_label}</td>
@@ -312,6 +312,26 @@ export default function BillingIndex({
                                         ))}
                                     </tbody>
                                 </table>
+                            </div>
+                        )}
+
+                        {invoices.last_page > 1 && (
+                            <div className="mt-4 flex flex-wrap items-center gap-2">
+                                {invoices.links.map((link) => (
+                                    <Button
+                                        key={link.label}
+                                        asChild={link.url !== null}
+                                        variant={link.active ? 'default' : 'outline'}
+                                        size="sm"
+                                        disabled={link.url === null}
+                                    >
+                                        {link.url ? (
+                                            <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        ) : (
+                                            <span dangerouslySetInnerHTML={{ __html: link.label }} />
+                                        )}
+                                    </Button>
+                                ))}
                             </div>
                         )}
                     </CardContent>

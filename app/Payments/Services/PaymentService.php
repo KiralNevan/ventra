@@ -57,16 +57,37 @@ final class PaymentService
             return $existing;
         }
 
-        $transaction = $existing ?? PaymentTransaction::create([
-            'organization_id' => $payable->paymentOrganizationId(),
-            'payable_type' => $payable->getMorphClass(),
-            'payable_id' => $payable->getKey(),
-            'gateway' => $gateway,
-            'external_id' => $this->externalId($gateway),
-            'method' => $gateway === GatewayName::MANUAL ? 'manual_transfer' : null,
-            'amount' => $payable->paymentAmount(),
-            'status' => PaymentStatus::PENDING,
-        ]);
+        $transaction = $existing;
+
+        if ($transaction === null) {
+            $this->expireStalePending($payable, $gateway);
+
+            try {
+                // Bungkus dalam transaksi (savepoint bila sudah ada transaksi
+                // luar) supaya unique violation di PostgreSQL tidak membuat
+                // transaksi luar ikut abort.
+                $transaction = DB::transaction(fn (): PaymentTransaction => PaymentTransaction::create([
+                    'organization_id' => $payable->paymentOrganizationId(),
+                    'payable_type' => $payable->getMorphClass(),
+                    'payable_id' => $payable->getKey(),
+                    'gateway' => $gateway,
+                    'external_id' => $this->externalId($gateway),
+                    'method' => $gateway === GatewayName::MANUAL ? 'manual_transfer' : null,
+                    'amount' => $payable->paymentAmount(),
+                    'status' => PaymentStatus::PENDING,
+                ]));
+            } catch (UniqueConstraintViolationException) {
+                // Request lain menang balapan dan sudah membuat transaksi
+                // pending. Pakai transaksi itu agar tidak ada double charge.
+                return PaymentTransaction::query()
+                    ->where('payable_type', $payable->getMorphClass())
+                    ->where('payable_id', $payable->getKey())
+                    ->where('gateway', $gateway->value)
+                    ->where('status', PaymentStatus::PENDING->value)
+                    ->latest()
+                    ->firstOrFail();
+            }
+        }
 
         try {
             $intent = $this->manager->driver($gateway)->createPayment($transaction);
@@ -260,14 +281,16 @@ final class PaymentService
     private function storeWebhookEvent(GatewayName $gateway, WebhookEventData $data): WebhookEvent
     {
         try {
-            return WebhookEvent::create([
+            // Savepoint: di PostgreSQL constraint violation meng-abort seluruh
+            // transaksi, sehingga query fallback di bawah akan gagal tanpa ini.
+            return DB::transaction(fn (): WebhookEvent => WebhookEvent::create([
                 'gateway' => $gateway,
                 'event_id' => $data->eventId,
                 'event_type' => $data->eventType,
                 'status' => WebhookStatus::RECEIVED,
                 'signature_valid' => true,
                 'payload' => $data->payload,
-            ]);
+            ]));
         } catch (UniqueConstraintViolationException) {
             return WebhookEvent::query()
                 ->where('gateway', $gateway->value)
@@ -297,6 +320,22 @@ final class PaymentService
         } catch (\Throwable $exception) {
             report($exception);
         }
+    }
+
+    /**
+     * Tandai transaksi pending yang sudah lewat masa berlaku agar tidak
+     * menghalangi pembuatan transaksi baru oleh unique index parsial.
+     */
+    private function expireStalePending(Payable $payable, GatewayName $gateway): void
+    {
+        PaymentTransaction::query()
+            ->where('payable_type', $payable->getMorphClass())
+            ->where('payable_id', $payable->getKey())
+            ->where('gateway', $gateway->value)
+            ->where('status', PaymentStatus::PENDING->value)
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '<=', now())
+            ->update(['status' => PaymentStatus::EXPIRED->value]);
     }
 
     private function defaultGateway(): GatewayName

@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\WhatsAppMessage;
 use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\DB;
 
 final class WhatsAppOutboxService
 {
@@ -46,7 +47,9 @@ final class WhatsAppOutboxService
         $message = $this->templates->render($templateKey, $data, $customBody);
 
         try {
-            $record = WhatsAppMessage::query()
+            // Savepoint agar unique violation tidak meng-abort transaksi luar
+            // saat berjalan di PostgreSQL.
+            $record = DB::transaction(fn (): WhatsAppMessage => WhatsAppMessage::query()
                 ->withoutGlobalScope('organization')
                 ->create([
                     'organization_id' => $organization->id,
@@ -64,7 +67,7 @@ final class WhatsAppOutboxService
                         'data' => $data,
                         'project_title' => $project?->title,
                     ],
-                ]);
+                ]));
         } catch (UniqueConstraintViolationException) {
             return WhatsAppMessage::query()
                 ->withoutGlobalScope('organization')

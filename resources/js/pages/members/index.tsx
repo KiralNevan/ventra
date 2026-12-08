@@ -4,8 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, router, useForm, usePage } from '@inertiajs/react';
+import { type BreadcrumbItem, type Paginated, type SharedData } from '@/types';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { Copy, Mail, Trash2, UserPlus, Users } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
@@ -46,7 +46,7 @@ export default function MembersIndex({
     roles,
 }: {
     organization: { id: string; name: string; slug: string };
-    members: Member[];
+    members: Paginated<Member>;
     invitations: PendingInvitation[];
     roles: RoleOption[];
 }) {
@@ -81,7 +81,7 @@ export default function MembersIndex({
                 <div className="flex flex-col gap-2">
                     <div className="flex flex-wrap items-center gap-3">
                         <h1 className="text-3xl font-bold tracking-[-0.035em]">Anggota</h1>
-                        <Badge variant="secondary">{members.length} aktif</Badge>
+                        <Badge variant="secondary">{members.total} aktif</Badge>
                     </div>
                     <p className="text-muted-foreground text-sm">Kelola akses dan undangan untuk {organization.name}.</p>
                 </div>
@@ -159,11 +159,11 @@ export default function MembersIndex({
                                 </CardTitle>
                                 <CardDescription>Siapa saja yang punya akses ke workspace.</CardDescription>
                             </div>
-                            <Badge variant="outline">{members.length}</Badge>
+                            <Badge variant="outline">{members.total}</Badge>
                         </CardHeader>
                         <CardContent>
                             <div className="space-y-1">
-                                {members.map((member) => (
+                                {members.data.map((member) => (
                                     <div
                                         key={member.id}
                                         className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white/[0.03]"
@@ -241,6 +241,26 @@ export default function MembersIndex({
                         </CardContent>
                     </Card>
                 </div>
+
+                {members.last_page > 1 && (
+                    <div className="flex flex-wrap items-center gap-2">
+                        {members.links.map((link) => (
+                            <Button
+                                key={link.label}
+                                asChild={link.url !== null}
+                                variant={link.active ? 'default' : 'outline'}
+                                size="sm"
+                                disabled={link.url === null}
+                            >
+                                {link.url ? (
+                                    <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                ) : (
+                                    <span dangerouslySetInnerHTML={{ __html: link.label }} />
+                                )}
+                            </Button>
+                        ))}
+                    </div>
+                )}
             </div>
         </AppLayout>
     );

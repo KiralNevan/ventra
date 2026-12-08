@@ -131,6 +131,33 @@ class ProjectTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->component('portal/show'));
     }
 
+    public function test_portal_pin_protects_mutating_actions(): void
+    {
+        [$user, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($user, $organization, [
+            'portal_pin_hash' => Hash::make('1234'),
+        ]);
+
+        $plain = app(MagicLinkService::class)->issue($project, MagicLinkService::CLIENT);
+
+        $this->post(route('portal.brief.lock', ['token' => $plain]))->assertForbidden();
+        $this->post(route('portal.change-requests.store', ['token' => $plain]), [
+            'description' => 'Tambah photobooth',
+        ])->assertForbidden();
+        $this->post(route('portal.contract.accept', ['token' => $plain]))->assertForbidden();
+
+        $this->post(route('portal.unlock', ['token' => $plain]), ['pin' => '1234'])
+            ->assertRedirect(route('portal.show', ['token' => $plain]));
+
+        $this->post(route('portal.brief.lock', ['token' => $plain]))
+            ->assertRedirect();
+
+        $this->post(route('portal.contract.accept', ['token' => $plain]))
+            ->assertRedirect();
+
+        $this->assertNotNull($project->fresh()->contract_accepted_at);
+    }
+
     public function test_client_portal_works_without_pin(): void
     {
         [$user, $organization] = $this->userWithOrganization();

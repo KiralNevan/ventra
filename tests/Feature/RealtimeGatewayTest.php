@@ -17,6 +17,8 @@ class RealtimeGatewayTest extends TestCase
 
     public function test_token_contains_project_and_valid_signature(): void
     {
+        config(['realtime.rust.secret' => 'test-secret']);
+
         [$owner, $organization] = $this->userWithOrganization();
         $project = $this->projectFor($owner, $organization);
 
@@ -31,12 +33,25 @@ class RealtimeGatewayTest extends TestCase
         $this->assertTrue(hash_equals($expected, base64_decode(strtr($signature, '-_', '+/'))));
     }
 
+    public function test_missing_secret_is_rejected_instead_of_using_a_default(): void
+    {
+        config(['realtime.rust.secret' => null]);
+
+        [$owner, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($owner, $organization);
+
+        $this->expectException(\RuntimeException::class);
+
+        app(RealtimeTokenService::class)->token($project);
+    }
+
     public function test_rundown_page_uses_rust_stream_url_when_enabled(): void
     {
         config([
             'realtime.driver' => 'rust',
             'realtime.rust.enabled' => true,
             'realtime.rust.url' => 'http://127.0.0.1:8081',
+            'realtime.rust.secret' => 'test-secret',
         ]);
 
         [$owner, $organization] = $this->userWithOrganization();

@@ -25,7 +25,7 @@ return [
     'rust' => [
         'enabled' => (bool) env('REALTIME_RUST_ENABLED', false),
         'url' => env('REALTIME_RUST_URL', 'http://127.0.0.1:8081'),
-        'secret' => env('REALTIME_SECRET', 'dev-realtime-secret'),
+        'secret' => env('REALTIME_SECRET'),
         'token_ttl' => (int) env('REALTIME_TOKEN_TTL', 15),
     ],
 ];

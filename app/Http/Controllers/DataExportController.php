@@ -50,7 +50,7 @@ final class DataExportController extends Controller
 
         $projects = EventProject::query()
             ->orderByDesc('event_date')
-            ->get();
+            ->cursor();
 
         return $this->csv('proyek-ravlo.csv', [
             'ID', 'Judul', 'Klien', 'Telepon', 'Tanggal Acara', 'Venue', 'Nilai Kontrak', 'Status', 'Dibuat',
@@ -76,7 +76,7 @@ final class DataExportController extends Controller
             ->where('organization_id', $organization->id)
             ->with('user:id,name,email')
             ->latest()
-            ->get();
+            ->lazy(500);
 
         return $this->csv('audit-log-ravlo.csv', [
             'Waktu', 'Aktor', 'Email', 'Aksi', 'Subjek', 'Status', 'IP',
@@ -99,7 +99,7 @@ final class DataExportController extends Controller
         $messages = WhatsAppMessage::query()
             ->where('organization_id', $organization->id)
             ->latest()
-            ->get();
+            ->cursor();
 
         return $this->csv('wa-outbox-ravlo.csv', [
             'Dibuat', 'Penerima', 'Nomor', 'Template', 'Status', 'Gateway', 'Percobaan', 'Terkirim', 'Error',

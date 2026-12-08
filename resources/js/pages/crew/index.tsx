@@ -4,8 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, router, useForm, usePage } from '@inertiajs/react';
+import { type BreadcrumbItem, type Paginated, type SharedData } from '@/types';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { Trash2, UserPlus, Users } from 'lucide-react';
 import { type FormEvent } from 'react';
 
@@ -25,7 +25,13 @@ interface CrewMember {
     default_fee: number;
 }
 
-export default function CrewIndex({ organization, members }: { organization: { id: string; name: string }; members: CrewMember[] }) {
+export default function CrewIndex({
+    organization,
+    members,
+}: {
+    organization: { id: string; name: string };
+    members: Paginated<CrewMember>;
+}) {
     const { flash } = usePage<SharedData>().props;
     const { data, setData, post, processing, errors, reset } = useForm({
         full_name: '',
@@ -50,7 +56,7 @@ export default function CrewIndex({ organization, members }: { organization: { i
                 <div className="flex flex-col gap-2">
                     <div className="flex flex-wrap items-center gap-3">
                         <h1 className="text-3xl font-bold tracking-[-0.035em]">Kru</h1>
-                        <Badge variant="secondary">{members.length} terdaftar</Badge>
+                        <Badge variant="secondary">{members.total} terdaftar</Badge>
                     </div>
                     <p className="text-muted-foreground text-sm">Database kru lepas untuk {organization.name}.</p>
                 </div>
@@ -122,10 +128,10 @@ export default function CrewIndex({ organization, members }: { organization: { i
                                 </CardTitle>
                                 <CardDescription>Semua kru yang bisa ditugaskan ke acara.</CardDescription>
                             </div>
-                            <Badge variant="outline">{members.length}</Badge>
+                            <Badge variant="outline">{members.total}</Badge>
                         </CardHeader>
                         <CardContent>
-                            {members.length === 0 ? (
+                            {members.data.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
                                     <Users className="text-muted-foreground size-8" />
                                     <p className="text-sm font-medium">Belum ada kru</p>
@@ -133,7 +139,7 @@ export default function CrewIndex({ organization, members }: { organization: { i
                                 </div>
                             ) : (
                                 <div className="space-y-1">
-                                    {members.map((member) => (
+                                    {members.data.map((member) => (
                                         <div
                                             key={member.id}
                                             className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white/[0.03]"
@@ -169,6 +175,26 @@ export default function CrewIndex({ organization, members }: { organization: { i
                         </CardContent>
                     </Card>
                 </div>
+
+                {members.last_page > 1 && (
+                    <div className="flex flex-wrap items-center gap-2">
+                        {members.links.map((link) => (
+                            <Button
+                                key={link.label}
+                                asChild={link.url !== null}
+                                variant={link.active ? 'default' : 'outline'}
+                                size="sm"
+                                disabled={link.url === null}
+                            >
+                                {link.url ? (
+                                    <Link href={link.url} dangerouslySetInnerHTML={{ __html: link.label }} />
+                                ) : (
+                                    <span dangerouslySetInnerHTML={{ __html: link.label }} />
+                                )}
+                            </Button>
+                        ))}
+                    </div>
+                )}
             </div>
         </AppLayout>
     );

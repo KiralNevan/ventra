@@ -10,6 +10,7 @@ use App\Services\RealtimePublisher;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
@@ -20,21 +21,27 @@ final class RundownItemController extends Controller
         Gate::authorize('update', $project);
 
         $data = $this->validated($request);
-        $nextOrder = (int) $project->rundownItems()->max('order_index') + 1;
         [$start, $end] = $this->timestamps($project, $data['start'], $data['end']);
 
-        $project->rundownItems()->create([
-            'order_index' => $nextOrder,
-            'session_name' => $data['session_name'],
-            'scheduled_start' => $start,
-            'scheduled_end' => $end,
-            'target_roles' => $this->roles($data['target_roles'] ?? null),
-            'fixed_anchor' => (bool) ($data['fixed_anchor'] ?? false),
-            'notes' => $data['notes'] ?? null,
-            'item_status' => $data['item_status'] ?? 'PENDING',
-        ]);
+        DB::transaction(function () use ($project, $data, $start, $end): void {
+            EventProject::query()->whereKey($project->id)->lockForUpdate()->firstOrFail();
 
-        $project->increment('version');
+            $nextOrder = (int) $project->rundownItems()->max('order_index') + 1;
+
+            $project->rundownItems()->create([
+                'order_index' => $nextOrder,
+                'session_name' => $data['session_name'],
+                'scheduled_start' => $start,
+                'scheduled_end' => $end,
+                'target_roles' => $this->roles($data['target_roles'] ?? null),
+                'fixed_anchor' => (bool) ($data['fixed_anchor'] ?? false),
+                'notes' => $data['notes'] ?? null,
+                'item_status' => $data['item_status'] ?? 'PENDING',
+            ]);
+
+            $project->increment('version');
+        });
+
         $realtime->publish($project->fresh());
 
         return back()->with('success', 'Sesi rundown ditambahkan.');
@@ -73,13 +80,18 @@ final class RundownItemController extends Controller
         Gate::authorize('update', $project);
         abort_unless($item->project_id === $project->id, 404);
 
-        $item->delete();
+        DB::transaction(function () use ($project, $item): void {
+            EventProject::query()->whereKey($project->id)->lockForUpdate()->firstOrFail();
 
-        foreach ($project->rundownItems()->orderBy('order_index')->get() as $index => $remaining) {
-            $remaining->forceFill(['order_index' => $index + 1])->save();
-        }
+            $item->delete();
 
-        $project->increment('version');
+            foreach ($project->rundownItems()->orderBy('order_index')->get() as $index => $remaining) {
+                $remaining->forceFill(['order_index' => $index + 1])->save();
+            }
+
+            $project->increment('version');
+        });
+
         $realtime->publish($project->fresh());
 
         return back()->with('success', 'Sesi rundown dihapus.');
@@ -98,11 +110,16 @@ final class RundownItemController extends Controller
 
         abort_if($items->count() !== count($data['ids']), 422, 'Ada sesi yang bukan milik proyek ini.');
 
-        foreach ($data['ids'] as $index => $id) {
-            $items[$id]->forceFill(['order_index' => $index + 1])->save();
-        }
+        DB::transaction(function () use ($project, $data, $items): void {
+            EventProject::query()->whereKey($project->id)->lockForUpdate()->firstOrFail();
 
-        $project->increment('version');
+            foreach ($data['ids'] as $index => $id) {
+                $items[$id]->forceFill(['order_index' => $index + 1])->save();
+            }
+
+            $project->increment('version');
+        });
+
         $realtime->publish($project->fresh());
 
         return back()->with('success', 'Urutan rundown diperbarui.');

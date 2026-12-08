@@ -8,6 +8,7 @@ use App\Enums\ProjectStatus;
 use App\Models\EventProject;
 use App\Models\Organization;
 use App\Payments\Models\BillingInvoice;
+use Illuminate\Support\Facades\DB;
 
 final class PlanService
 {
@@ -99,36 +100,44 @@ final class PlanService
 
     public function applyInvoice(BillingInvoice $invoice): void
     {
-        $organization = Organization::query()->find($invoice->organization_id);
+        // Dua invoice yang lunas hampir bersamaan tidak boleh saling
+        // menimpa perpanjangan paket (lost update). Kunci baris organisasi
+        // dan baca ulang expiry di dalam transaksi.
+        DB::transaction(function () use ($invoice): void {
+            $organization = Organization::query()
+                ->whereKey($invoice->organization_id)
+                ->lockForUpdate()
+                ->first();
 
-        if ($organization === null) {
-            return;
-        }
-
-        if ($invoice->type === BillingInvoice::TYPE_PAY_PER_EVENT) {
-            if ($invoice->project_id !== null) {
-                $project = EventProject::query()
-                    ->withoutGlobalScope('organization')
-                    ->where('organization_id', $organization->id)
-                    ->whereKey($invoice->project_id)
-                    ->first();
-
-                if ($project !== null && $project->status === ProjectStatus::DRAFT) {
-                    $project->forceFill(['status' => ProjectStatus::ACTIVE])->save();
-                }
+            if ($organization === null) {
+                return;
             }
 
-            return;
-        }
+            if ($invoice->type === BillingInvoice::TYPE_PAY_PER_EVENT) {
+                if ($invoice->project_id !== null) {
+                    $project = EventProject::query()
+                        ->withoutGlobalScope('organization')
+                        ->where('organization_id', $organization->id)
+                        ->whereKey($invoice->project_id)
+                        ->first();
 
-        $days = $invoice->type === BillingInvoice::TYPE_PRO_ANNUAL ? 365 : 30;
-        $base = $organization->plan_expires_at !== null && $organization->plan_expires_at->isFuture()
-            ? $organization->plan_expires_at->copy()
-            : now();
+                    if ($project !== null && $project->status === ProjectStatus::DRAFT) {
+                        $project->forceFill(['status' => ProjectStatus::ACTIVE])->save();
+                    }
+                }
 
-        $organization->forceFill([
-            'plan_tier' => 'PRO',
-            'plan_expires_at' => $base->addDays($days),
-        ])->save();
+                return;
+            }
+
+            $days = $invoice->type === BillingInvoice::TYPE_PRO_ANNUAL ? 365 : 30;
+            $base = $organization->plan_expires_at !== null && $organization->plan_expires_at->isFuture()
+                ? $organization->plan_expires_at->copy()
+                : now();
+
+            $organization->forceFill([
+                'plan_tier' => 'PRO',
+                'plan_expires_at' => $base->addDays($days),
+            ])->save();
+        });
     }
 }
