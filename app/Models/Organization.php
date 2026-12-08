@@ -28,6 +28,18 @@ class Organization extends Model
         ];
     }
 
+    public function logoUrl(): ?string
+    {
+        if ($this->logo_path === null) {
+            return null;
+        }
+
+        return route('branding.logo', [
+            'organization' => $this->id,
+            'v' => $this->updated_at?->timestamp,
+        ]);
+    }
+
     public function memberships(): HasMany
     {
         return $this->hasMany(Membership::class);

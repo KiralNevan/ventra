@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\EventProject;
 use App\Services\MagicLinkService;
+use App\Services\OrganizationBranding;
 use App\Services\RealtimeTokenService;
 use App\Services\RundownOpenTracker;
 use App\Services\RundownPresenter;
@@ -93,6 +94,9 @@ final class RundownPreviewController extends Controller
             'token' => $token,
             'snapshot_url' => $snapshotUrl,
             'stream_url' => $streamUrl,
+            'organization' => $project->organization !== null
+                ? app(OrganizationBranding::class)->for($project->organization)
+                : null,
             'project' => [
                 'title' => $project->title,
                 'event_date' => $project->event_date?->toDateString(),

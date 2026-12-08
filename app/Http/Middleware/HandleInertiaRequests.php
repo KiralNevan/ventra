@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Services\CurrentOrganization;
+use App\Services\OrganizationBranding;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -42,17 +43,19 @@ class HandleInertiaRequests extends Middleware
         $user = $request->user();
         $currentOrganization = app(CurrentOrganization::class)->get();
 
+        $currentOrganizationData = $currentOrganization !== null
+            ? [
+                ...$currentOrganization->only(['id', 'name', 'slug', 'plan_tier']),
+                ...app(OrganizationBranding::class)->for($currentOrganization),
+            ]
+            : null;
+
         return array_merge(parent::share($request), [
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
                 'user' => $user,
-                'currentOrganization' => $currentOrganization?->only([
-                    'id',
-                    'name',
-                    'slug',
-                    'plan_tier',
-                ]),
+                'currentOrganization' => $currentOrganizationData,
                 'role' => $user !== null && $currentOrganization !== null
                     ? $user->roleIn($currentOrganization)?->value
                     : null,

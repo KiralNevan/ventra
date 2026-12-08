@@ -39,6 +39,7 @@ const dateFormatter = new Intl.DateTimeFormat('id-ID', {
 
 export default function PortalShow({
     token,
+    organization,
     project,
     brief,
     terms,
@@ -48,6 +49,7 @@ export default function PortalShow({
     paymentInstructions,
 }: {
     token: string;
+    organization: { name: string; logo_url: string | null; white_label: boolean } | null;
     project: PortalProject;
     brief: BriefData | null;
     terms: PaymentTermData[];
@@ -91,10 +93,21 @@ export default function PortalShow({
             <Head title={`Portal ${project.title}`} />
 
             <header className="bg-background border-b">
-                <div className="mx-auto flex max-w-3xl items-center justify-between p-4 md:p-6">
-                    <div>
-                        <p className="text-muted-foreground text-xs tracking-wide uppercase">Portal Klien</p>
-                        <h1 className="text-xl font-semibold">{project.title}</h1>
+                <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 p-4 md:p-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        {organization?.logo_url && (
+                            <img
+                                src={organization.logo_url}
+                                alt={organization.name}
+                                className="max-h-10 max-w-10 shrink-0 rounded-lg object-contain"
+                            />
+                        )}
+                        <div className="min-w-0">
+                            <p className="text-muted-foreground truncate text-xs tracking-wide uppercase">
+                                {organization?.white_label ? organization.name : 'Portal Klien'}
+                            </p>
+                            <h1 className="truncate text-xl font-semibold">{project.title}</h1>
+                        </div>
                     </div>
                     <Badge variant={project.status === 'CANCELLED' ? 'destructive' : 'default'}>{project.status_label}</Badge>
                 </div>
@@ -300,7 +313,7 @@ export default function PortalShow({
                 </Card>
 
                 <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs">
-                    <span>Powered by Ravlo</span>
+                    {!organization?.white_label && <span>Powered by Ravlo</span>}
                     <a href={route('legal.terms')} className="underline underline-offset-4">
                         Syarat &amp; Ketentuan
                     </a>

@@ -39,6 +39,8 @@ export interface Organization {
     name: string;
     slug: string;
     plan_tier: string;
+    logo_url: string | null;
+    white_label: boolean;
 }
 
 export interface Paginated<T> {

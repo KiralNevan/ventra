@@ -30,6 +30,7 @@ mengelola termin, dan menjaga rundown tetap sinkron di Hari-H.
 - Dashboard **Control Room**: arus pembayaran, status portofolio, kesiapan rundown, kalender acara
 - Audit log organisasi + export CSV
 - Billing Ravlo: paket Starter/Pro, Pay-Per-Event, invoice PDF, kuota proyek
+- White-label logo organisasi untuk paket Pro (workspace, portal klien, rundown vendor)
 - WhatsApp outbox + template + reminder H-7/H-1/H-3
 - QR rundown stabil + tracking open + analytics internal
 - 2FA TOTP + recovery codes
