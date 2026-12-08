@@ -1,21 +1,15 @@
-# CI workflows (ready to activate)
+# CI workflows
 
-Workflow files live here because the current GitHub OAuth token does not have
-the `workflow` scope required to push `.github/workflows/*`.
+Workflows sekarang aktif di `.github/workflows/`:
 
-## Activate
+- `quality.yml` — Pint, Prettier, ESLint, TypeScript.
+- `tests.yml` — PHP tests di **PostgreSQL 16 + Redis 7**, plus asset build.
+- `realtime.yml` — Rust `cargo test` + release build.
 
-1. Create `.github/workflows/` in the repository.
-2. Copy these files into it:
-   - `quality.yml` — Pint, Prettier, ESLint, TypeScript
-   - `tests.yml` — PHP tests on PostgreSQL + Redis, plus asset build
-   - `realtime.yml` — Rust `cargo test` + release build
-3. Commit **only** `.github/workflows/*` with a token that has `workflow` scope
-   (or add the files through the GitHub web UI).
+Trigger: push ke `main` dan setiap pull request.
 
-`tests.yml` runs the suite against **PostgreSQL 16 + Redis 7**, not SQLite.
-This is deliberate: tenant scoping, row locks, partial unique indexes, and
-`jsonb` columns behave differently on PostgreSQL.
+Catatan: workflow meng-set `APP_ENV=testing` sebelum `composer install`, agar
+`package:discover` tidak memicu guard konfigurasi production.
 
 ## Local equivalents
 
@@ -42,6 +36,5 @@ php artisan test
 cd rust-gateway && cargo test
 ```
 
-If port 5432 is already used by another local service, set
-`POSTGRES_PORT=5435` before `docker compose up` and use the same port in
-`DB_PORT`.
+Jika port 5432 dipakai service lokal lain, set `POSTGRES_PORT=5435` sebelum
+`docker compose up` dan pakai port yang sama di `DB_PORT`.

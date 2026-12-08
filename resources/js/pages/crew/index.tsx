@@ -25,13 +25,7 @@ interface CrewMember {
     default_fee: number;
 }
 
-export default function CrewIndex({
-    organization,
-    members,
-}: {
-    organization: { id: string; name: string };
-    members: Paginated<CrewMember>;
-}) {
+export default function CrewIndex({ organization, members }: { organization: { id: string; name: string }; members: Paginated<CrewMember> }) {
     const { flash } = usePage<SharedData>().props;
     const { data, setData, post, processing, errors, reset } = useForm({
         full_name: '',
