@@ -63,7 +63,10 @@ final class PaymentService
             $this->expireStalePending($payable, $gateway);
 
             try {
-                $transaction = PaymentTransaction::create([
+                // Bungkus dalam transaksi (savepoint bila sudah ada transaksi
+                // luar) supaya unique violation di PostgreSQL tidak membuat
+                // transaksi luar ikut abort.
+                $transaction = DB::transaction(fn (): PaymentTransaction => PaymentTransaction::create([
                     'organization_id' => $payable->paymentOrganizationId(),
                     'payable_type' => $payable->getMorphClass(),
                     'payable_id' => $payable->getKey(),
@@ -72,7 +75,7 @@ final class PaymentService
                     'method' => $gateway === GatewayName::MANUAL ? 'manual_transfer' : null,
                     'amount' => $payable->paymentAmount(),
                     'status' => PaymentStatus::PENDING,
-                ]);
+                ]));
             } catch (UniqueConstraintViolationException) {
                 // Request lain menang balapan dan sudah membuat transaksi
                 // pending. Pakai transaksi itu agar tidak ada double charge.
@@ -278,14 +281,16 @@ final class PaymentService
     private function storeWebhookEvent(GatewayName $gateway, WebhookEventData $data): WebhookEvent
     {
         try {
-            return WebhookEvent::create([
+            // Savepoint: di PostgreSQL constraint violation meng-abort seluruh
+            // transaksi, sehingga query fallback di bawah akan gagal tanpa ini.
+            return DB::transaction(fn (): WebhookEvent => WebhookEvent::create([
                 'gateway' => $gateway,
                 'event_id' => $data->eventId,
                 'event_type' => $data->eventType,
                 'status' => WebhookStatus::RECEIVED,
                 'signature_valid' => true,
                 'payload' => $data->payload,
-            ]);
+            ]));
         } catch (UniqueConstraintViolationException) {
             return WebhookEvent::query()
                 ->where('gateway', $gateway->value)
