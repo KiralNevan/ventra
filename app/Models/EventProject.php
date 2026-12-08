@@ -40,6 +40,8 @@ class EventProject extends Model
         'portal_pin_hash',
         'contract_accepted_at',
         'contract_accepted_ip',
+        'whatsapp_consent_at',
+        'whatsapp_consent_ip',
     ];
 
     protected $hidden = [
@@ -57,6 +59,7 @@ class EventProject extends Model
             'version' => 'integer',
             'token_expires_at' => 'datetime',
             'contract_accepted_at' => 'datetime',
+            'whatsapp_consent_at' => 'datetime',
             'deleted_at' => 'datetime',
         ];
     }

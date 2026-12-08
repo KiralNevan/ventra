@@ -166,8 +166,13 @@ class DemoSeeder extends Seeder
                     'status' => $definition['status'],
                     'timezone' => 'Asia/Jakarta',
                     'description' => $definition['description'],
+                    'whatsapp_consent_at' => now(),
                 ],
             );
+
+        if ($project->whatsapp_consent_at === null) {
+            $project->forceFill(['whatsapp_consent_at' => now()])->save();
+        }
 
         if ($project->wasRecentlyCreated) {
             $project->forceFill([

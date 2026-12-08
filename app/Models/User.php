@@ -29,6 +29,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'current_organization_id',
         'google_id',
         'avatar_url',
+        'terms_accepted_at',
+        'terms_version',
     ];
 
     /**
@@ -48,6 +50,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_secret' => 'encrypted',
             'two_factor_recovery_codes' => 'encrypted:array',

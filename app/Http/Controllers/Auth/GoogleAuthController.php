@@ -49,6 +49,10 @@ final class GoogleAuthController extends Controller
                 'google_id' => $googleUser->getId(),
                 'avatar_url' => $googleUser->getAvatar(),
                 'email_verified_at' => now(),
+                // Tombol Google menampilkan pemberitahuan Syarat & Privasi;
+                // pencatatan ini menyimpan versi dokumen yang berlaku.
+                'terms_accepted_at' => now(),
+                'terms_version' => (string) config('legal.version'),
             ]);
 
             $organizations->createFor($user);

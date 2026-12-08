@@ -16,6 +16,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaymentTermController;
 use App\Http\Controllers\ProjectController;
@@ -34,6 +35,9 @@ use Inertia\Inertia;
 Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
+
+Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
+Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
 
 Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])
     ->middleware('guest')
@@ -70,6 +74,10 @@ Route::post('/p/{token}/change-requests/{changeRequest}/approve', [ClientPortalC
 Route::post('/p/{token}/contract/accept', [ClientPortalController::class, 'acceptContract'])
     ->middleware('throttle:10,1')
     ->name('portal.contract.accept');
+
+Route::post('/p/{token}/whatsapp-consent', [ClientPortalController::class, 'recordWhatsAppConsent'])
+    ->middleware('throttle:10,1')
+    ->name('portal.whatsapp-consent');
 
 Route::post('/p/{token}/terms/{term}/proof', [ClientPortalController::class, 'uploadProof'])
     ->middleware('throttle:10,1')

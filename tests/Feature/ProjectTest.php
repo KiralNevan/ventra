@@ -145,6 +145,7 @@ class ProjectTest extends TestCase
             'description' => 'Tambah photobooth',
         ])->assertForbidden();
         $this->post(route('portal.contract.accept', ['token' => $plain]))->assertForbidden();
+        $this->post(route('portal.whatsapp-consent', ['token' => $plain]), ['consent' => true])->assertForbidden();
 
         $this->post(route('portal.unlock', ['token' => $plain]), ['pin' => '1234'])
             ->assertRedirect(route('portal.show', ['token' => $plain]));
@@ -156,6 +157,27 @@ class ProjectTest extends TestCase
             ->assertRedirect();
 
         $this->assertNotNull($project->fresh()->contract_accepted_at);
+    }
+
+    public function test_client_can_grant_and_revoke_whatsapp_consent(): void
+    {
+        [$user, $organization] = $this->userWithOrganization();
+        $project = $this->projectFor($user, $organization);
+        $plain = app(MagicLinkService::class)->issue($project, MagicLinkService::CLIENT);
+
+        $this->post(route('portal.whatsapp-consent', ['token' => $plain]), ['consent' => true])
+            ->assertRedirect();
+
+        $project->refresh();
+        $this->assertNotNull($project->whatsapp_consent_at);
+        $this->assertNotNull($project->whatsapp_consent_ip);
+
+        $this->post(route('portal.whatsapp-consent', ['token' => $plain]), ['consent' => false])
+            ->assertRedirect();
+
+        $project->refresh();
+        $this->assertNull($project->whatsapp_consent_at);
+        $this->assertNull($project->whatsapp_consent_ip);
     }
 
     public function test_client_portal_works_without_pin(): void

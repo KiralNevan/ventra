@@ -556,6 +556,7 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Ops | QR rundown, open tracking, analytics, export, retensi, PWA/IndexedDB | CI workflow ditambahkan |
 | 5 Des 2026 | Realtime | 100 koneksi SSE, snapshot 100/100 dalam 33ms | Uji beban gateway dev-mode |
 | 5 Des 2026 | Rundown | Manual CRUD, reorder, undo shift, editor di halaman proyek | 127 test total |
+| 8 Des 2026 | Legal & i18n | Halaman Syarat/Privasi, consent register + WhatsApp, lokalisasi validasi/auth | 138 test; lulus PostgreSQL |
 
 ---
 

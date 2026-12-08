@@ -3,6 +3,12 @@
 **Status:** draft untuk pilot
 **Bukan nasihat hukum.** Konsultasikan dengan profesional sebelum produksi.
 
+> **Implementasi aplikasi (8 Des 2026):** halaman `/terms` dan `/privacy` sudah
+> tersedia, pendaftaran email mewajibkan persetujuan, pengguna Google dicatat
+> versinya, dan consent notifikasi WhatsApp dapat diberikan/dicabut dari portal
+> klien. Isi dokumen masih draft dan **wajib direview lawyer** sebelum dipakai
+> untuk invoice berbayar pertama.
+
 ## 1. Dokumen Wajib
 
 - [ ] Terms of Service Ravlo
