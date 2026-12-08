@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { type BriefData, type ChangeRequestData, type PaymentTermData } from '@/types';
 import { Head, router, useForm } from '@inertiajs/react';
-import { CalendarDays, CheckCircle2, FileText, Lock, MapPin, Upload } from 'lucide-react';
+import { CalendarDays, CheckCircle2, FileText, Lock, MapPin, MessageCircle, Upload } from 'lucide-react';
 import { type FormEvent } from 'react';
 
 interface PortalProject {
@@ -44,6 +44,7 @@ export default function PortalShow({
     terms,
     changeRequests,
     contract,
+    whatsappConsent,
     paymentInstructions,
 }: {
     token: string;
@@ -52,6 +53,7 @@ export default function PortalShow({
     terms: PaymentTermData[];
     changeRequests: ChangeRequestData[];
     contract: ContractData;
+    whatsappConsent: { granted: boolean; at: string | null };
     paymentInstructions: string;
 }) {
     const crForm = useForm({ description: '' });
@@ -74,6 +76,14 @@ export default function PortalShow({
             preserveScroll: true,
             onSuccess: () => crForm.reset(),
         });
+    };
+
+    const updateWhatsAppConsent = (consent: boolean) => {
+        if (!consent && !confirm('Cabut persetujuan notifikasi WhatsApp?')) {
+            return;
+        }
+
+        router.post(route('portal.whatsapp-consent', { token }), { consent }, { preserveScroll: true });
     };
 
     return (
@@ -257,7 +267,47 @@ export default function PortalShow({
                     </CardContent>
                 </Card>
 
-                <p className="text-muted-foreground text-center text-xs">Powered by Ravlo</p>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <MessageCircle className="text-muted-foreground size-4" />
+                            Notifikasi WhatsApp
+                        </CardTitle>
+                        <CardDescription>Pengingat acara dan pembayaran hanya dikirim jika Anda menyetujuinya.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                        {whatsappConsent.granted ? (
+                            <>
+                                <p className="text-sm text-emerald-700">
+                                    Disetujui
+                                    {whatsappConsent.at ? ` pada ${dateFormatter.format(new Date(whatsappConsent.at))}` : ''}.
+                                </p>
+                                <Button size="sm" variant="outline" onClick={() => updateWhatsAppConsent(false)}>
+                                    Cabut persetujuan
+                                </Button>
+                            </>
+                        ) : (
+                            <>
+                                <p className="text-muted-foreground text-sm">
+                                    Kami tidak mengirim pesan otomatis tanpa persetujuan Anda. Persetujuan dapat dicabut kapan saja.
+                                </p>
+                                <Button size="sm" onClick={() => updateWhatsAppConsent(true)}>
+                                    Setujui notifikasi WhatsApp
+                                </Button>
+                            </>
+                        )}
+                    </CardContent>
+                </Card>
+
+                <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs">
+                    <span>Powered by Ravlo</span>
+                    <a href={route('legal.terms')} className="underline underline-offset-4">
+                        Syarat &amp; Ketentuan
+                    </a>
+                    <a href={route('legal.privacy')} className="underline underline-offset-4">
+                        Kebijakan Privasi
+                    </a>
+                </div>
             </main>
         </div>
     );

@@ -120,6 +120,7 @@ class WhatsAppOutboxTest extends TestCase
             'contract_value' => 10_000_000,
             'status' => ProjectStatus::ACTIVE,
             'timezone' => 'Asia/Jakarta',
+            'whatsapp_consent_at' => now('Asia/Jakarta'),
         ]);
 
         $project->paymentTerms()->create([
@@ -138,6 +139,41 @@ class WhatsAppOutboxTest extends TestCase
         $this->assertDatabaseCount('whatsapp_messages', 2);
 
         Queue::assertPushed(SendWhatsAppMessage::class, 2);
+
+        Carbon::setTestNow();
+    }
+
+    public function test_reminder_command_skips_projects_without_whatsapp_consent(): void
+    {
+        Queue::fake();
+        Carbon::setTestNow(Carbon::parse('2026-12-05 09:00:00', 'Asia/Jakarta'));
+
+        [$owner, $organization] = $this->userWithOrganization();
+
+        $project = EventProject::query()->withoutGlobalScope('organization')->create([
+            'organization_id' => $organization->id,
+            'created_by' => $owner->id,
+            'title' => 'Acara Tanpa Consent',
+            'client_name' => 'Klien Tanpa Consent',
+            'client_phone' => '08123456789',
+            'event_date' => now('Asia/Jakarta')->addDays(7)->toDateString(),
+            'venue' => 'Venue Reminder',
+            'contract_value' => 10_000_000,
+            'status' => ProjectStatus::ACTIVE,
+            'timezone' => 'Asia/Jakarta',
+        ]);
+
+        $project->paymentTerms()->create([
+            'label' => 'DP',
+            'amount' => 5_000_000,
+            'due_date' => now('Asia/Jakarta')->addDays(3)->toDateString(),
+            'payment_status' => PaymentTermStatus::UNPAID,
+        ]);
+
+        $this->artisan('whatsapp:reminders')->assertSuccessful();
+
+        $this->assertDatabaseCount('whatsapp_messages', 0);
+        Queue::assertNothingPushed();
 
         Carbon::setTestNow();
     }

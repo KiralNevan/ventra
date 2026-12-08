@@ -1,20 +1,21 @@
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
-
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
+import { Head, useForm } from '@inertiajs/react';
+import { LoaderCircle } from 'lucide-react';
+import { FormEventHandler } from 'react';
 
 interface RegisterForm {
     name: string;
     email: string;
     password: string;
     password_confirmation: string;
-    [key: string]: string;
+    terms: boolean;
+    [key: string]: string | boolean;
 }
 
 export default function Register() {
@@ -23,6 +24,7 @@ export default function Register() {
         email: '',
         password: '',
         password_confirmation: '',
+        terms: false,
     });
 
     const submit: FormEventHandler = (e) => {
@@ -33,12 +35,12 @@ export default function Register() {
     };
 
     return (
-        <AuthLayout title="Create an account" description="Enter your details below to create your account">
-            <Head title="Register" />
+        <AuthLayout title="Buat akun" description="Masukkan data Anda untuk mulai mengelola acara di Ravlo.">
+            <Head title="Daftar" />
             <form className="flex flex-col gap-6" onSubmit={submit}>
                 <div className="grid gap-6">
                     <div className="grid gap-2">
-                        <Label htmlFor="name">Name</Label>
+                        <Label htmlFor="name">Nama lengkap</Label>
                         <Input
                             id="name"
                             type="text"
@@ -49,13 +51,13 @@ export default function Register() {
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
                             disabled={processing}
-                            placeholder="Full name"
+                            placeholder="Nama lengkap"
                         />
                         <InputError message={errors.name} className="mt-2" />
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
+                        <Label htmlFor="email">Alamat email</Label>
                         <Input
                             id="email"
                             type="email"
@@ -81,13 +83,13 @@ export default function Register() {
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
                             disabled={processing}
-                            placeholder="Password"
+                            placeholder="Minimal 8 karakter"
                         />
                         <InputError message={errors.password} />
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="password_confirmation">Confirm password</Label>
+                        <Label htmlFor="password_confirmation">Konfirmasi password</Label>
                         <Input
                             id="password_confirmation"
                             type="password"
@@ -97,14 +99,40 @@ export default function Register() {
                             value={data.password_confirmation}
                             onChange={(e) => setData('password_confirmation', e.target.value)}
                             disabled={processing}
-                            placeholder="Confirm password"
+                            placeholder="Ulangi password"
                         />
                         <InputError message={errors.password_confirmation} />
                     </div>
 
-                    <Button type="submit" className="mt-2 w-full" tabIndex={5} disabled={processing}>
+                    <div className="grid gap-2">
+                        <div className="flex items-start gap-3">
+                            <Checkbox
+                                id="terms"
+                                checked={data.terms}
+                                onCheckedChange={(checked) => setData('terms', checked === true)}
+                                disabled={processing}
+                                tabIndex={5}
+                            />
+                            <div className="text-sm leading-relaxed">
+                                <Label htmlFor="terms" className="font-normal">
+                                    Saya menyetujui{' '}
+                                </Label>
+                                <a href={route('legal.terms')} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                                    Syarat dan Ketentuan
+                                </a>
+                                <span className="text-muted-foreground"> serta </span>
+                                <a href={route('legal.privacy')} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                                    Kebijakan Privasi
+                                </a>
+                                <span className="text-muted-foreground"> Ravlo.</span>
+                            </div>
+                        </div>
+                        <InputError message={errors.terms} />
+                    </div>
+
+                    <Button type="submit" className="mt-2 w-full" tabIndex={6} disabled={processing}>
                         {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                        Create account
+                        Buat akun
                     </Button>
 
                     <div className="text-muted-foreground relative my-2 text-center text-xs">
@@ -115,12 +143,16 @@ export default function Register() {
                     <Button type="button" variant="outline" className="w-full" asChild>
                         <a href={route('auth.google')}>Daftar dengan Google</a>
                     </Button>
+
+                    <p className="text-muted-foreground text-center text-xs">
+                        Dengan mendaftar menggunakan Google, Anda menyetujui Syarat dan Ketentuan serta Kebijakan Privasi Ravlo.
+                    </p>
                 </div>
 
                 <div className="text-muted-foreground text-center text-sm">
-                    Already have an account?{' '}
-                    <TextLink href={route('login')} tabIndex={6}>
-                        Log in
+                    Sudah punya akun?{' '}
+                    <TextLink href={route('login')} tabIndex={7}>
+                        Masuk
                     </TextLink>
                 </div>
             </form>

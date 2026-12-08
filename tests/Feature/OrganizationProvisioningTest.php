@@ -21,6 +21,7 @@ class OrganizationProvisioningTest extends TestCase
             'email' => 'andi@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'terms' => true,
         ]);
 
         $response->assertRedirect(route('dashboard'));

@@ -81,6 +81,10 @@ final class ClientPortalController extends Controller
                 'url' => $contract !== null ? $files->downloadUrl($contract) : null,
                 'accepted_at' => $project->contract_accepted_at?->toIso8601String(),
             ],
+            'whatsappConsent' => [
+                'granted' => $project->whatsapp_consent_at !== null,
+                'at' => $project->whatsapp_consent_at?->toIso8601String(),
+            ],
             'paymentInstructions' => (string) config('payments.manual.instructions'),
         ]);
     }
@@ -188,6 +192,35 @@ final class ClientPortalController extends Controller
         ])->save();
 
         return back()->with('success', 'Kontrak disetujui.');
+    }
+
+    public function recordWhatsAppConsent(
+        Request $request,
+        string $token,
+        MagicLinkService $links,
+    ): RedirectResponse {
+        $project = $this->findProject($token, $links);
+        $this->ensureUnlocked($request, $project);
+
+        $data = $request->validate([
+            'consent' => ['required', 'boolean'],
+        ]);
+
+        if ((bool) $data['consent']) {
+            $project->forceFill([
+                'whatsapp_consent_at' => $project->whatsapp_consent_at ?? now(),
+                'whatsapp_consent_ip' => $request->ip(),
+            ])->save();
+
+            return back()->with('success', 'Persetujuan notifikasi WhatsApp dicatat.');
+        }
+
+        $project->forceFill([
+            'whatsapp_consent_at' => null,
+            'whatsapp_consent_ip' => null,
+        ])->save();
+
+        return back()->with('success', 'Persetujuan notifikasi WhatsApp dicabut.');
     }
 
     public function uploadProof(

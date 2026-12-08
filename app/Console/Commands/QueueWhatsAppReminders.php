@@ -53,6 +53,12 @@ final class QueueWhatsAppReminders extends Command
                     continue;
                 }
 
+                // Pengingat otomatis hanya untuk klien yang sudah memberikan
+                // persetujuan eksplisit lewat portal.
+                if ($project->whatsapp_consent_at === null) {
+                    continue;
+                }
+
                 $link = null;
                 $linkForProject = function () use (&$link, $project): string {
                     if ($link === null) {
