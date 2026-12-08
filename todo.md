@@ -559,6 +559,7 @@ corporate EO atau alat rundown murni.
 | 8 Des 2026 | Import | Import rundown XLSX + CSV, termasuk konversi waktu Excel | 139 test; lulus PostgreSQL |
 | 8 Des 2026 | Legal & i18n | Halaman Syarat/Privasi, consent register + WhatsApp, lokalisasi validasi/auth | 138 test; lulus PostgreSQL |
 | 8 Des 2026 | Branding | White-label logo Pro di workspace, portal klien, dan rundown | 142 test; gate paket Pro |
+| 8 Des 2026 | CI | Workflow aktif: quality, tests PostgreSQL/Redis, Rust gateway | 147 test |
 
 ---
 
