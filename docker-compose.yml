@@ -4,7 +4,7 @@ services:
     container_name: ventra-postgres
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     environment:
       POSTGRES_DB: ventra
       POSTGRES_USER: ventra
@@ -22,7 +22,7 @@ services:
     container_name: ventra-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT:-6379}:6379"
     volumes:
       - ventra-redis:/data
     healthcheck:
