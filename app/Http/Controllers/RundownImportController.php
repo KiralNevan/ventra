@@ -20,7 +20,7 @@ final class RundownImportController extends Controller
         Gate::authorize('update', $project);
 
         $request->validate([
-            'file' => ['required', 'file', 'max:5120', 'mimes:csv,txt'],
+            'file' => ['required', 'file', 'max:5120', 'mimes:csv,txt,xlsx', 'extensions:csv,txt,xlsx'],
         ]);
 
         $count = $import->import($project, $request->file('file'));

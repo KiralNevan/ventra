@@ -500,9 +500,10 @@ function RundownImportForm({ projectId }: { projectId: string }) {
 
     return (
         <div className="space-y-2 rounded-lg border p-4">
-            <p className="text-sm font-medium">Import CSV</p>
+            <p className="text-sm font-medium">Import Rundown</p>
             <p className="text-muted-foreground text-xs">
-                Header: <code>order,session,start,end,roles,notes</code>. Jam format <code>HH:MM</code>. Roles dipisahkan koma.{' '}
+                Format CSV atau Excel (.xlsx). Header: <code>order,session,start,end,roles,notes</code>. Jam format <code>HH:MM</code>. Roles
+                dipisahkan koma.{' '}
                 <a href="/sample_rundown.csv" download className="text-primary underline underline-offset-2">
                     Download template
                 </a>
@@ -510,7 +511,7 @@ function RundownImportForm({ projectId }: { projectId: string }) {
             <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
                 <Input
                     type="file"
-                    accept=".csv,text/csv"
+                    accept=".csv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                     onChange={(event) => setData('file', event.target.files?.[0] ?? null)}
                     className="text-sm"
                 />

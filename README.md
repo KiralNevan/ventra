@@ -22,7 +22,7 @@ mengelola termin, dan menjaga rundown tetap sinkron di Hari-H.
 - Brief + lock + change request dual approval
 - Termin, bukti transfer, verifikasi manual, webhook Midtrans
 - Upload kontrak/moodboard + signed URL
-- Import CSV rundown + copy acara sebelumnya
+- Import CSV/XLSX rundown + copy acara sebelumnya
 - Live rundown: shift +5/+15/+30, fixed anchor, broadcast, polling vendor
 - Kru, deteksi bentrok, check-in magic link
 - Profit proyek, kas masuk, expense

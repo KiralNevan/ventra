@@ -170,7 +170,7 @@ Target: EO bisa membuat proyek, mengimpor rundown, dan membagikan portal.
 | [x] | S1-06 | PIN portal + rate limit | PIN 4 digit Argon2; 5 gagal = lock 15 menit; test | D-05 | S |
 | [x] | S1-07 | Client portal shell | Halaman publik menampilkan ringkasan proyek dan status; tanpa login | D-02 | M |
 | [x] | S1-08 | Upload kontrak & moodboard | File tersimpan; signed URL; hanya org terkait yang bisa akses | D-09 | M |
-| [~] | S1-09 | Import CSV rundown (XLSX post-pilot) | Template, validasi, commit; error baris jelas | D-06 | M |
+| [x] | S1-09 | Import CSV + XLSX rundown | Template, validasi, commit; error baris jelas | D-06 | M |
 | [x] | S1-10 | Copy dari acara sebelumnya | Duplikasi rundown + item; tanggal disesuaikan | D-06 | S |
 | [x] | S1-11 | Dashboard + daftar proyek | Filter status; empty state; responsive 360px | D-02 | M |
 | [x] | S1-12 | Test Sprint 1 | Auth, tenant isolation, token, PIN, import | — | M |
@@ -556,6 +556,7 @@ corporate EO atau alat rundown murni.
 | 5 Des 2026 | Ops | QR rundown, open tracking, analytics, export, retensi, PWA/IndexedDB | CI workflow ditambahkan |
 | 5 Des 2026 | Realtime | 100 koneksi SSE, snapshot 100/100 dalam 33ms | Uji beban gateway dev-mode |
 | 5 Des 2026 | Rundown | Manual CRUD, reorder, undo shift, editor di halaman proyek | 127 test total |
+| 8 Des 2026 | Import | Import rundown XLSX + CSV, termasuk konversi waktu Excel | 139 test; lulus PostgreSQL |
 | 8 Des 2026 | Legal & i18n | Halaman Syarat/Privasi, consent register + WhatsApp, lokalisasi validasi/auth | 138 test; lulus PostgreSQL |
 
 ---
