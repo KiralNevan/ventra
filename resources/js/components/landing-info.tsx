@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRight, CalendarClock, Check, CheckCircle2, ChevronDown, LockKeyhole, MessageCircle, QrCode, Users, Wallet } from 'lucide-react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { landingSections } from './landing-sections';
 
 const steps = [
     {
@@ -122,14 +123,6 @@ const primaryCta =
     'bg-dash-accent text-dash-bg hover:bg-dash-accent/90 group inline-flex h-[52px] items-center gap-2 rounded-[9px] px-6 text-sm font-medium transition-colors';
 const secondaryCta =
     'border-dash-line text-dash-ink hover:bg-dash-panel-2 inline-flex h-[52px] items-center rounded-[9px] border px-6 text-sm font-medium transition-colors';
-
-const infoNav = [
-    { id: 'cara-kerja', label: 'Cara kerja' },
-    { id: 'fitur', label: 'Fitur' },
-    { id: 'untuk-siapa', label: 'Untuk siapa' },
-    { id: 'harga', label: 'Harga' },
-    { id: 'faq', label: 'FAQ' },
-];
 
 const revealStyle = (index = 0) => ({ transitionDelay: `${index * 65}ms` });
 
@@ -303,7 +296,15 @@ export function LandingInfo({
     }, []);
 
     useEffect(() => {
-        const sections = infoNav.map((item) => document.getElementById(item.id)).filter((section): section is HTMLElement => section !== null);
+        const root = rootRef.current;
+
+        if (!root) {
+            return;
+        }
+
+        const sections = landingSections
+            .map((item) => root.querySelector<HTMLElement>(`#${item.id}`))
+            .filter((section): section is HTMLElement => section !== null);
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -324,7 +325,7 @@ export function LandingInfo({
     }, []);
 
     const jumpTo = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-        const section = document.getElementById(id);
+        const section = rootRef.current?.querySelector<HTMLElement>(`#${id}`);
 
         if (!section) {
             return;
@@ -342,6 +343,7 @@ export function LandingInfo({
 .landing-info .li-serif{font-family:Newsreader,'Times New Roman',serif;font-variation-settings:'opsz' 72;font-weight:450;letter-spacing:-.045em}
 .landing-info .li-mono{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.02em}
 .landing-info [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .75s cubic-bezier(.2,.75,.25,1),transform .75s cubic-bezier(.2,.75,.25,1)}
+.landing-info [data-reveal].landing-reveal-fade{transform:none}
 .landing-info [data-reveal].is-revealed{opacity:1;transform:none}
 .landing-info .landing-meter{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.75,.25,1) .18s}
 .landing-info [data-reveal].is-revealed .landing-meter{transform:scaleX(1)}
@@ -349,9 +351,9 @@ export function LandingInfo({
 @keyframes li-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.landing-info [data-reveal]{opacity:1;transform:none;transition:none}.landing-info .landing-meter{transform:none;transition:none}.landing-info .landing-float{animation:none}}`}</style>
 
-            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3">
+            <nav aria-label="Navigasi informasi" className="sticky top-0 z-30 py-3 lg:hidden">
                 <div className="border-dash-line dark:bg-dash-bg/85 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-0.5 overflow-x-auto rounded-[12px] border bg-[#fbfbfa]/85 p-1 shadow-[0_1px_2px_rgba(27,28,25,0.1)] backdrop-blur-md">
-                    {infoNav.map((item) => (
+                    {landingSections.map((item) => (
                         <a
                             key={item.id}
                             href={`#${item.id}`}
@@ -375,7 +377,7 @@ export function LandingInfo({
                 />
                 <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20">
-                        <div data-reveal>
+                        <div data-reveal className="landing-reveal-fade">
                             <p className="li-mono text-dash-muted">Cara kerja</p>
                             <h2 className="li-serif mt-5 max-w-xl text-4xl leading-[0.98] md:text-6xl">
                                 Dari brief sampai <span className="whitespace-nowrap">Hari-H</span>, satu alur.
@@ -458,13 +460,13 @@ export function LandingInfo({
             <section id="harga" className="border-dash-line scroll-mt-28 border-t">
                 <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
                     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
-                        <div data-reveal>
+                        <div data-reveal className="landing-reveal-fade">
                             <p className="li-mono text-dash-muted">Harga</p>
                             <h2 className="li-serif mt-5 text-4xl leading-[0.98] md:text-6xl">Mulai gratis, bayar saat ramai.</h2>
                             <p className="text-dash-muted mt-6 max-w-sm text-sm leading-relaxed">
                                 Paket bulanan Rp199rb. Pro tahunan Rp1,99jt, lebih hemat dua bulan.
                             </p>
-                            <div className="mt-8 flex flex-wrap gap-3">
+                            <div className="relative z-10 mt-8 flex flex-wrap gap-3">
                                 <Link href={ctaHref} className={primaryCta}>
                                     {ctaLabel}
                                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -534,13 +536,13 @@ export function LandingInfo({
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-[url('/landing/venue-foreground.svg')] bg-[length:1200px_auto] bg-[position:center_bottom] bg-no-repeat opacity-[0.22] dark:bg-[url('/landing/venue-foreground-dark.svg')] dark:opacity-[0.12]"
                 />
-                <div data-reveal className="relative mx-auto max-w-6xl px-4 py-20 text-center md:py-28">
+                <div data-reveal className="landing-reveal-fade relative mx-auto max-w-6xl px-4 py-20 text-center md:py-28">
                     <CheckCircle2 className="text-dash-accent mx-auto size-5" strokeWidth={1.5} />
                     <h2 className="li-serif mx-auto mt-6 max-w-2xl text-4xl leading-[0.98] md:text-6xl">Acara berikutnya lebih tenang.</h2>
                     <p className="text-dash-muted mx-auto mt-5 max-w-md text-sm leading-relaxed">
                         Mulai dengan satu proyek gratis. Import rundown, bagikan portal klien, dan jalankan Hari-H tanpa grup WhatsApp yang kacau.
                     </p>
-                    <div className="mt-8 flex flex-wrap justify-center gap-3">
+                    <div className="relative z-10 mt-8 flex flex-wrap justify-center gap-3">
                         <Link href={ctaHref} className={primaryCta}>
                             {ctaLabel}
                             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

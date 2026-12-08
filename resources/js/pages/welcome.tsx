@@ -1,22 +1,13 @@
 import { LandingInfo } from '@/components/landing-info';
+import { LandingNav } from '@/components/landing-nav';
 import { Button } from '@/components/ui/button';
 import { RavloLandingScroll } from '@/components/ui/ravlo-landing-scroll';
-import { cn } from '@/lib/utils';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 export default function Welcome() {
     const { auth } = usePage<SharedData>().props;
-    const [showInfoLink, setShowInfoLink] = useState(true);
-
-    useEffect(() => {
-        const onScroll = () => setShowInfoLink(window.scrollY < 40);
-        window.addEventListener('scroll', onScroll, { passive: true });
-
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
 
     const primaryHref = auth.user ? route('dashboard') : route('login');
     const primaryLabel = auth.user ? 'Dashboard' : 'Masuk';
@@ -27,26 +18,16 @@ export default function Welcome() {
         <>
             <Head title="Ravlo — Event & Crew Operating System" />
 
-            <div className="hidden md:block">
-                <RavloLandingScroll registerHref={ctaHref} primaryHref={primaryHref} primaryLabel={primaryLabel} ctaLabel={ctaLabel} />
+            <div className="hidden lg:block">
+                <LandingNav primaryHref={primaryHref} primaryLabel={primaryLabel} />
+                <RavloLandingScroll registerHref={ctaHref} ctaLabel={ctaLabel} />
             </div>
 
-            <div className="dashboard-theme app-shell dark:bg-dash-bg hidden bg-[#fbfbfa] md:block">
+            <div className="dashboard-theme app-shell dark:bg-dash-bg hidden bg-[#fbfbfa] lg:block">
                 <LandingInfo ctaHref={ctaHref} ctaLabel={ctaLabel} secondaryHref={primaryHref} secondaryLabel={primaryLabel} />
             </div>
 
-            <a
-                href="#landing-info"
-                className={cn(
-                    'dashboard-theme landing-info border-dash-line text-dash-ink hover:bg-dash-panel-2 dark:bg-dash-panel fixed right-5 bottom-5 z-50 hidden items-center gap-2 rounded-[9px] border bg-white px-4 py-2 text-xs font-medium shadow-xl backdrop-blur transition-opacity md:inline-flex',
-                    !showInfoLink && 'pointer-events-none opacity-0',
-                )}
-            >
-                Harga & fitur
-                <ArrowDown className="size-3.5" />
-            </a>
-
-            <div className="dashboard-theme app-shell landing-info text-dash-ink dark:bg-dash-bg min-h-screen bg-[#fbfbfa] md:hidden">
+            <div className="dashboard-theme app-shell landing-info text-dash-ink dark:bg-dash-bg min-h-screen bg-[#fbfbfa] lg:hidden">
                 <header className="border-dash-line border-b">
                     <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
                         <Link href="/" className="flex items-center">
