@@ -331,9 +331,13 @@ final class ProjectController extends Controller
     {
         Gate::authorize('update', $project);
 
-        $links->revokeAll($project);
-        $tokens = $links->issueBoth($project);
-        $links->rotateRundownQrSlug($project);
+        $tokens = DB::transaction(function () use ($project, $links): array {
+            $links->revokeAll($project);
+            $tokens = $links->issueBoth($project);
+            $links->rotateRundownQrSlug($project);
+
+            return $tokens;
+        });
 
         return back()
             ->with('success', 'Link portal dan rundown diperbarui.')
